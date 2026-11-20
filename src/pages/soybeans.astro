@@ -1,12 +1,12 @@
 ---
-import AgroMonitor from '../components/AgroMonitor.astro';
-import RagResearch from '../components/RagResearch.astro';
+import SoybeanDesk from '../components/SoybeanDesk.astro';
 import '../styles/home-desk.css';
 import MarketWorkspace from '../components/MarketWorkspace.astro';
 import AgriculturalForecasts from '../components/AgriculturalForecasts.astro';
+import { USING_MOCK } from '../../site-sojados-main/src/services/api';
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Agricultural Forecasts · Eventline</title></head>
-<body><MarketWorkspace section="soybeans"><main id="content"><RagResearch /><AgroMonitor /><AgriculturalForecasts /></main></MarketWorkspace></body>
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Soybean Intelligence · Eventline Research</title><meta name="description" content="Soybean futures signals, measured strategy benchmarks, swing trade research and traceable source evidence. Explore dated results, sample sizes and validation." /><link rel="icon" href="/favicon.svg" /></head>
+<body><MarketWorkspace section="soybeans"><main id="content"><SoybeanDesk standalone><details class="soy-demo"><summary>{USING_MOCK ? 'Forecast sandbox · simulated data' : 'Agricultural forecast models · configured provider'}</summary><p>{USING_MOCK ? 'The sandbox below uses generated demonstration prices, forecasts and model metrics. These examples are separate from the measured trading research above and must not be read as validated performance.' : 'This separate forecast workspace uses the configured agricultural model provider. Its metrics follow that provider’s validation, independently of the trading strategy studies above.'}</p><AgriculturalForecasts /></details></SoybeanDesk></main></MarketWorkspace></body>
 </html>

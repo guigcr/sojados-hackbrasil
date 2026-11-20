@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "phase": 2,
+  "target": 0.6,
+  "targetObserved": false,
+  "prospectiveConfirmed": false,
+  "livePromoted": false,
+  "start": "2020-01-01",
+  "end": "2024-03-28",
+  "trials": 42,
+  "cumulativeTrials": 84,
+  "selected": {
+    "model": "reservoir",
+    "label": "Recurrent memory",
+    "threshold": 0.5,
+    "validationAccuracy": 0.49213483146067416,
+    "accuracy": 0.5429726996966633,
+    "n": 989,
+    "wins": 537,
+    "coverage": 0.9401140684410646,
+    "interval95": [
+      0.5124865279948267,
+      0.5721446731743938
+    ],
+    "netSharpe": 1.320310980832763,
+    "pairedVsBlend": {
+      "n": 893,
+      "model_accuracy": 0.5386338185890257,
+      "baseline_accuracy": 0.5375139977603584,
+      "difference": 0.0011198208286674132,
+      "difference_ci95": [
+        -0.029508888427751262,
+        0.031045645280499707
+      ]
+    }
+  },
+  "models": [
+    {
+      "model": "multiscale",
+      "label": "Multi-window boosting",
+      "threshold": 0.5,
+      "validationAccuracy": 0.47742663656884876,
+      "accuracy": 0.5404837013669821,
+      "n": 951,
+      "wins": 514,
+      "coverage": 0.9039923954372624,
+      "interval95": [
+        0.5103924482445609,
+        0.5701058346128537
+      ],
+      "netSharpe": 1.203231160507671,
+      "pairedVsBlend": {
+        "n": 855,
+        "model_accuracy": 0.5426900584795321,
+        "baseline_accuracy": 0.5391812865497077,
+        "difference": 0.0035087719298245615,
+        "difference_ci95": [
+          -0.02159725286849073,
+          0.029199135266653502
+        ]
+      }
+    },
+    {
+      "model": "regimes",
+      "label": "Regime experts",
+      "threshold": 0.5,
+      "validationAccuracy": 0.4748040313549832,
+      "accuracy": 0.5345188284518828,
+      "n": 956,
+      "wins": 511,
+      "coverage": 0.908745247148289,
+      "interval95": [
+        0.5010238758082425,
+        0.565306231700389
+      ],
+      "netSharpe": 0.7939939282867878,
+      "pairedVsBlend": {
+        "n": 856,
+        "model_accuracy": 0.5397196261682243,
+        "baseline_accuracy": 0.5502336448598131,
+        "difference": -0.010514018691588784,
+        "difference_ci95": [
+          -0.035511563679295005,
+          0.013069755604832633
+        ]
+      }
+    },
+    {
+      "model": "reservoir",
+      "label": "Recurrent memory",
+      "threshold": 0.5,
+      "validationAccuracy": 0.49213483146067416,
+      "accuracy": 0.5429726996966633,
+      "n": 989,
+      "wins": 537,
+      "coverage": 0.9401140684410646,
+      "interval95": [
+        0.5124865279948267,
+        0.5721446731743938
+      ],
+      "netSharpe": 1.320310980832763,
+      "pairedVsBlend": {
+        "n": 893,
+        "model_accuracy": 0.5386338185890257,
+        "baseline_accuracy": 0.5375139977603584,
+        "difference": 0.0011198208286674132,
+        "difference_ci95": [
+          -0.029508888427751262,
+          0.031045645280499707
+        ]
+      }
+    },
+    {
+      "model": "stacking",
+      "label": "Temporal stacking",
+      "threshold": 0.55,
+      "validationAccuracy": 0.5354330708661418,
+      "accuracy": 0.5010706638115632,
+      "n": 467,
+      "wins": 234,
+      "coverage": 0.4439163498098859,
+      "interval95": [
+        0.45107290923406246,
+        0.5481812570852752
+      ],
+      "netSharpe": -0.21842742273578566,
+      "pairedVsBlend": {
+        "n": 445,
+        "model_accuracy": 0.5146067415730337,
+        "baseline_accuracy": 0.5213483146067416,
+        "difference": -0.006741573033707865,
+        "difference_ci95": [
+          -0.04275628062742077,
+          0.027323423864285126
+        ]
+      }
+    },
+    {
+      "model": "meta_filter",
+      "label": "Meta-label filter",
+      "threshold": 0.5,
+      "validationAccuracy": 0.4769874476987448,
+      "accuracy": 0.5400202634245187,
+      "n": 987,
+      "wins": 533,
+      "coverage": 0.938212927756654,
+      "interval95": [
+        0.5123591557773216,
+        0.5675146771037182
+      ],
+      "netSharpe": 1.0691206846901713,
+      "pairedVsBlend": {
+        "n": 902,
+        "model_accuracy": 0.5421286031042128,
+        "baseline_accuracy": 0.5332594235033259,
+        "difference": 0.008869179600886918,
+        "difference_ci95": [
+          -0.014177826324543213,
+          0.034287677957781044
+        ]
+      }
+    },
+    {
+      "model": "agreement",
+      "label": "Expert agreement",
+      "threshold": 0.5,
+      "validationAccuracy": 0.4626865671641791,
+      "accuracy": 0.5534246575342465,
+      "n": 730,
+      "wins": 404,
+      "coverage": 0.6939163498098859,
+      "interval95": [
+        0.5200504527813713,
+        0.5847150340581497
+      ],
+      "netSharpe": 1.5107349929809177,
+      "pairedVsBlend": {
+        "n": 689,
+        "model_accuracy": 0.5515239477503628,
+        "baseline_accuracy": 0.5442670537010159,
+        "difference": 0.00725689404934688,
+        "difference_ci95": [
+          -0.006580256177579226,
+          0.02295685681999974
+        ]
+      }
+    }
+  ],
+  "sourceSha256": "d7b0fae103cf655594579caad1e8d6aa17957fe9ab712e99b88e9c491902e903"
+}

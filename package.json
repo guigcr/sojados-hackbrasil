@@ -12,7 +12,9 @@
     "build": "astro check && astro build",
     "preview": "node --env-file-if-exists=.env node_modules/astro/astro.js preview",
     "start": "node --env-file-if-exists=.env server/start.mjs",
-    "test": "node --test tests/*.test.js tests/*.test.mjs"
+    "test": "node --test tests/*.test.js tests/*.test.mjs",
+    "export:soybean-research": "python3 scripts/export-soybean-strategies.py && python3 scripts/export-soybean-accuracy.py && python3 scripts/export-soybean-accuracy-v2.py && python3 scripts/export-soybean-alternatives.py && python3 scripts/export-soybean-mvp.py",
+    "check:soybean-mvp": "node --test tests/soybean-workspace.test.mjs && python3 scripts/check-soybean-mvp.py"
   },
   "dependencies": {
     "astro": "^5.13.0",

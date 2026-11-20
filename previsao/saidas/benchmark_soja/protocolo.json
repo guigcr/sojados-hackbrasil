@@ -1,0 +1,28 @@
+{
+  "periods": {
+    "validation": [
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    "holdout": [
+      "2020-01-01",
+      "2024-03-28"
+    ]
+  },
+  "capital_usd": 100000.0,
+  "annual_dollar_risk": 10000.0,
+  "gross_notional_cap": 2.0,
+  "one_way_bps": 2.0,
+  "commission_usd_per_contract_side": 2.5,
+  "signal_to_pnl_lag_sessions": 2,
+  "volatility": "EWMA span 63, min 126; floor trailing 252-day std x 0.25",
+  "trend": "mean(sign(EWMA(fast)-EWMA(4*fast))), fast=16,32,64",
+  "carry": "sign(EWMA90((PRICE-CARRY)/(carry_year-price_year)/PRICE))",
+  "reversion": "z trailing 60, entry 2, exit 0.5, stop 4",
+  "pair": "252-day rolling OLS in contract USD, 252-day residual z, same entry/exit/stop",
+  "ml": "train 2010 onward, trailing 1260 rows, min 750, refit every 21 sessions; target t+2; labels realized by fit date",
+  "boosting": "HistGradientBoostingRegressor, leaves=7, iterations=100, lr=.05, min_leaf=60, l2=10, early_stopping=False",
+  "weather": "raw reanalysis, 7 calendar day lag, equal city weights; no historical vintages; exploratory only",
+  "selection": "highest net Sharpe on validation among active eligible rules; holdout only confirms or rejects",
+  "accounting": "fixed initial capital; additive P&L; no interest, taxes, FX, integer rounding or margin model"
+}

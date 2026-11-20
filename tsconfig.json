@@ -6,6 +6,8 @@
   ],
   "exclude": [
     "dist",
-    "site-sojados-main"
+    "site-sojados-main",
+    "estratégias",
+    "estratégias"
   ]
 }

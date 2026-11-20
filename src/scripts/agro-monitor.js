@@ -48,7 +48,7 @@ async function refresh(){
  try{
   const response=await fetch('/api/agro/live',{signal:AbortSignal.timeout(12000)});
   const type=response.headers.get('content-type')||'';
-  if(!type.includes('application/json'))throw new Error('The running server has not loaded the forecast API. Restart it with npm run dev.');
+  if(!type.includes('application/json'))throw new Error('The market feed is temporarily unavailable.');
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||'Research unavailable.');
   data=result;connectionError=false;

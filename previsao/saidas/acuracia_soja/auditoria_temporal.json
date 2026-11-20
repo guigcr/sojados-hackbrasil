@@ -1,0 +1,786 @@
+[
+  {
+    "fit_date": "2016-01-04",
+    "base_last_label_date": "2014-12-16",
+    "calibration_first_source": "2014-12-16",
+    "calibration_last_label_date": "2016-01-04",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-02-03",
+    "base_last_label_date": "2015-01-20",
+    "calibration_first_source": "2015-01-20",
+    "calibration_last_label_date": "2016-02-03",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-03-04",
+    "base_last_label_date": "2015-02-19",
+    "calibration_first_source": "2015-02-19",
+    "calibration_last_label_date": "2016-03-04",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-04-06",
+    "base_last_label_date": "2015-03-24",
+    "calibration_first_source": "2015-03-24",
+    "calibration_last_label_date": "2016-04-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-05-05",
+    "base_last_label_date": "2015-04-24",
+    "calibration_first_source": "2015-04-24",
+    "calibration_last_label_date": "2016-05-05",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-06-06",
+    "base_last_label_date": "2015-05-26",
+    "calibration_first_source": "2015-05-26",
+    "calibration_last_label_date": "2016-06-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-07-07",
+    "base_last_label_date": "2015-06-24",
+    "calibration_first_source": "2015-06-24",
+    "calibration_last_label_date": "2016-07-07",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-08-09",
+    "base_last_label_date": "2015-07-27",
+    "calibration_first_source": "2015-07-27",
+    "calibration_last_label_date": "2016-08-09",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-09-09",
+    "base_last_label_date": "2015-08-25",
+    "calibration_first_source": "2015-08-25",
+    "calibration_last_label_date": "2016-09-09",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-10-10",
+    "base_last_label_date": "2015-09-29",
+    "calibration_first_source": "2015-09-29",
+    "calibration_last_label_date": "2016-10-10",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-11-08",
+    "base_last_label_date": "2015-10-28",
+    "calibration_first_source": "2015-10-28",
+    "calibration_last_label_date": "2016-11-08",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2016-12-08",
+    "base_last_label_date": "2015-12-01",
+    "calibration_first_source": "2015-12-01",
+    "calibration_last_label_date": "2016-12-08",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-01-10",
+    "base_last_label_date": "2015-12-31",
+    "calibration_first_source": "2015-12-31",
+    "calibration_last_label_date": "2017-01-10",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-02-09",
+    "base_last_label_date": "2016-02-02",
+    "calibration_first_source": "2016-02-02",
+    "calibration_last_label_date": "2017-02-09",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-03-13",
+    "base_last_label_date": "2016-03-03",
+    "calibration_first_source": "2016-03-03",
+    "calibration_last_label_date": "2017-03-13",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-04-11",
+    "base_last_label_date": "2016-04-05",
+    "calibration_first_source": "2016-04-05",
+    "calibration_last_label_date": "2017-04-11",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-05-11",
+    "base_last_label_date": "2016-05-04",
+    "calibration_first_source": "2016-05-04",
+    "calibration_last_label_date": "2017-05-11",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-06-13",
+    "base_last_label_date": "2016-06-03",
+    "calibration_first_source": "2016-06-03",
+    "calibration_last_label_date": "2017-06-13",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-07-13",
+    "base_last_label_date": "2016-07-06",
+    "calibration_first_source": "2016-07-06",
+    "calibration_last_label_date": "2017-07-13",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-08-11",
+    "base_last_label_date": "2016-08-04",
+    "calibration_first_source": "2016-08-04",
+    "calibration_last_label_date": "2017-08-11",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-09-12",
+    "base_last_label_date": "2016-09-08",
+    "calibration_first_source": "2016-09-08",
+    "calibration_last_label_date": "2017-09-12",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-10-11",
+    "base_last_label_date": "2016-10-07",
+    "calibration_first_source": "2016-10-07",
+    "calibration_last_label_date": "2017-10-11",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-11-09",
+    "base_last_label_date": "2016-11-07",
+    "calibration_first_source": "2016-11-07",
+    "calibration_last_label_date": "2017-11-09",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2017-12-11",
+    "base_last_label_date": "2016-12-07",
+    "calibration_first_source": "2016-12-07",
+    "calibration_last_label_date": "2017-12-11",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-01-11",
+    "base_last_label_date": "2017-01-09",
+    "calibration_first_source": "2017-01-09",
+    "calibration_last_label_date": "2018-01-11",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-02-12",
+    "base_last_label_date": "2017-02-08",
+    "calibration_first_source": "2017-02-08",
+    "calibration_last_label_date": "2018-02-12",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-03-14",
+    "base_last_label_date": "2017-03-10",
+    "calibration_first_source": "2017-03-10",
+    "calibration_last_label_date": "2018-03-14",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-04-13",
+    "base_last_label_date": "2017-04-10",
+    "calibration_first_source": "2017-04-10",
+    "calibration_last_label_date": "2018-04-13",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-05-14",
+    "base_last_label_date": "2017-05-10",
+    "calibration_first_source": "2017-05-10",
+    "calibration_last_label_date": "2018-05-14",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-06-13",
+    "base_last_label_date": "2017-06-12",
+    "calibration_first_source": "2017-06-12",
+    "calibration_last_label_date": "2018-06-13",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-07-13",
+    "base_last_label_date": "2017-07-12",
+    "calibration_first_source": "2017-07-12",
+    "calibration_last_label_date": "2018-07-13",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-08-13",
+    "base_last_label_date": "2017-08-10",
+    "calibration_first_source": "2017-08-10",
+    "calibration_last_label_date": "2018-08-13",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-09-12",
+    "base_last_label_date": "2017-09-11",
+    "calibration_first_source": "2017-09-11",
+    "calibration_last_label_date": "2018-09-12",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-10-11",
+    "base_last_label_date": "2017-10-10",
+    "calibration_first_source": "2017-10-10",
+    "calibration_last_label_date": "2018-10-11",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-11-09",
+    "base_last_label_date": "2017-11-08",
+    "calibration_first_source": "2017-11-08",
+    "calibration_last_label_date": "2018-11-09",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2018-12-12",
+    "base_last_label_date": "2017-12-08",
+    "calibration_first_source": "2017-12-08",
+    "calibration_last_label_date": "2018-12-12",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-01-16",
+    "base_last_label_date": "2018-01-10",
+    "calibration_first_source": "2018-01-10",
+    "calibration_last_label_date": "2019-01-16",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-02-15",
+    "base_last_label_date": "2018-02-09",
+    "calibration_first_source": "2018-02-09",
+    "calibration_last_label_date": "2019-02-15",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-03-19",
+    "base_last_label_date": "2018-03-13",
+    "calibration_first_source": "2018-03-13",
+    "calibration_last_label_date": "2019-03-19",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-04-17",
+    "base_last_label_date": "2018-04-12",
+    "calibration_first_source": "2018-04-12",
+    "calibration_last_label_date": "2019-04-17",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-05-17",
+    "base_last_label_date": "2018-05-11",
+    "calibration_first_source": "2018-05-11",
+    "calibration_last_label_date": "2019-05-17",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-06-18",
+    "base_last_label_date": "2018-06-12",
+    "calibration_first_source": "2018-06-12",
+    "calibration_last_label_date": "2019-06-18",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-07-18",
+    "base_last_label_date": "2018-07-12",
+    "calibration_first_source": "2018-07-12",
+    "calibration_last_label_date": "2019-07-18",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-08-16",
+    "base_last_label_date": "2018-08-10",
+    "calibration_first_source": "2018-08-10",
+    "calibration_last_label_date": "2019-08-16",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-09-17",
+    "base_last_label_date": "2018-09-11",
+    "calibration_first_source": "2018-09-11",
+    "calibration_last_label_date": "2019-09-17",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-10-16",
+    "base_last_label_date": "2018-10-10",
+    "calibration_first_source": "2018-10-10",
+    "calibration_last_label_date": "2019-10-16",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-11-14",
+    "base_last_label_date": "2018-11-08",
+    "calibration_first_source": "2018-11-08",
+    "calibration_last_label_date": "2019-11-14",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2019-12-16",
+    "base_last_label_date": "2018-12-11",
+    "calibration_first_source": "2018-12-11",
+    "calibration_last_label_date": "2019-12-16",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-01-16",
+    "base_last_label_date": "2019-01-15",
+    "calibration_first_source": "2019-01-15",
+    "calibration_last_label_date": "2020-01-16",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-02-18",
+    "base_last_label_date": "2019-02-14",
+    "calibration_first_source": "2019-02-14",
+    "calibration_last_label_date": "2020-02-18",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-03-18",
+    "base_last_label_date": "2019-03-18",
+    "calibration_first_source": "2019-03-18",
+    "calibration_last_label_date": "2020-03-18",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-04-17",
+    "base_last_label_date": "2019-04-16",
+    "calibration_first_source": "2019-04-16",
+    "calibration_last_label_date": "2020-04-17",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-05-18",
+    "base_last_label_date": "2019-05-16",
+    "calibration_first_source": "2019-05-16",
+    "calibration_last_label_date": "2020-05-18",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-06-19",
+    "base_last_label_date": "2019-06-17",
+    "calibration_first_source": "2019-06-17",
+    "calibration_last_label_date": "2020-06-19",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-07-30",
+    "base_last_label_date": "2019-07-17",
+    "calibration_first_source": "2019-07-17",
+    "calibration_last_label_date": "2020-07-30",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-09-01",
+    "base_last_label_date": "2019-08-15",
+    "calibration_first_source": "2019-08-15",
+    "calibration_last_label_date": "2020-09-01",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-10-01",
+    "base_last_label_date": "2019-09-16",
+    "calibration_first_source": "2019-09-16",
+    "calibration_last_label_date": "2020-10-01",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-10-30",
+    "base_last_label_date": "2019-10-15",
+    "calibration_first_source": "2019-10-15",
+    "calibration_last_label_date": "2020-10-30",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-12-01",
+    "base_last_label_date": "2019-11-13",
+    "calibration_first_source": "2019-11-13",
+    "calibration_last_label_date": "2020-12-01",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2020-12-31",
+    "base_last_label_date": "2019-12-13",
+    "calibration_first_source": "2019-12-13",
+    "calibration_last_label_date": "2020-12-31",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-02-02",
+    "base_last_label_date": "2020-01-15",
+    "calibration_first_source": "2020-01-15",
+    "calibration_last_label_date": "2021-02-02",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-03-04",
+    "base_last_label_date": "2020-02-14",
+    "calibration_first_source": "2020-02-14",
+    "calibration_last_label_date": "2021-03-04",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-04-06",
+    "base_last_label_date": "2020-03-17",
+    "calibration_first_source": "2020-03-17",
+    "calibration_last_label_date": "2021-04-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-05-05",
+    "base_last_label_date": "2020-04-16",
+    "calibration_first_source": "2020-04-16",
+    "calibration_last_label_date": "2021-05-05",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-06-04",
+    "base_last_label_date": "2020-05-15",
+    "calibration_first_source": "2020-05-15",
+    "calibration_last_label_date": "2021-06-04",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-07-06",
+    "base_last_label_date": "2020-06-18",
+    "calibration_first_source": "2020-06-18",
+    "calibration_last_label_date": "2021-07-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-08-04",
+    "base_last_label_date": "2020-07-29",
+    "calibration_first_source": "2020-07-29",
+    "calibration_last_label_date": "2021-08-04",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-09-02",
+    "base_last_label_date": "2020-08-31",
+    "calibration_first_source": "2020-08-31",
+    "calibration_last_label_date": "2021-09-02",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-10-04",
+    "base_last_label_date": "2020-09-30",
+    "calibration_first_source": "2020-09-30",
+    "calibration_last_label_date": "2021-10-04",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-11-03",
+    "base_last_label_date": "2020-10-29",
+    "calibration_first_source": "2020-10-29",
+    "calibration_last_label_date": "2021-11-03",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2021-12-03",
+    "base_last_label_date": "2020-11-30",
+    "calibration_first_source": "2020-11-30",
+    "calibration_last_label_date": "2021-12-03",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-01-04",
+    "base_last_label_date": "2020-12-30",
+    "calibration_first_source": "2020-12-30",
+    "calibration_last_label_date": "2022-01-04",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-02-03",
+    "base_last_label_date": "2021-02-01",
+    "calibration_first_source": "2021-02-01",
+    "calibration_last_label_date": "2022-02-03",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-03-07",
+    "base_last_label_date": "2021-03-03",
+    "calibration_first_source": "2021-03-03",
+    "calibration_last_label_date": "2022-03-07",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-04-05",
+    "base_last_label_date": "2021-04-05",
+    "calibration_first_source": "2021-04-05",
+    "calibration_last_label_date": "2022-04-05",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-05-05",
+    "base_last_label_date": "2021-05-04",
+    "calibration_first_source": "2021-05-04",
+    "calibration_last_label_date": "2022-05-05",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-06-06",
+    "base_last_label_date": "2021-06-03",
+    "calibration_first_source": "2021-06-03",
+    "calibration_last_label_date": "2022-06-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-07-07",
+    "base_last_label_date": "2021-07-02",
+    "calibration_first_source": "2021-07-02",
+    "calibration_last_label_date": "2022-07-07",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-08-05",
+    "base_last_label_date": "2021-08-03",
+    "calibration_first_source": "2021-08-03",
+    "calibration_last_label_date": "2022-08-05",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-09-06",
+    "base_last_label_date": "2021-09-01",
+    "calibration_first_source": "2021-09-01",
+    "calibration_last_label_date": "2022-09-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-10-05",
+    "base_last_label_date": "2021-10-01",
+    "calibration_first_source": "2021-10-01",
+    "calibration_last_label_date": "2022-10-05",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-11-03",
+    "base_last_label_date": "2021-11-02",
+    "calibration_first_source": "2021-11-02",
+    "calibration_last_label_date": "2022-11-03",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2022-12-05",
+    "base_last_label_date": "2021-12-02",
+    "calibration_first_source": "2021-12-02",
+    "calibration_last_label_date": "2022-12-05",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-01-05",
+    "base_last_label_date": "2022-01-03",
+    "calibration_first_source": "2022-01-03",
+    "calibration_last_label_date": "2023-01-05",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-02-06",
+    "base_last_label_date": "2022-02-02",
+    "calibration_first_source": "2022-02-02",
+    "calibration_last_label_date": "2023-02-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-03-08",
+    "base_last_label_date": "2022-03-04",
+    "calibration_first_source": "2022-03-04",
+    "calibration_last_label_date": "2023-03-08",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-04-06",
+    "base_last_label_date": "2022-04-04",
+    "calibration_first_source": "2022-04-04",
+    "calibration_last_label_date": "2023-04-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-05-08",
+    "base_last_label_date": "2022-05-04",
+    "calibration_first_source": "2022-05-04",
+    "calibration_last_label_date": "2023-05-08",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-06-07",
+    "base_last_label_date": "2022-06-03",
+    "calibration_first_source": "2022-06-03",
+    "calibration_last_label_date": "2023-06-07",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-07-10",
+    "base_last_label_date": "2022-07-06",
+    "calibration_first_source": "2022-07-06",
+    "calibration_last_label_date": "2023-07-10",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-08-08",
+    "base_last_label_date": "2022-08-04",
+    "calibration_first_source": "2022-08-04",
+    "calibration_last_label_date": "2023-08-08",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-09-07",
+    "base_last_label_date": "2022-09-02",
+    "calibration_first_source": "2022-09-02",
+    "calibration_last_label_date": "2023-09-07",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-10-06",
+    "base_last_label_date": "2022-10-04",
+    "calibration_first_source": "2022-10-04",
+    "calibration_last_label_date": "2023-10-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-11-06",
+    "base_last_label_date": "2022-11-02",
+    "calibration_first_source": "2022-11-02",
+    "calibration_last_label_date": "2023-11-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2023-12-06",
+    "base_last_label_date": "2022-12-02",
+    "calibration_first_source": "2022-12-02",
+    "calibration_last_label_date": "2023-12-06",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2024-01-08",
+    "base_last_label_date": "2023-01-04",
+    "calibration_first_source": "2023-01-04",
+    "calibration_last_label_date": "2024-01-08",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2024-02-07",
+    "base_last_label_date": "2023-02-03",
+    "calibration_first_source": "2023-02-03",
+    "calibration_last_label_date": "2024-02-07",
+    "base_n": 1260,
+    "calibration_n": 252
+  },
+  {
+    "fit_date": "2024-03-08",
+    "base_last_label_date": "2023-03-07",
+    "calibration_first_source": "2023-03-07",
+    "calibration_last_label_date": "2024-03-08",
+    "base_n": 1260,
+    "calibration_n": 252
+  }
+]

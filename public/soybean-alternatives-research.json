@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "metric": "net_profitable_closed_trades",
+  "validationPeriod": [
+    "2016-01-01",
+    "2019-12-31"
+  ],
+  "comparisonPeriod": [
+    "2020-01-01",
+    "2024-03-28"
+  ],
+  "prospectiveConfirmed": false,
+  "livePromoted": false,
+  "swingCriteriaMet": false,
+  "selectedSwingId": null,
+  "dailyTrials": 21,
+  "swingTrials": 8,
+  "selectedDaily": {
+    "model": "breakout_120",
+    "period": "final",
+    "n": 714,
+    "wins": 378,
+    "accuracy": 0.5294117647058824,
+    "coverage": 0.6787072243346007,
+    "eligible_sessions": 1052,
+    "wilson95": [
+      0.49274072591154855,
+      0.5657680150979212
+    ],
+    "flat_price_misses": 12,
+    "sessions": 1054,
+    "annual_return": 0.06308686191931966,
+    "annual_vol": 0.09333950758324375,
+    "sharpe": 0.6758859517558133,
+    "total_return": 0.2638633034244555,
+    "max_drawdown": -0.11012356920503175,
+    "annual_cost": 0.001330818102919637,
+    "active_fraction": 0.6774193548387096,
+    "annual_turnover": 5.270991531712961,
+    "positive_years": 3,
+    "years": 5
+  },
+  "models": [
+    {
+      "validation": {
+        "id": "carry_tp0.5_sl1.5",
+        "config": {
+          "id": "carry_tp0.5_sl1.5",
+          "entry": "carry",
+          "take": 0.5,
+          "stop": 1.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5505050505050505,
+        "trades": 198,
+        "wins": 109,
+        "profitFactor": 0.8025003406723562,
+        "netSharpe": -0.6486869941628935,
+        "wilson95": [
+          0.48091153393562375,
+          0.6181761367384523
+        ],
+        "blockInterval95": [
+          0.4769170984455959,
+          0.6201955213903744
+        ],
+        "netExpectancyUsd": -115.94069782626126,
+        "averageWinUsd": 855.7629440927749,
+        "averageLossUsd": -1306.0047087158673
+      },
+      "comparison": {
+        "id": "carry_tp0.5_sl1.5",
+        "config": {
+          "id": "carry_tp0.5_sl1.5",
+          "entry": "carry",
+          "take": 0.5,
+          "stop": 1.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5844748858447488,
+        "trades": 219,
+        "wins": 128,
+        "profitFactor": 1.1633941148095055,
+        "netSharpe": 0.4423203195749821,
+        "wilson95": [
+          0.5182981992728495,
+          0.6477391269760846
+        ],
+        "blockInterval95": [
+          0.52,
+          0.6445795167151933
+        ],
+        "netExpectancyUsd": 78.77709449183267,
+        "averageWinUsd": 959.6758292956815,
+        "averageLossUsd": -1160.2892577597352
+      }
+    },
+    {
+      "validation": {
+        "id": "carry_tp0.5_sl2.5",
+        "config": {
+          "id": "carry_tp0.5_sl2.5",
+          "entry": "carry",
+          "take": 0.5,
+          "stop": 2.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5964912280701754,
+        "trades": 171,
+        "wins": 102,
+        "profitFactor": 0.7786539475769794,
+        "netSharpe": -0.6446715388149291,
+        "wilson95": [
+          0.5216202249217822,
+          0.6671221947685192
+        ],
+        "blockInterval95": [
+          0.5282761578044597,
+          0.6666666666666666
+        ],
+        "netExpectancyUsd": -137.2239477864359,
+        "averageWinUsd": 809.279532334056,
+        "averageLossUsd": -1536.4030053558583
+      },
+      "comparison": {
+        "id": "carry_tp0.5_sl2.5",
+        "config": {
+          "id": "carry_tp0.5_sl2.5",
+          "entry": "carry",
+          "take": 0.5,
+          "stop": 2.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.6649214659685864,
+        "trades": 191,
+        "wins": 127,
+        "profitFactor": 1.2538890669179135,
+        "netSharpe": 0.6016453604729091,
+        "wilson95": [
+          0.5953127273079359,
+          0.7280270812796026
+        ],
+        "blockInterval95": [
+          0.5978039041703638,
+          0.7272727272727273
+        ],
+        "netExpectancyUsd": 126.38171808026095,
+        "averageWinUsd": 938.7047542955087,
+        "averageLossUsd": -1485.571806909371
+      }
+    },
+    {
+      "validation": {
+        "id": "carry_tp0.75_sl1.5",
+        "config": {
+          "id": "carry_tp0.75_sl1.5",
+          "entry": "carry",
+          "take": 0.75,
+          "stop": 1.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5591397849462365,
+        "trades": 186,
+        "wins": 104,
+        "profitFactor": 0.856984586756142,
+        "netSharpe": -0.4420645721075685,
+        "wilson95": [
+          0.48730717575485916,
+          0.6285789965104892
+        ],
+        "blockInterval95": [
+          0.48633879781420764,
+          0.6329972785749628
+        ],
+        "netExpectancyUsd": -83.98721873929767,
+        "averageWinUsd": 900.0838520416618,
+        "averageLossUsd": -1332.0773572907585
+      },
+      "comparison": {
+        "id": "carry_tp0.75_sl1.5",
+        "config": {
+          "id": "carry_tp0.75_sl1.5",
+          "entry": "carry",
+          "take": 0.75,
+          "stop": 1.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5652173913043478,
+        "trades": 207,
+        "wins": 117,
+        "profitFactor": 1.0688767041998388,
+        "netSharpe": 0.19262586702527915,
+        "wilson95": [
+          0.49710507600691406,
+          0.6309532297505016
+        ],
+        "blockInterval95": [
+          0.49509558823529415,
+          0.6285714285714286
+        ],
+        "netExpectancyUsd": 36.00328213694418,
+        "averageWinUsd": 988.5117404337677,
+        "averageLossUsd": -1202.2577136489265
+      }
+    },
+    {
+      "validation": {
+        "id": "carry_tp0.75_sl2.5",
+        "config": {
+          "id": "carry_tp0.75_sl2.5",
+          "entry": "carry",
+          "take": 0.75,
+          "stop": 2.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5833333333333334,
+        "trades": 156,
+        "wins": 91,
+        "profitFactor": 0.7619133949549157,
+        "netSharpe": -0.67007560675353,
+        "wilson95": [
+          0.5048757102828269,
+          0.6577854678109373
+        ],
+        "blockInterval95": [
+          0.5101973239626977,
+          0.6560559315286624
+        ],
+        "netExpectancyUsd": -156.830794881583,
+        "averageWinUsd": 860.3698761927026,
+        "averageLossUsd": -1580.9117343855833
+      },
+      "comparison": {
+        "id": "carry_tp0.75_sl2.5",
+        "config": {
+          "id": "carry_tp0.75_sl2.5",
+          "entry": "carry",
+          "take": 0.75,
+          "stop": 2.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.6609195402298851,
+        "trades": 174,
+        "wins": 115,
+        "profitFactor": 1.2728134284034047,
+        "netSharpe": 0.6124126447492355,
+        "wilson95": [
+          0.5877811810750897,
+          0.7271060244806247
+        ],
+        "blockInterval95": [
+          0.591715976331361,
+          0.7272853535353535
+        ],
+        "netExpectancyUsd": 141.5263289174403,
+        "averageWinUsd": 999.05099046906,
+        "averageLossUsd": -1529.9200452933442
+      }
+    },
+    {
+      "validation": {
+        "id": "trend_tp0.5_sl1.5",
+        "config": {
+          "id": "trend_tp0.5_sl1.5",
+          "entry": "trend",
+          "take": 0.5,
+          "stop": 1.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5078534031413613,
+        "trades": 191,
+        "wins": 97,
+        "profitFactor": 0.6958252475072126,
+        "netSharpe": -1.0350615709203232,
+        "wilson95": [
+          0.43750054278981076,
+          0.577896590952453
+        ],
+        "blockInterval95": [
+          0.4426229508196721,
+          0.5759315899134523
+        ],
+        "netExpectancyUsd": -195.96186959555783,
+        "averageWinUsd": 882.6941058868068,
+        "averageLossUsd": -1309.0430357848065
+      },
+      "comparison": {
+        "id": "trend_tp0.5_sl1.5",
+        "config": {
+          "id": "trend_tp0.5_sl1.5",
+          "entry": "trend",
+          "take": 0.5,
+          "stop": 1.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5525114155251142,
+        "trades": 219,
+        "wins": 121,
+        "profitFactor": 0.9190244930304926,
+        "netSharpe": -0.25501783269274014,
+        "wilson95": [
+          0.4863151769493061,
+          0.6168972150432745
+        ],
+        "blockInterval95": [
+          0.4884765834315722,
+          0.6153846153846154
+        ],
+        "netExpectancyUsd": -45.55172246346923,
+        "averageWinUsd": 935.7007089711446,
+        "averageLossUsd": -1257.0980918878397
+      }
+    },
+    {
+      "validation": {
+        "id": "trend_tp0.5_sl2.5",
+        "config": {
+          "id": "trend_tp0.5_sl2.5",
+          "entry": "trend",
+          "take": 0.5,
+          "stop": 2.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5403726708074534,
+        "trades": 161,
+        "wins": 87,
+        "profitFactor": 0.6469331304190689,
+        "netSharpe": -1.0912373690911663,
+        "wilson95": [
+          0.46334706624244665,
+          0.6155165891328719
+        ],
+        "blockInterval95": [
+          0.4645045329959941,
+          0.6130952380952381
+        ],
+        "netExpectancyUsd": -250.37283792253356,
+        "averageWinUsd": 848.9776573669191,
+        "averageLossUsd": -1542.8524742763498
+      },
+      "comparison": {
+        "id": "trend_tp0.5_sl2.5",
+        "config": {
+          "id": "trend_tp0.5_sl2.5",
+          "entry": "trend",
+          "take": 0.5,
+          "stop": 2.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.6256684491978609,
+        "trades": 187,
+        "wins": 117,
+        "profitFactor": 1.0387315566717696,
+        "netSharpe": 0.10239155829439606,
+        "wilson95": [
+          0.5544309726982822,
+          0.6918467506561542
+        ],
+        "blockInterval95": [
+          0.5568166461916462,
+          0.6891242014185824
+        ],
+        "netExpectancyUsd": 22.034432934310644,
+        "averageWinUsd": 944.4870258423521,
+        "averageLossUsd": -1519.779186640558
+      }
+    },
+    {
+      "validation": {
+        "id": "trend_tp0.75_sl1.5",
+        "config": {
+          "id": "trend_tp0.75_sl1.5",
+          "entry": "trend",
+          "take": 0.75,
+          "stop": 1.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5222222222222223,
+        "trades": 180,
+        "wins": 94,
+        "profitFactor": 0.7651212015831811,
+        "netSharpe": -0.7589562818820095,
+        "wilson95": [
+          0.4495514284463794,
+          0.593964327201549
+        ],
+        "blockInterval95": [
+          0.45303623659408515,
+          0.5909153691612256
+        ],
+        "netExpectancyUsd": -152.5011292434969,
+        "averageWinUsd": 951.2707235667907,
+        "averageLossUsd": -1358.9494334779977
+      },
+      "comparison": {
+        "id": "trend_tp0.75_sl1.5",
+        "config": {
+          "id": "trend_tp0.75_sl1.5",
+          "entry": "trend",
+          "take": 0.75,
+          "stop": 1.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.526829268292683,
+        "trades": 205,
+        "wins": 108,
+        "profitFactor": 0.8506119884669731,
+        "netSharpe": -0.47376761705300263,
+        "wilson95": [
+          0.45861916628441224,
+          0.5940523677209325
+        ],
+        "blockInterval95": [
+          0.46303562145703886,
+          0.5913512323943662
+        ],
+        "netExpectancyUsd": -90.70083402519154,
+        "averageWinUsd": 980.2957932600269,
+        "averageLossUsd": -1283.1506870850226
+      }
+    },
+    {
+      "validation": {
+        "id": "trend_tp0.75_sl2.5",
+        "config": {
+          "id": "trend_tp0.75_sl2.5",
+          "entry": "trend",
+          "take": 0.75,
+          "stop": 2.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.5337837837837838,
+        "trades": 148,
+        "wins": 79,
+        "profitFactor": 0.612943383719915,
+        "netSharpe": -1.1690777367385572,
+        "wilson95": [
+          0.4535777042836432,
+          0.6122804617117769
+        ],
+        "blockInterval95": [
+          0.45863878446115286,
+          0.60625
+        ],
+        "netExpectancyUsd": -293.2556235360218,
+        "averageWinUsd": 870.0151975431006,
+        "averageLossUsd": -1625.1164186845824
+      },
+      "comparison": {
+        "id": "trend_tp0.75_sl2.5",
+        "config": {
+          "id": "trend_tp0.75_sl2.5",
+          "entry": "trend",
+          "take": 0.75,
+          "stop": 2.5,
+          "max_hold": 10
+        },
+        "roundTripWinRate": 0.615819209039548,
+        "trades": 177,
+        "wins": 109,
+        "profitFactor": 1.0363096622200565,
+        "netSharpe": 0.0958462674513944,
+        "wilson95": [
+          0.5424248876684948,
+          0.6842930356847549
+        ],
+        "blockInterval95": [
+          0.5515415157425467,
+          0.6828023091838532
+        ],
+        "netExpectancyUsd": 21.806992850576886,
+        "averageWinUsd": 1010.6711952438047,
+        "averageLossUsd": -1563.2841551032736
+      }
+    }
+  ],
+  "illustrativeId": "carry_tp0.5_sl2.5",
+  "illustrativeSelection": "posthoc_example_failed_validation",
+  "sourceSha256": "1b537d882b63ae8f2cc72c8f9c737f60579299e47341e3265245adf26cd281f5"
+}

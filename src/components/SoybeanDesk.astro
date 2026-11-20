@@ -1,0 +1,35 @@
+---
+import SoybeanStrategies from './SoybeanStrategies.astro';
+import SoybeanResearchLab from './SoybeanResearchLab.astro';
+import RagResearch from './RagResearch.astro';
+import AgroMonitor from './AgroMonitor.astro';
+import research from '../../public/research/soybeans/research.json';
+import '../styles/soybean-desk.css';
+const { replay = false, standalone = false } = Astro.props;
+const Title = standalone ? 'h1' : 'h2';
+---
+<section class="soy-desk" id="soybean-intelligence" aria-labelledby="soy-desk-title">
+ <header class="soy-desk-header">
+  <div class="soy-desk-heading"><p class="soy-desk-eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21V4m0 11C4 15 4 8 4 8s8-1 8 7Zm0-5c7 0 7-7 7-7s-7-1-7 7Z"/></svg> EVENTLINE / AGRICULTURAL RESEARCH</p><Title id="soy-desk-title">Soybean intelligence<span>Research you can inspect.</span></Title><p>From the current futures contract to the evidence behind a strategy. Every result has a date, a sample and a clear definition.</p></div>
+  <a class="soy-desk-download" href="/research/soybeans/evidence-pack.zip" download>Download evidence pack <small>Reports, results &amp; trade ledger · ZIP</small></a>
+ </header>
+ <div class="soy-desk-overview" aria-label="Workspace scope">
+  <div><span>Signal monitor</span><strong>3 daily rules</strong><small>Named futures contract · 15s feed checks</small></div>
+  <div><span>Research universe</span><strong>{research.dailyTrials + research.swingTrials} configurations</strong><small>{research.dailyTrials} daily candidates + {research.swingTrials} swing rules</small></div>
+  <div><span>Research data through</span><strong>28 Mar 2024</strong><small>Current quotes carry their own timestamps</small></div>
+ </div>
+ <nav class="soy-desk-nav" aria-label="Soybean workspace sections"><a href="/fiagro-signals">Fiagro prediction tape</a><a href="#soybean-strategies">Strategy signals</a><a href="#soy-research-comparison">Research lab</a><a href="#market-monitor">Market pulse</a><a href="#soybean-evidence">Source evidence</a><a href="#soy-methodology">Methodology</a><a href={standalone ? '/fiagro-terminal#soybean-report' : '#soybean-report'}>Archived daily report</a><a href={standalone ? '/fiagro-terminal#fiagro-paper' : '#fiagro-paper'}>Fiagro paper account</a></nav>
+ <SoybeanStrategies />
+ <SoybeanResearchLab />
+ <div class="soy-desk-divider"><div><p class="soy-desk-eyebrow">MARKET CONTEXT</p><h2>Price action &amp; source evidence</h2></div><p>Provider observations and archived documents, each with its own observation time.</p></div>
+ <AgroMonitor />
+ <RagResearch replay={replay} />
+ <section class="soy-methodology" id="soy-methodology" aria-labelledby="soy-methodology-title">
+  <div><p class="soy-desk-eyebrow">READ THE EVIDENCE</p><h2 id="soy-methodology-title">Three numbers. Three different meanings.</h2><p>Use the metric that matches the decision you are making.</p></div>
+  <div class="soy-method-grid"><article><span class="soy-method-tag">DIRECTION</span><h3>Daily hit rate</h3><p>Correct directional calls divided by scored active decisions. Entry at t+1 close, outcome at t+2 close. Before costs; flat prices count as misses.</p></article><article><span class="soy-method-tag">ESTIMATE</span><h3>Historical hit estimate</h3><p>Beta(1,1) smoothed success frequency for the same rule and side, requiring 30 realized same-side decisions. It is not a calibrated predictive probability.</p></article><article><span class="soy-method-tag">TRADE OUTCOME</span><h3>Profitable closed trades</h3><p>Completed swing trades with positive P&amp;L after entry, exit and roll costs. A high win rate can coexist with large losses; inspect profit factor and net expectancy.</p></article></div>
+  <details><summary>Validation, timing &amp; uncertainty</summary><p>Research choices use 2016–2019. The 2020–March 2024 comparison has been inspected in earlier experiments and is retrospective. Wilson and 21-session block intervals do not correct for all accumulated trials. No model has been promoted from these experiments into a validated live forecast.</p><p>Current-contract signal histories are scored chronologically. The trend ensemble needs 256 completed daily bars; carry needs 63 same-date curve observations. Missing history produces an unavailable estimate. Research accuracy is never substituted for current-contract accuracy.</p><p>One-minute provider observations and 15-second checks are not exchange tick streaming. Histories are cached for up to five minutes. Archived or stale observations remain explicitly dated.</p></details>
+  <details><summary>Costs, position sizing &amp; the RL paper</summary><p>Research uses US$100,000 initial capital, a US$10,000 annual risk budget, fractional futures and a 2× notional entry cap. Costs are 2 bps per side plus US$2.50 per contract side, including rolls and final liquidation. Annual P&amp;L is measured against initial capital without reinvestment. Margin, taxes and collateral interest are outside this simulation.</p><p>The added reinforcement-learning paper studies optimal execution of an existing order. The directional Q-bandit is a separate experiment, not a reproduction of the paper's DQN. Its Q values are not probabilities.</p><p>Soybean futures research and the BRL Fiagro paper account concern different instruments. The paper account uses historical B3 fund prices and does not execute soybean strategy signals.</p></details>
+ </section>
+ <slot />
+ <div class="soy-desk-end"><span>Eventline Research · Soybean workspace</span><a href="#soybean-intelligence">Back to workspace overview</a></div>
+</section>

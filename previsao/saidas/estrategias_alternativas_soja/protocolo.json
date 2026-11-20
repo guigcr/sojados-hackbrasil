@@ -1,0 +1,83 @@
+{
+  "phase": 3,
+  "prior_accuracy_candidates": 84,
+  "validation": [
+    "2016-01-01",
+    "2019-12-31"
+  ],
+  "comparison": [
+    "2020-01-01",
+    "2024-03-28"
+  ],
+  "prospective": false,
+  "daily_target": "Unchanged: price move from t+1 close to t+2 close; unchanged prices are misses",
+  "daily_families": "Calendar month/weekday/month-weekday posterior; Donchian20/60/120; trend pullback; carry+trend unanimity; carry strength",
+  "daily_selection": "validation Wilson lower bound, >=100 signals, >=10% coverage",
+  "swing_target": "Different metric: fraction of completed trades with strictly positive P&L AFTER all costs; never presented as daily directional accuracy",
+  "swing_configurations": [
+    {
+      "id": "carry_tp0.5_sl1.5",
+      "entry": "carry",
+      "take": 0.5,
+      "stop": 1.5,
+      "max_hold": 10
+    },
+    {
+      "id": "carry_tp0.5_sl2.5",
+      "entry": "carry",
+      "take": 0.5,
+      "stop": 2.5,
+      "max_hold": 10
+    },
+    {
+      "id": "carry_tp0.75_sl1.5",
+      "entry": "carry",
+      "take": 0.75,
+      "stop": 1.5,
+      "max_hold": 10
+    },
+    {
+      "id": "carry_tp0.75_sl2.5",
+      "entry": "carry",
+      "take": 0.75,
+      "stop": 2.5,
+      "max_hold": 10
+    },
+    {
+      "id": "trend_tp0.5_sl1.5",
+      "entry": "trend",
+      "take": 0.5,
+      "stop": 1.5,
+      "max_hold": 10
+    },
+    {
+      "id": "trend_tp0.5_sl2.5",
+      "entry": "trend",
+      "take": 0.5,
+      "stop": 2.5,
+      "max_hold": 10
+    },
+    {
+      "id": "trend_tp0.75_sl1.5",
+      "entry": "trend",
+      "take": 0.75,
+      "stop": 1.5,
+      "max_hold": 10
+    },
+    {
+      "id": "trend_tp0.75_sl2.5",
+      "entry": "trend",
+      "take": 0.75,
+      "stop": 2.5,
+      "max_hold": 10
+    }
+  ],
+  "swing_entry": "carry sign or EWMA32/128 sign; decision at close t, entry close t+1; EWMA63 unit-dollar-volatility frozen at decision; quantity fixed at entry subject to observed notional cap",
+  "swing_exit": "thresholds observed at daily closes; timeout signalled after10 sessions, executes next close (up to11 sessions); scheduled end liquidation; no intraday highs/lows fabricated",
+  "swing_selection": "validation win rate>=60%, >=50 closed trades, positive net Sharpe and profit factor>1; max Wilson lower bound; no final reselection",
+  "swing_acceptance": "selected final win rate>=60%, >=100 closed trades, positive net Sharpe and profit factor>1; Wilson lower>50%; still retrospective only",
+  "risk": "USD100k initial capital, USD10k annual risk budget, gross cap2x, fractional futures; no reinvestment, margin or taxes",
+  "costs": "2bps of notional plus USD2.50 per contract side; entry, exit and roll charged; notional roll cost uses observed old/new reference prices",
+  "seasonal": "Dirichlet(1,1,1) side frequencies updated only after source+2 outcome; minimum40 same-bucket mature labels; thresholds .55/.60/.65",
+  "multiple_testing": "All candidates recorded; 2020–March2024 comparison already inspected in earlier rounds"
+}

@@ -1,0 +1,28 @@
+{
+  "daily": {
+    "model": "breakout_120",
+    "period": "validation",
+    "n": 395,
+    "wins": 204,
+    "accuracy": 0.5164556962025316,
+    "coverage": 0.3965863453815261,
+    "eligible_sessions": 996,
+    "wilson95": [
+      0.46725331551785365,
+      0.5653410893828775
+    ],
+    "flat_price_misses": 5,
+    "sessions": 998,
+    "annual_return": 0.011068453859154939,
+    "annual_vol": 0.08039233211948833,
+    "sharpe": 0.1376804673697453,
+    "total_return": 0.043834591077129614,
+    "max_drawdown": -0.11912220659497408,
+    "annual_cost": 0.0010650821800888461,
+    "active_fraction": 0.39579158316633267,
+    "annual_turnover": 4.219199975249825,
+    "positive_years": 2,
+    "years": 4
+  },
+  "swing": null
+}

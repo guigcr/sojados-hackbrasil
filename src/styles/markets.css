@@ -4,6 +4,7 @@
 .live-print:empty{display:none}.compare-logo{display:inline-flex;align-items:center;gap:8px}
 
 .workspace-switch { display: flex; gap: 4px; margin-left: auto; padding: 4px; background: #f5f7fa; border: 1px solid var(--line); border-radius: 7px; }
+.workspace-header>.workspace-switch{min-width:0;max-width:100%;overflow:auto;flex-shrink:1}.workspace-header>.workspace-switch a{white-space:nowrap;flex-shrink:0}.sidebar{overflow-y:auto}
 .workspace-switch a { margin: 0; padding: 7px 12px; }
 .workspace-switch a[aria-current="page"] { color: var(--green); background: #eaf4ef; font-weight: 600; }
 @media (max-width: 540px) {

@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "target": 0.6,
+  "targetMet": false,
+  "livePromoted": false,
+  "status": "retrospective_research_only",
+  "start": "2020-01-01",
+  "end": "2024-03-28",
+  "trials": 42,
+  "selected": {
+    "label": "Contextual Q-bandit",
+    "model": "q_bandit",
+    "accuracy": 0.5168161434977578,
+    "n": 892,
+    "wins": 461,
+    "coverage": 0.8479087452471483,
+    "validationAccuracy": 0.49078341013824883,
+    "interval95": [
+      0.48027146171693735,
+      0.5497419299307855
+    ]
+  },
+  "models": [
+    {
+      "label": "Market logistic",
+      "model": "logistic_market",
+      "validationAccuracy": 0.48131868131868133,
+      "accuracy": 0.51431718061674,
+      "n": 908,
+      "coverage": 0.8631178707224335,
+      "netSharpe": 0.4104442680479352,
+      "interval95": [
+        0.48194096929478636,
+        0.5456523577275624
+      ],
+      "pairedVsBlend": {
+        "n": 819,
+        "model_accuracy": 0.5213675213675214,
+        "baseline_accuracy": 0.5347985347985348,
+        "difference": -0.013431013431013432,
+        "difference_ci95": [
+          -0.04637336504161712,
+          0.0208078335373317
+        ]
+      }
+    },
+    {
+      "label": "Curve + cross-market logistic",
+      "model": "logistic_curve",
+      "validationAccuracy": 0.48642533936651583,
+      "accuracy": 0.5256281407035176,
+      "n": 995,
+      "coverage": 0.9458174904942965,
+      "netSharpe": 0.5704354908998391,
+      "interval95": [
+        0.49594174408801406,
+        0.5545634920634921
+      ],
+      "pairedVsBlend": {
+        "n": 909,
+        "model_accuracy": 0.5291529152915292,
+        "baseline_accuracy": 0.5346534653465347,
+        "difference": -0.005500550055005501,
+        "difference_ci95": [
+          -0.0329134104289952,
+          0.01877004142711288
+        ]
+      }
+    },
+    {
+      "label": "Boosted classifier",
+      "model": "boosted_curve",
+      "validationAccuracy": 0.48558758314855877,
+      "accuracy": 0.5529411764705883,
+      "n": 935,
+      "coverage": 0.8887832699619772,
+      "netSharpe": 1.310204146806553,
+      "interval95": [
+        0.5239472523250105,
+        0.580487990501994
+      ],
+      "pairedVsBlend": {
+        "n": 839,
+        "model_accuracy": 0.5494636471990465,
+        "baseline_accuracy": 0.5399284862932062,
+        "difference": 0.009535160905840286,
+        "difference_ci95": [
+          -0.01655639684481377,
+          0.03651878045142679
+        ]
+      }
+    },
+    {
+      "label": "Extra Trees",
+      "model": "extra_trees",
+      "validationAccuracy": 0.48295454545454547,
+      "accuracy": 0.513874614594039,
+      "n": 973,
+      "coverage": 0.9249049429657795,
+      "netSharpe": 0.12865983624455327,
+      "interval95": [
+        0.48403046878753636,
+        0.5423635607740375
+      ],
+      "pairedVsBlend": {
+        "n": 884,
+        "model_accuracy": 0.5214932126696833,
+        "baseline_accuracy": 0.5339366515837104,
+        "difference": -0.012443438914027148,
+        "difference_ci95": [
+          -0.037653248496374477,
+          0.012078672607324375
+        ]
+      }
+    },
+    {
+      "label": "Contextual Q-bandit",
+      "model": "q_bandit",
+      "validationAccuracy": 0.49078341013824883,
+      "accuracy": 0.5168161434977578,
+      "n": 892,
+      "coverage": 0.8479087452471483,
+      "netSharpe": 0.39403214521754304,
+      "interval95": [
+        0.48027146171693735,
+        0.5497419299307855
+      ],
+      "pairedVsBlend": {
+        "n": 799,
+        "model_accuracy": 0.5294117647058824,
+        "baseline_accuracy": 0.5369211514392991,
+        "difference": -0.007509386733416771,
+        "difference_ci95": [
+          -0.03597819244604317,
+          0.019829866073401762
+        ]
+      }
+    },
+    {
+      "label": "Model ensemble",
+      "model": "ensemble",
+      "validationAccuracy": 0.4813477737665463,
+      "accuracy": 0.5205761316872428,
+      "n": 972,
+      "coverage": 0.9239543726235742,
+      "netSharpe": 0.6153484017120175,
+      "interval95": [
+        0.48846908275733236,
+        0.5498031192579728
+      ],
+      "pairedVsBlend": {
+        "n": 874,
+        "model_accuracy": 0.528604118993135,
+        "baseline_accuracy": 0.5354691075514875,
+        "difference": -0.006864988558352402,
+        "difference_ci95": [
+          -0.03262315633443016,
+          0.017202328600469774
+        ]
+      }
+    }
+  ],
+  "sourceSha256": "b716411745ebab9b32c5346d667116fbda37e87efc8edba74cc4bccf5a87f3f0",
+  "paperScope": "Optimal order execution; not a demonstrated soybean direction predictor.",
+  "qAdaptation": "Full-information terminal Q-bandit; not a reproduction of the paper's DQN or execution environment."
+}

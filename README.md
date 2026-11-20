@@ -115,7 +115,156 @@ IEX is one exchange; SIP access depends on your account entitlement. Without cre
 - Configure `ANBIMA_CLIENT_ID` e `ANBIMA_CLIENT_SECRET` no servidor para as APIs de Preços e Índices de CRI/CRA e debêntures. As credenciais precisam ter acesso a esses endpoints. A seção Private Credit combina os preços com o registro SND onde há código correspondente. A consulta tem cache de cinco minutos. A data no painel é a referência publicada pela ANBIMA.
 - Para distribuição pública, proteja o acesso aos dados contratados conforme os direitos do feed. Tempo real B3 depende de contratar um sinal e integrar o protocolo do distribuidor escolhido. Nenhuma licença ou assinatura é ativada pelo app.
 
+## Soybean strategy monitor
+
+`/fiagro-terminal#soybean-strategies` and `/soybeans#soybean-strategies` show
+trend following, futures carry and their equal-weight combination through
+`GET /api/agro/strategies`. Run `npm run dev`, or `npm start` after building;
+the market API requires the existing Node server.
+
+The active named contract comes from the latest local soybean report. The
+monitor requests up to five years of daily prices for that contract and the
+next listed soybean maturity. It checks quotes every 15 seconds and caches
+daily histories for five minutes. Signals use completed daily bars only:
+decision at close t, entry at t+1 close, directional outcome at t+2 close.
+Trend requires 256 closes; carry requires 63 same-date curve observations.
+Current-contract accuracy excludes entry or outcome gaps longer than four
+calendar days, so sparse far-dated quotes are not scored as daily trades.
+Contracts, cutoff dates, provider quote timestamps, stale states and missing
+history remain visible. Public-provider snapshots can be delayed; they are not
+an exchange real-time stream. An expired report contract is not silently rolled.
+
+Directional accuracy is wins / realized active daily decisions; unchanged
+prices count as misses. Estimated hit chance is a Beta(1,1) historical frequency
+conditioned on the strategy and current side, requiring at least 30 realized
+same-side decisions. It is explicitly **not a calibrated predictive probability**.
+Wilson intervals, sample sizes and dates accompany the estimates. The API also
+reports a chronological Brier check that excludes not-yet-realized labels.
+
+The 2020–March 2024 benchmark is separate from current-contract results. Its
+dates and hit rates render in the HTML even if the API cannot connect. Provider
+outages show an explicitly archived benchmark snapshot, never a fabricated live
+signal. Named-contract rules are adaptations; continuous-curve benchmark
+performance is not assigned to the current contract.
+
+After rerunning the Python benchmark, regenerate the web evidence:
+
+```sh
+python3 scripts/export-soybean-strategies.py
+node --test tests/soybean-strategies.test.mjs tests/agro-live.test.mjs
+npm run build
+```
+
+The exporter derives directional outcomes from saved causal quantities and
+roll-adjusted daily price changes, preserving the benchmark input hashes.
+
+The panel also includes **Accuracy research · 60% target**, a dated comparison
+of six approaches and seven confidence thresholds. Run
+`previsao/melhorar_acuracia.py`, then `python3 scripts/export-soybean-accuracy.py`
+to refresh that evidence before rebuilding. Model selection uses 2016–2019;
+2020–March 2024 is a retrospective comparison already explored by the project.
+The first-round experiment did not confirm 60% or an operational upgrade. The
+added RL repository concerns optimal order execution; its separate Q-bandit
+adaptation is identified as research, without relabeling it as the original
+DQN paper or modifying the live strategy probabilities.
+
+The second round, `previsao/acuracia_soja_v2.py`, adds multi-window boosting,
+three soft regime experts, fixed recurrent memory, causal stacking,
+meta-labeling and expert agreement. Higher-level models train on actual
+walk-forward base predictions from 2010 onward. Run
+`python3 scripts/export-soybean-accuracy-v2.py` after the experiment to export
+its separate panel evidence. This adds 42 candidates for 84 accuracy trials
+across the two rounds. Even if the selected historical result reaches 60%,
+the reused 2020–March 2024 comparison remains retrospective and does not
+promote or calibrate a current live strategy.
+
+`previsao/estrategias_alternativas_soja.py` adds 21 classical daily candidates
+and eight separately labelled swing configurations. Export their evidence with
+`python3 scripts/export-soybean-alternatives.py`. The daily selection scored
+52.94%. A retrospective carry swing example recorded 66.49% profitable closed
+trades after costs (191 trades, PF 1.25, Sharpe 0.60), but lost money in the
+earlier validation (59.65%, PF 0.78, Sharpe −0.64). No swing configuration passed
+validation. The panel displays both periods and all eight rules; swing win rates
+never replace daily accuracy or current hit probabilities. Entries and exits
+wait for the following close; the ten-session timeout signal fills one session
+later. This is research using history ending in March 2024.
+
 ## Soybean RAG research on the website
+
+## Fiagro prediction tape
+
+`/fiagro-signals` is a dedicated page for predictions over time and publisher
+headlines, linked from the Fiagro terminal and research navigation. Select any
+of the 40 listed funds and 1-minute, 5-minute, 1-session or 5-session horizons.
+The intraday display checks public provider snapshots every 15 seconds; it is
+not exchange tick streaming, a market-making engine or HFT order execution.
+Daily archive fallback uses the selected fund's own B3 COTAHIST file, including
+when opening the static build without a market API. It never creates minute
+history from daily data or transfers soybean accuracy to Fiagro shares.
+
+`GET /api/fiagro/predictions?symbol=KNCA11&horizon=1d` validates the fund
+whitelist, provider symbol and BRL currency, discards future/incomplete bars,
+requires actual minute volume, and excludes minute session gaps from horizon
+labels. The baseline uses 40–60 already-matured horizon returns. It shows a mean
+price projection, empirical P10–P90 band and Dirichlet-smoothed up/down/no-change
+frequencies. These frequencies are uncalibrated. The frequency leader determines
+the class forecast; the mean price projection can point in another direction.
+Prices are not adjusted for distributions or corporate actions, and prediction
+hit rates are not trade profits. Flat predictions cannot inflate the separately
+reported non-flat directional hit rate.
+
+The timeline labels causal historical reconstructions separately from forecasts
+captured while the page is visible and unpaused. Captures are saved locally on
+the device (up to 1,000 total), preserve their issued values and receive outcomes
+only after the target observations arrive. Daily capture additionally requires a
+verified future session end; delayed/archive data cannot create prospective
+captures. Scored captures stay fixed across provider revisions. A quote outage
+retains last received observations with their original timestamps. Switching
+funds/horizons cancels obsolete requests; CSV exports preserve provenance,
+cutoffs, training count, probabilities and realized outcomes.
+
+`GET /api/fiagro/news?symbol=KNCA11` reads Google News RSS publisher headlines
+for that fund and the Fiagro sector, with a two-minute cache. Items retain their
+publication timestamps and distinguish exact ticker mentions from sector
+context. Headlines are not model inputs or generated news; an unavailable feed
+is explicit, and last received items retain their original dates.
+
+Run `node --test tests/fiagro-predictions.test.mjs` to check chronological
+training, immutable captures, missing-bar exclusions, separate flat outcomes,
+cache sharing, per-fund archives, request validation and news failure handling.
+
+The soybean MVP is available at `/soybeans` and inside
+`/fiagro-terminal#soybean-intelligence`. Both pages share the same signal
+monitor, research lab, market pulse, source evidence and methodology. The
+research lab filters 36 model/rule summaries and keeps daily direction separate
+from eight swing configurations. Earlier validation remains visible beside
+the retrospective comparison. The chart plots actual net benchmark P&L;
+series can be toggled independently. Current signal CSVs include data mode,
+quote state, cutoff, sample size and uncalibrated historical estimates.
+
+Downloads under `/research/soybeans/` include all 105 daily candidates plus
+three reference rules, all swing configurations, the 191-trade carry example,
+exact daily benchmark returns, four reports and a ZIP evidence pack with source
+hashes and original result/protocol JSON. Research remains readable if the
+current feed fails or JavaScript is disabled. The separate agricultural
+forecast sandbox is collapsed and explicitly labelled when it uses simulated
+data; it never supplies the measured strategy scores.
+
+After updating research outputs, refresh the exports, build, and check the MVP:
+
+```sh
+npm run export:soybean-research
+npm run build
+npm run check:soybean-mvp
+npm test
+```
+
+The production Node server (`npm start`) serves CSV, Markdown and ZIP downloads
+with the correct content types, and provides the market/research API. Opening
+`dist` on a static-only host preserves historical evidence but cannot provide
+current quotes or query the local research database. HTTP/browser verification
+requires a runtime that permits localhost listening; three existing research
+adapter integration tests bind a local test server.
 
 The **Soybean Intelligence** panel is available at `/fiagro-terminal#soybean-intelligence`
 and `/soybeans`. It queries the real `soja_rag` database through

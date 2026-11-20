@@ -1,5 +1,8 @@
 import { agroLiveMiddleware } from './agro-live.mjs';
 import { agroResearchMiddleware } from './agro-research.mjs';
+import { soybeanStrategyMiddleware } from './soybean-strategies.mjs';
+import { fiagroPredictionMiddleware } from './fiagro-predictions.mjs';
+import { fiagroNewsMiddleware } from './fiagro-news.mjs';
 import { strategyApi } from './strategy-api.mjs';
 import { researchFeeds } from './research-feeds.mjs';
 import { fixedIncomeMiddleware } from './fixed-income.mjs';
@@ -74,6 +77,9 @@ export function marketApiMiddleware(req, res, next) {
   const url = new URL(req.url || '/', 'http://localhost');
   if (url.pathname === '/api/agro/live') return void agroLiveMiddleware(req,res);
   if (url.pathname === '/api/agro/research') return void agroResearchMiddleware(req,res);
+  if (url.pathname === '/api/agro/strategies') return void soybeanStrategyMiddleware(req,res);
+  if (url.pathname === '/api/fiagro/predictions') return void fiagroPredictionMiddleware(req,res);
+  if (url.pathname === '/api/fiagro/news') return void fiagroNewsMiddleware(req,res);
   if (url.pathname.startsWith('/api/fixed-income/')) return void fixedIncomeMiddleware(req,res,url.pathname.split('/').at(-1));
   if (url.pathname.startsWith('/api/research/')) return void researchFeeds(req,res,url.pathname);
   if (url.pathname === '/api/strategy') return void strategyApi(req,res,url);

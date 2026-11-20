@@ -1,0 +1,33 @@
+---
+import '../styles/soybean-strategies.css';
+import benchmark from '../../public/soybean-strategy-benchmark.json';
+const percentage = (value: number) => (value * 100).toFixed(1) + '%';
+const labels: Record<string, string> = {trend:'Trend following', carry:'Futures carry', trend_carry:'Trend + carry'};
+---
+<section class="soy-strategies" id="soybean-strategies" aria-labelledby="soy-strategies-title">
+ <div class="soy-strategies-heading">
+  <div><p class="soy-strategies-eyebrow">CURRENT CONTRACT / DAILY DECISIONS</p><h2 id="soy-strategies-title">Strategy signals</h2><p>Follow direction, measured hit rates and the history behind each estimate.</p></div>
+  <div class="soy-strategies-actions"><span id="soy-strategy-state" role="status">Connecting</span><button type="button" id="soy-strategy-refresh">Refresh signals</button><button type="button" id="soy-strategy-export" disabled>Export signals CSV</button></div>
+ </div>
+ <div class="soy-strategies-market">
+  <div><span>Observed contract</span><strong id="soy-strategy-contract">—</strong><small id="soy-strategy-curve">Verifying both futures maturities…</small></div>
+  <div><span>Provider quote · ¢/bu</span><strong id="soy-strategy-price">—</strong><small id="soy-strategy-quote-time">Waiting for a quote timestamp</small></div>
+  <div><span>Daily signal cutoff</span><strong id="soy-strategy-cutoff">—</strong><small>Completed daily bars only</small></div>
+ </div>
+ <p id="soy-strategy-notice" class="soy-strategy-notice" role="status">Checking current contract history. Historical research is available below while the feed connects.</p>
+ <div class="soy-strategy-grid" id="soy-strategy-cards" aria-busy="true">
+  {['Trend following', 'Futures carry', 'Trend + carry'].map(label => <article class="soy-strategy-card soy-strategy-loading"><div class="soy-strategy-card-top"><h3>{label}</h3><span class="soy-strategy-signal">Waiting for feed</span></div><span class="soy-strategy-skeleton" aria-hidden="true"></span><p class="soy-strategy-muted">Checking completed observations and realized outcomes…</p></article>)}
+ </div>
+ <p class="soy-strategy-definition"><strong>What counts as a hit?</strong> The signal predicts the move from the entry close to the following close. Entry waits one session after the decision. Flat signals are excluded; unchanged prices count as misses. Directional hit rates are measured before costs.</p>
+ <details class="soy-strategy-evidence" id="soy-benchmark-evidence">
+  <summary><span>Reference benchmark · separate from the current contract</span><span id="soy-benchmark-period">{benchmark.start} to {benchmark.end}</span></summary>
+  <p class="soy-strategy-muted">Archived continuous-futures research. Returns include costs and do not establish the probability of today's signal.</p>
+  <div class="soy-strategy-table-wrap" role="region" aria-label="Reference benchmark" tabindex="0"><table><caption class="soy-strategy-sr">Historical soybean strategy benchmark</caption><thead><tr><th scope="col">Strategy</th><th scope="col">Directional hit rate</th><th scope="col">Hits / decisions</th><th scope="col">Net Sharpe</th><th scope="col">Annual P&amp;L / initial capital</th><th scope="col">Max. drawdown</th></tr></thead><tbody id="soy-strategy-benchmark">{benchmark.strategies.map(row => {
+   const wins = row.records.filter(record => record.correct).length;
+   return <tr><td>{labels[row.id]}</td><td>{percentage(wins / row.records.length)}</td><td>{wins} / {row.records.length}</td><td>{row.metrics.sharpe.toFixed(2)}</td><td>{percentage(row.metrics.annual_return)}</td><td>{percentage(row.metrics.max_drawdown)}</td></tr>;
+  })}</tbody></table></div>
+ </details>
+ <div class="soy-strategy-footer"><p id="soy-strategy-check" role="status">Checks every 15 seconds while this page is visible. Signals update with completed daily bars.</p><a href="#soy-methodology">Understand probability and sample size</a></div>
+ <noscript><p class="soy-strategy-notice">Enable JavaScript for current market data. The measured research below remains available.</p></noscript>
+</section>
+<script>import '../scripts/soybean-strategies.js';</script>

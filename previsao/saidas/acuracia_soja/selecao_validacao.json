@@ -1,0 +1,26 @@
+{
+  "model": "q_bandit",
+  "threshold": 0.5,
+  "period": "validation",
+  "n": 868,
+  "wins": 426,
+  "accuracy": 0.49078341013824883,
+  "coverage": 0.8714859437751004,
+  "eligible_sessions": 996,
+  "wilson95": [
+    0.4576402389029099,
+    0.524007800613767
+  ],
+  "flat_price_misses": 15,
+  "sessions": 998,
+  "annual_return": -0.0076024222444717295,
+  "annual_vol": 0.09784608984010208,
+  "sharpe": -0.07769776244401222,
+  "total_return": -0.030108005555487316,
+  "max_drawdown": -0.2492912285600457,
+  "annual_cost": 0.007808116139385699,
+  "active_fraction": 0.8697394789579158,
+  "annual_turnover": 30.9292649506597,
+  "positive_years": 2,
+  "years": 4
+}

@@ -1,0 +1,26 @@
+{
+  "period": "validation",
+  "model": "reservoir",
+  "threshold": 0.5,
+  "n": 890,
+  "wins": 438,
+  "accuracy": 0.49213483146067416,
+  "coverage": 0.893574297188755,
+  "eligible_sessions": 996,
+  "wilson95": [
+    0.4593942644357468,
+    0.5249430026916125
+  ],
+  "flat_price_misses": 15,
+  "sessions": 998,
+  "annual_return": -0.03930045263683139,
+  "annual_vol": 0.09775817114868597,
+  "sharpe": -0.4020170608250956,
+  "total_return": -0.15564226877602283,
+  "max_drawdown": -0.3070921942723295,
+  "annual_cost": 0.011746192653542053,
+  "active_fraction": 0.8917835671342685,
+  "annual_turnover": 46.26068253955078,
+  "positive_years": 2,
+  "years": 4
+}

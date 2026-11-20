@@ -1,0 +1,58 @@
+---
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '../styles/fiagro-signals.css';
+import brazil from '../data/brazil-stocks.json';
+const funds = brazil.agribusiness;
+---
+<!doctype html>
+<html lang="en">
+ <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Fiagro Prediction Tape · Eventline</title><meta name="description" content="Follow Fiagro price predictions over time, compare forecasts with observed prices, and read fund and sector news. Intraday and medium-horizon views with dated evidence." /><link rel="icon" href="/favicon.svg" /></head>
+ <body class="signal-page">
+  <a class="signal-skip" href="#content">Skip to predictions</a>
+  <header class="signal-header"><a class="signal-brand" href="/">eventline<span>RESEARCH</span></a><nav aria-label="Fiagro navigation"><a href="/fiagro-signals" aria-current="page">Prediction tape</a><a href="/fiagro-terminal">Paper account</a><a href="/soybeans">Soybean research</a></nav></header>
+  <main id="content" class="signal-main">
+   <div class="signal-heading"><div><p class="signal-eyebrow">BRAZIL / FIAGRO / PRICE PREDICTIONS</p><h1>Watch the prediction.<br/><span>Then watch the outcome.</span></h1><p>One timeline for short and medium horizons. Actual fund prices, dated predictions and the news around them.</p></div><div class="signal-session"><span id="fp-state" role="status">Opening daily history</span><p id="fp-check">Waiting for an observation timestamp</p></div></div>
+   <div class="signal-controls">
+    <label class="signal-fund">Fiagro<select id="fp-symbol">{funds.map(fund => <option value={fund.ticker} selected={fund.ticker==='KNCA11'}>{fund.ticker} · {fund.name}</option>)}</select></label>
+    <div class="signal-horizons"><span>Prediction horizon</span><div role="group" aria-label="Prediction horizon">{[['1m','1 minute','Intraday'],['5m','5 minutes','Intraday'],['1d','1 session','MFT view'],['5d','5 sessions','MFT view']].map(([value,label,scope]) => <button type="button" data-horizon={value} aria-pressed={value==='1d'}><span>{scope}</span>{label}</button>)}</div></div>
+    <div class="signal-toolbar"><button type="button" id="fp-refresh">Refresh</button><button type="button" id="fp-pause" aria-pressed="false">Pause updates</button><button type="button" id="fp-export" disabled>Export timeline CSV</button></div>
+   </div>
+   <p class="signal-notice" id="fp-notice" role="status">Daily predictions use the selected fund's own prices. Intraday views require completed traded minute bars. Historical data is never presented as a current quote.</p>
+   <div class="signal-stats" aria-label="Prediction summary">
+    <div><span id="fp-price-label">Last observed close · BRL</span><strong id="fp-price">—</strong><small id="fp-price-time">Waiting for fund history</small></div>
+    <div><span>Baseline price projection · BRL</span><strong id="fp-forecast">—</strong><small id="fp-band">Empirical P10–P90 band</small></div>
+    <div><span id="fp-estimate-label">Historical side frequency</span><strong id="fp-estimate">—</strong><small id="fp-estimate-note">Uncalibrated · not a forecast hit probability</small></div>
+    <div><span>Displayed directional hit rate</span><strong id="fp-accuracy">—</strong><small id="fp-accuracy-note">Resolved up/down forecasts only</small></div>
+   </div>
+   <div class="signal-workspace">
+    <section class="signal-chart-panel" aria-labelledby="fp-chart-title">
+     <div class="signal-panel-heading"><div><p class="signal-eyebrow">PRICE / EXPECTATION / OBSERVED OUTCOME</p><h2 id="fp-chart-title">KNCA11 · next observed session</h2></div><span id="fp-direction" data-direction="mixed">Waiting for data</span></div>
+     <div class="signal-chart-legend"><span><i class="signal-actual"></i>Observed close</span><span><i class="signal-predicted"></i>Baseline forecast at its target</span><span><i class="signal-pending"></i>Latest pending projection</span></div>
+     <div class="signal-chart"><canvas id="fp-chart" role="img" aria-label="Selected Fiagro observed closing prices and historical price projections"></canvas><p id="fp-chart-empty" class="signal-chart-empty">Loading dated price observations…</p></div>
+     <p id="fp-chart-caption" class="signal-chart-caption">Hover or focus the timeline rows for exact forecast and outcome values.</p>
+     <div class="signal-probabilities"><div><span>Up frequency</span><strong id="fp-up">—</strong></div><div><span>Down frequency</span><strong id="fp-down">—</strong></div><div><span>No-change frequency</span><strong id="fp-flat">—</strong></div></div>
+     <p class="signal-frequency-note" id="fp-sample">Frequencies describe recent matured returns; they are not calibrated predictive probabilities.</p>
+    </section>
+    <aside class="signal-news-panel" aria-labelledby="fp-news-title">
+     <div class="signal-news-heading"><div><p class="signal-eyebrow">FUND &amp; SECTOR CONTEXT</p><h2 id="fp-news-title">News wire</h2></div><button type="button" id="fp-news-refresh">Refresh news</button></div>
+     <p id="fp-news-status" class="signal-news-status" role="status">Looking for dated publisher headlines…</p>
+     <div id="fp-news-list" class="signal-news-list"><p class="signal-empty">Headlines will show publication time, publisher and whether the selected fund is mentioned.</p></div>
+     <p class="signal-news-note">News provides context and is not an input to this price-only baseline. A sector story does not establish an effect on a particular fund.</p>
+     <a id="fp-news-search" class="signal-news-search" href="https://news.google.com/search?q=KNCA11%20Fiagro&amp;hl=pt-BR&amp;gl=BR&amp;ceid=BR%3Apt-419" target="_blank" rel="noopener noreferrer">Open publisher search</a>
+    </aside>
+   </div>
+   <section class="signal-tape" aria-labelledby="fp-tape-title">
+    <div class="signal-tape-heading"><div><p class="signal-eyebrow">FORECASTS OVER TIME</p><h2 id="fp-tape-title">Prediction timeline</h2><p id="fp-tape-count" role="status">Waiting for the first observations</p></div><div class="signal-tape-filters"><label>Record type<select id="fp-origin"><option value="all">All records</option><option value="captured">Captured in this browser</option><option value="reconstructed">Historical reconstruction</option></select></label><label>Visible rows<select id="fp-window"><option value="20">Latest 20</option><option value="60" selected>Latest 60</option><option value="120">Latest 120</option></select></label></div></div>
+    <p class="signal-capture-note" id="fp-capture-note">Captures are saved on this device while the page is open. Reconstructed history is labelled separately and does not count as a prediction issued in the past.</p>
+    <div class="signal-table-wrap" role="region" aria-label="Dated Fiagro predictions and observed outcomes" tabindex="0"><table><caption class="signal-sr">One row per forecast. Historical reconstructions and browser-captured forecasts have separate provenance labels. Prices are BRL per fund unit.</caption><thead><tr><th scope="col">Data cutoff / record</th><th scope="col">Predicted direction</th><th scope="col">Side frequency</th><th scope="col">Price projection</th><th scope="col">Observed at target</th><th scope="col">Outcome</th></tr></thead><tbody id="fp-tape-rows"><tr><td colspan="6" class="signal-table-empty">Loading the selected fund's price history…</td></tr></tbody></table></div>
+   </section>
+   <details class="signal-method"><summary>How the timeline, horizons and results work</summary><div class="signal-method-grid"><div><h3>A monitoring screen, with explicit data limits</h3><p>The intraday view uses completed, traded 1-minute observations and checks the provider every 15 seconds. This HFT-style display does not provide exchange tick data, order-book signals, order execution or HFT latency. The MFT view uses one or five observed daily sessions.</p><a href="https://www.b3.com.br/colocation" target="_blank" rel="noopener noreferrer">B3 market infrastructure reference</a></div><div><h3>Every forecast uses only its own past</h3><p>The baseline uses the most recent 60 matured returns matching the selected horizon, requiring at least 40. Price projection uses the mean return. The band is the empirical 10th–90th return percentile. Up, down and no-change frequencies use Dirichlet(1,1,1) smoothing and are uncalibrated. Direction follows the most frequent class; the price projection uses the mean return, so they can differ. Five-bar returns overlap.</p></div><div><h3>Observed direction is separate from profitability</h3><p>The hit rate shown here scores only resolved up/down predictions. No-change predictions are reported separately and cannot inflate that rate. Gaps or missing minute bars are left unscored. Fund distributions, corporate actions, fees and slippage are not adjusted; these are price forecasts, not simulated trade returns.</p></div><div><h3>Captured means captured here</h3><p>Browser captures are created only when a supported future target remains observable. Their forecast values are frozen. Later observations add outcomes; provider revisions do not rewrite scored captures. Capture stops while paused, hidden or closed. Historical reconstructions are computed causally today and labelled as retrospective.</p></div></div></details>
+   <footer class="signal-footer"><span>Eventline Research · Fiagro prediction tape</span><a href="/fiagro-terminal#soybean-intelligence">Open complete research workspace</a></footer>
+   <noscript><p class="signal-notice">Enable JavaScript to load the selected fund's predictions and news. You can still open the research workspace or publisher search.</p></noscript>
+   <script id="fp-directory" type="application/json" set:html={JSON.stringify(funds.map(fund=>({symbol:fund.ticker,name:fund.name}))).replaceAll('<','\u003c')} />
+  </main>
+  <script>import '../scripts/fiagro-signals.js';</script>
+ </body>
+</html>

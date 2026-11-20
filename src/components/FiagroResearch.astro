@@ -7,14 +7,14 @@ const q = report?.quantitativo;
 const climate = report?.mesa?.analista_clima;
 const number = (v: number) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(v);
 ---
-<section class="ft-research" aria-labelledby="research-title">
+<section class="ft-research" id="soybean-report" aria-labelledby="research-title">
  <div class="ft-section-title"><div><p class="ft-eyebrow">AGRICULTURAL RESEARCH</p><h2 id="research-title">Soybean outlook</h2></div><a href="/soybeans">Full forecasting workspace ↗</a></div>
  {q ? <>
  <p class="ft-muted">{report.contrato} · Target {report.alvo} · Data cutoff {report.corte} · Archived research</p>
  <div class="ft-research-metrics">
   <div><span>Central price</span><strong>{number(q.preço_central)}</strong><small>US cents / bushel</small></div>
   <div><span>Empirical P10–P90</span><strong>{q.faixa_empírica_p10_p90.map(number).join(' – ')}</strong><small>{q.n_retornos_faixa} observed returns</small></div>
-  <div><span>Model up probability</span><strong>{number(q.direção.probabilidade_alta*100)}%</strong><small>Smoothed historical frequency</small></div>
+  <div><span>Historical up frequency</span><strong>{number(q.direção.probabilidade_alta*100)}%</strong><small>Smoothed frequency · uncalibrated</small></div>
   <div><span>Daily volatility</span><strong>{number(q.volatilidade_diária*100)}%</strong><small>{q.n_fechamentos} closing prices</small></div>
  </div>
  <p class="ft-muted">The central forecast carries forward the last close. The empirical band has unvalidated future coverage. This report describes a soybean futures contract. Fiagro holdings have their own credit, liquidity and interest-rate exposures.</p>
@@ -26,7 +26,7 @@ const number = (v: number) => new Intl.NumberFormat('en-US', { maximumFractionDi
   <p class="ft-muted">Last climate observation {climate?.última_data_observada} · {climate?.defasagem_dias} days behind the report cutoff.</p>
   <div class="ft-rain">{Object.entries(climate?.chuva_7d_mm || {}).map(([place,rain])=><span>{place.replaceAll('_',' ')} <strong>{String(rain)} mm / 7d</strong></span>)}</div>
   <ul>{report.mesa.analistas_fundamentos_e_notícias.map((item: {data: string; fonte: string})=><li>{item.data} · <a href={item.fonte} target="_blank" rel="noopener noreferrer">Report source ↗</a></li>)}</ul>
-  <p class="ft-muted">Local report {filename} · Regenerate the report in previsao and rebuild Eventline to publish updated research.</p>
+  <p class="ft-muted">Archived daily report · {filename} · Values remain tied to the displayed report cutoff.</p>
  </details>
  </> : <p class="ft-muted">No generated soybean report is available in the local forecast directory.</p>}
 </section>

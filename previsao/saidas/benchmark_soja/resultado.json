@@ -1,0 +1,597 @@
+{
+  "protocol": {
+    "periods": {
+      "validation": [
+        "2016-01-01",
+        "2019-12-31"
+      ],
+      "holdout": [
+        "2020-01-01",
+        "2024-03-28"
+      ]
+    },
+    "capital_usd": 100000.0,
+    "annual_dollar_risk": 10000.0,
+    "gross_notional_cap": 2.0,
+    "one_way_bps": 2.0,
+    "commission_usd_per_contract_side": 2.5,
+    "signal_to_pnl_lag_sessions": 2,
+    "volatility": "EWMA span 63, min 126; floor trailing 252-day std x 0.25",
+    "trend": "mean(sign(EWMA(fast)-EWMA(4*fast))), fast=16,32,64",
+    "carry": "sign(EWMA90((PRICE-CARRY)/(carry_year-price_year)/PRICE))",
+    "reversion": "z trailing 60, entry 2, exit 0.5, stop 4",
+    "pair": "252-day rolling OLS in contract USD, 252-day residual z, same entry/exit/stop",
+    "ml": "train 2010 onward, trailing 1260 rows, min 750, refit every 21 sessions; target t+2; labels realized by fit date",
+    "boosting": "HistGradientBoostingRegressor, leaves=7, iterations=100, lr=.05, min_leaf=60, l2=10, early_stopping=False",
+    "weather": "raw reanalysis, 7 calendar day lag, equal city weights; no historical vintages; exploratory only",
+    "selection": "highest net Sharpe on validation among active eligible rules; holdout only confirms or rejects",
+    "accounting": "fixed initial capital; additive P&L; no interest, taxes, FX, integer rounding or margin model"
+  },
+  "protocol_sha256": "bcab93803a079f811a2efad5b04cb6d93ac698ee4c817f550f5d250fc8b0ea3a",
+  "code_sha256": "b83c3a8b59b874452cfef70745d19764c9e67f7c4893486f1c52b86440760b73",
+  "runtime": {
+    "python": "3.14.10",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4"
+  },
+  "data": {
+    "SOYBEAN": {
+      "files": [
+        {
+          "path": "estratégias/pysystemtrade/data/futures/multiple_prices_csv/SOYBEAN.csv",
+          "sha256": "911a09de70eca193a756bf88a12eca98eb195a248f3007ade5573c029f0b1bf4"
+        },
+        {
+          "path": "estratégias/pysystemtrade/data/futures/adjusted_prices_csv/SOYBEAN.csv",
+          "sha256": "a49d86c4525892c5872470299bdae9ea223483a3eaa58564773f956baaaed016"
+        }
+      ],
+      "last_date": "2024-03-28"
+    },
+    "SOYMEAL": {
+      "files": [
+        {
+          "path": "estratégias/pysystemtrade/data/futures/multiple_prices_csv/SOYMEAL.csv",
+          "sha256": "00486aea8d0bf7253f70e249c039ba9d590d3f647009d95dcb7f39619aa3f218"
+        },
+        {
+          "path": "estratégias/pysystemtrade/data/futures/adjusted_prices_csv/SOYMEAL.csv",
+          "sha256": "f2112e982079dbbaa7e9893e750f99983c9667f9cb373fc7cbc63efc1956bb63"
+        }
+      ],
+      "last_date": "2024-03-28"
+    },
+    "SOYOIL": {
+      "files": [
+        {
+          "path": "estratégias/pysystemtrade/data/futures/multiple_prices_csv/SOYOIL.csv",
+          "sha256": "ee1f0aaa9289764be5ece8e1a0261aa25a7ae269d2cd66d14deb69a3544714a6"
+        },
+        {
+          "path": "estratégias/pysystemtrade/data/futures/adjusted_prices_csv/SOYOIL.csv",
+          "sha256": "02102ca8f7df30ad0bfaf6de3fffbd055a157a6264eb892992cb20040f4569f7"
+        }
+      ],
+      "last_date": "2024-03-28"
+    },
+    "common_sessions": 5977,
+    "common_start": "2000-01-03",
+    "common_end": "2024-03-28",
+    "gaps_over_5_calendar_days": 5
+  },
+  "model_audit": {
+    "logit_brier_all_oos": 0.25222070265995367,
+    "logit_predictions": 2759,
+    "ml_first_prediction": {
+      "logit": "2013-02-05",
+      "tree_price": "2013-02-05",
+      "tree_weather": "2014-02-07"
+    },
+    "climate_sha256": "8f7cf8503afa36139131a35d8632d5edcf1e73be178e18fd4bdbedbb2cd10482"
+  },
+  "crush": {
+    "sessions": 1054,
+    "matched_sessions": 279,
+    "coverage": 0.2647058823529412,
+    "status": "blocked: incomplete synchronized named-contract history; no synthetic fill"
+  },
+  "selected_on_validation": "reversion",
+  "retrospective_holdout_winner": "carry",
+  "decision": {
+    "status": "not_promoted",
+    "reasons": [
+      "validation champion does not beat the risk-targeted long benchmark on validation Sharpe",
+      "holdout Sharpe confidence interval does not establish positive performance"
+    ]
+  },
+  "forecast_benchmark": {
+    "horizon_sessions": 1,
+    "rows": [
+      {
+        "period": "validation",
+        "n": 997,
+        "mae_random_walk": 0.007067340568413957,
+        "mae_mean_10": 0.007495606185898521,
+        "brier_frequency": 0.2501244708536281,
+        "brier_project_logit": 0.251471794099644,
+        "brier_half": 0.25
+      },
+      {
+        "period": "holdout",
+        "n": 1053,
+        "mae_random_walk": 0.008210888102748212,
+        "mae_mean_10": 0.008748266612689244,
+        "brier_frequency": 0.2498089124352128,
+        "brier_project_logit": 0.25039218552869225,
+        "brier_half": 0.25
+      }
+    ],
+    "scope": "roll-adjusted return proxy; same logistic features/C as project; expanding train, min126, refit21; not the 17-bar ZSF27 contract"
+  },
+  "bootstrap": {
+    "cash": {
+      "sharpe_ci95": [
+        0.0,
+        0.0
+      ],
+      "annual_return_difference_ci95": [
+        -0.1632283003601007,
+        0.06337262394560089
+      ]
+    },
+    "long_1x": {
+      "sharpe_ci95": [
+        -0.38342072286000056,
+        1.3534018113953903
+      ],
+      "annual_return_difference_ci95": [
+        -0.023339124961290904,
+        0.10487149280076608
+      ]
+    },
+    "long_vol": {
+      "sharpe_ci95": [
+        -0.5951102172594166,
+        1.496740203863249
+      ],
+      "annual_return_difference_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "trend": {
+      "sharpe_ci95": [
+        -0.22442204397947957,
+        1.7234433877748212
+      ],
+      "annual_return_difference_ci95": [
+        -0.11634643003647573,
+        0.14120769078479686
+      ]
+    },
+    "carry": {
+      "sharpe_ci95": [
+        -0.016570417149045395,
+        2.0026329165178782
+      ],
+      "annual_return_difference_ci95": [
+        -0.024834176185175562,
+        0.14300689638893285
+      ]
+    },
+    "trend_carry": {
+      "sharpe_ci95": [
+        0.025333462090498252,
+        1.9387193181902562
+      ],
+      "annual_return_difference_ci95": [
+        -0.05533284494241867,
+        0.1289719150981837
+      ]
+    },
+    "reversion": {
+      "sharpe_ci95": [
+        -2.274220654349605,
+        -0.19790361481490534
+      ],
+      "annual_return_difference_ci95": [
+        -0.3113952543759063,
+        0.0006069779905646035
+      ]
+    },
+    "pair_meal": {
+      "sharpe_ci95": [
+        -0.7990221390144426,
+        0.9582522668712135
+      ],
+      "annual_return_difference_ci95": [
+        -0.18597260321556847,
+        0.09814793113910553
+      ]
+    },
+    "logit": {
+      "sharpe_ci95": [
+        -0.9862517737162066,
+        0.649809059283679
+      ],
+      "annual_return_difference_ci95": [
+        -0.17997421908787506,
+        0.04833340689764085
+      ]
+    },
+    "tree_price": {
+      "sharpe_ci95": [
+        -1.14951170953759,
+        0.8799333980279064
+      ],
+      "annual_return_difference_ci95": [
+        -0.20806616658285168,
+        0.0667529796814145
+      ]
+    },
+    "tree_weather": {
+      "sharpe_ci95": [
+        -1.0351679092005537,
+        0.850619884656035
+      ],
+      "annual_return_difference_ci95": [
+        -0.17726022697012395,
+        0.049150797167674086
+      ]
+    }
+  },
+  "metrics": [
+    {
+      "period": "validation",
+      "strategy": "cash",
+      "label": "Caixa (excesso zero)",
+      "sessions": 998,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "long_1x",
+      "label": "Soja comprada 1x",
+      "sessions": 998,
+      "annual_return": 0.005612283668472853,
+      "annual_vol": 0.1626171149657108,
+      "sharpe": 0.03451225702569038,
+      "total_return": 0.022226425004507444,
+      "max_drawdown": -0.29138164741153316,
+      "annual_cost": 0.0011157469408423777,
+      "active_fraction": 0.9979959919839679,
+      "annual_turnover": 4.158786076983252,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "long_vol",
+      "label": "Soja comprada, alvo vol 10%",
+      "sessions": 998,
+      "annual_return": 0.015720702855848277,
+      "annual_vol": 0.10305927210583857,
+      "sharpe": 0.15254040257244997,
+      "total_return": 0.06225897400847824,
+      "max_drawdown": -0.19637880700557553,
+      "annual_cost": 0.0011553043915651343,
+      "active_fraction": 0.9979959919839679,
+      "annual_turnover": 4.298117030084007,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "trend",
+      "label": "Tendência EWMAC",
+      "sessions": 998,
+      "annual_return": -0.05671120866923887,
+      "annual_vol": 0.0894081859634686,
+      "sharpe": -0.6342954848945328,
+      "total_return": -0.22459438988849367,
+      "max_drawdown": -0.2807562778969346,
+      "annual_cost": 0.0023080995322643637,
+      "active_fraction": 0.9979959919839679,
+      "annual_turnover": 9.070398783604368,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "carry",
+      "label": "Carry da curva",
+      "sessions": 998,
+      "annual_return": -0.004778710884778661,
+      "annual_vol": 0.10304386646386407,
+      "sharpe": -0.04637550053941816,
+      "total_return": -0.018925212154798032,
+      "max_drawdown": -0.17738480491410036,
+      "annual_cost": 0.0015085828363256444,
+      "active_fraction": 0.996993987975952,
+      "annual_turnover": 5.705581322535992,
+      "positive_years": 2,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "trend_carry",
+      "label": "Tendência + carry (50/50)",
+      "sessions": 998,
+      "annual_return": -0.030573981990320465,
+      "annual_vol": 0.08392965927002818,
+      "sharpe": -0.3642810212293883,
+      "total_return": -0.12108267470769762,
+      "max_drawdown": -0.16084753667172502,
+      "annual_cost": 0.001737363397606711,
+      "active_fraction": 0.9198396793587175,
+      "annual_turnover": 6.7090584078243864,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "reversion",
+      "label": "Reversão da soja",
+      "sessions": 998,
+      "annual_return": 0.008253672664938231,
+      "annual_vol": 0.07537539652743516,
+      "sharpe": 0.10950088550358812,
+      "total_return": 0.032687163966699906,
+      "max_drawdown": -0.19360916680608287,
+      "annual_cost": 0.0018188605376750736,
+      "active_fraction": 0.35370741482965934,
+      "annual_turnover": 7.2304956835488765,
+      "positive_years": 2,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "pair_meal",
+      "label": "Par soja/farelo (OLS móvel)",
+      "sessions": 998,
+      "annual_return": 0.00395661127515553,
+      "annual_vol": 0.06151924642164445,
+      "sharpe": 0.06431501530492524,
+      "total_return": 0.015669436716687413,
+      "max_drawdown": -0.06383921481615984,
+      "annual_cost": 0.0029785240279245665,
+      "active_fraction": 0.3046092184368738,
+      "annual_turnover": 10.869509843171533,
+      "positive_years": 3,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "logit",
+      "label": "Logística do projeto, limiar 55%",
+      "sessions": 998,
+      "annual_return": -0.03380158123426206,
+      "annual_vol": 0.0495448610577889,
+      "sharpe": -0.682241922019643,
+      "total_return": -0.133864992348387,
+      "max_drawdown": -0.16884042168794478,
+      "annual_cost": 0.00658262305009365,
+      "active_fraction": 0.2625250501002004,
+      "annual_turnover": 26.191404238483496,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "tree_price",
+      "label": "Boosting, preços",
+      "sessions": 998,
+      "annual_return": -0.08507010560005479,
+      "annual_vol": 0.10309095150742749,
+      "sharpe": -0.8251946883420284,
+      "total_return": -0.33690462455894676,
+      "max_drawdown": -0.3878650851761254,
+      "annual_cost": 0.033174334921586474,
+      "active_fraction": 0.9979959919839679,
+      "annual_turnover": 131.24162478185505,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "period": "validation",
+      "strategy": "tree_weather",
+      "label": "Boosting, preços + clima (exploratório)",
+      "sessions": 998,
+      "annual_return": -0.17066835946205408,
+      "annual_vol": 0.10279743653836662,
+      "sharpe": -1.660239449632154,
+      "total_return": -0.6759008839013085,
+      "max_drawdown": -0.6918684701812086,
+      "annual_cost": 0.03242673418053642,
+      "active_fraction": 0.9979959919839679,
+      "annual_turnover": 128.24880142093014,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "period": "holdout",
+      "strategy": "cash",
+      "label": "Caixa (excesso zero)",
+      "sessions": 1054,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "long_1x",
+      "label": "Soja comprada 1x",
+      "sessions": 1054,
+      "annual_return": 0.09382289139986023,
+      "annual_vol": 0.18463071209312037,
+      "sharpe": 0.5081651385959001,
+      "total_return": 0.39241796641052673,
+      "max_drawdown": -0.15883180383745388,
+      "annual_cost": 0.001070772025090236,
+      "active_fraction": 0.9981024667931688,
+      "annual_turnover": 4.17999880491011,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "long_vol",
+      "label": "Soja comprada, alvo vol 10%",
+      "sessions": 1054,
+      "annual_return": 0.05373076492357796,
+      "annual_vol": 0.1064924513620569,
+      "sharpe": 0.5045499867488462,
+      "total_return": 0.22473105646607583,
+      "max_drawdown": -0.15209152574268892,
+      "annual_cost": 0.0010144043243807772,
+      "active_fraction": 0.9981024667931688,
+      "annual_turnover": 3.965157070054219,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "trend",
+      "label": "Tendência EWMAC",
+      "sessions": 1054,
+      "annual_return": 0.06910928109693593,
+      "annual_vol": 0.09417100526991112,
+      "sharpe": 0.7338700579743864,
+      "total_return": 0.28905231061972425,
+      "max_drawdown": -0.0978843437609811,
+      "annual_cost": 0.0016034622749136402,
+      "active_fraction": 0.9981024667931688,
+      "annual_turnover": 6.38835264966423,
+      "positive_years": 4,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "carry",
+      "label": "Carry da curva",
+      "sessions": 1054,
+      "annual_return": 0.10278365052356898,
+      "annual_vol": 0.10438279241861154,
+      "sharpe": 0.9846800238047911,
+      "total_return": 0.42989669703111777,
+      "max_drawdown": -0.12476596968029097,
+      "annual_cost": 0.0035098784504910678,
+      "active_fraction": 0.952561669829222,
+      "annual_turnover": 13.842940494759914,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "trend_carry",
+      "label": "Tendência + carry (50/50)",
+      "sessions": 1054,
+      "annual_return": 0.08615485275111545,
+      "annual_vol": 0.08788337786551349,
+      "sharpe": 0.9803316035821567,
+      "total_return": 0.3603460904749034,
+      "max_drawdown": -0.09395606719997152,
+      "annual_cost": 0.002348283421839344,
+      "active_fraction": 0.8975332068311196,
+      "annual_turnover": 9.44261682325134,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "reversion",
+      "label": "Reversão da soja",
+      "sessions": 1054,
+      "annual_return": -0.10288593459420951,
+      "annual_vol": 0.0821489195874035,
+      "sharpe": -1.252431987066398,
+      "total_return": -0.4303245042154642,
+      "max_drawdown": -0.4769664410947222,
+      "annual_cost": 0.0013166250203229368,
+      "active_fraction": 0.5037950664136622,
+      "annual_turnover": 5.440421245940595,
+      "positive_years": 0,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "pair_meal",
+      "label": "Par soja/farelo (OLS móvel)",
+      "sessions": 1054,
+      "annual_return": 0.0059112468752322905,
+      "annual_vol": 0.06630725243853429,
+      "sharpe": 0.08914932617230546,
+      "total_return": 0.02472402462894774,
+      "max_drawdown": -0.1738139754971727,
+      "annual_cost": 0.0022434424687522983,
+      "active_fraction": 0.4335863377609108,
+      "annual_turnover": 8.527305277593129,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "logit",
+      "label": "Logística do projeto, limiar 55%",
+      "sessions": 1054,
+      "annual_return": -0.013431949294958462,
+      "annual_vol": 0.05981970667314071,
+      "sharpe": -0.22454054093497355,
+      "total_return": -0.05617966094002469,
+      "max_drawdown": -0.15706838439350634,
+      "annual_cost": 0.008879353864244066,
+      "active_fraction": 0.24573055028462998,
+      "annual_turnover": 36.69782250542997,
+      "positive_years": 2,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "tree_price",
+      "label": "Boosting, preços",
+      "sessions": 1054,
+      "annual_return": -0.011706373274561614,
+      "annual_vol": 0.10652757665331952,
+      "sharpe": -0.10989054329714568,
+      "total_return": -0.04896237075947629,
+      "max_drawdown": -0.27131811836302056,
+      "annual_cost": 0.027107518578686585,
+      "active_fraction": 0.9981024667931688,
+      "annual_turnover": 111.74254984033404,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "period": "holdout",
+      "strategy": "tree_weather",
+      "label": "Boosting, preços + clima (exploratório)",
+      "sessions": 1054,
+      "annual_return": -0.00895095966417108,
+      "annual_vol": 0.10653804779866809,
+      "sharpe": -0.08401655417120364,
+      "total_return": -0.03743774399220812,
+      "max_drawdown": -0.2825028271238842,
+      "annual_cost": 0.023749319918989535,
+      "active_fraction": 0.9981024667931688,
+      "annual_turnover": 97.58262293819162,
+      "positive_years": 3,
+      "years": 5
+    }
+  ]
+}

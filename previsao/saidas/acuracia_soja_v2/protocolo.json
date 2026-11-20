@@ -1,0 +1,46 @@
+{
+  "phase": 2,
+  "previous_accuracy_trials": 42,
+  "current_trials": 42,
+  "validation": [
+    "2016-01-01",
+    "2019-12-31"
+  ],
+  "retrospective_comparison": [
+    "2020-01-01",
+    "2024-03-28"
+  ],
+  "previous_final_results_seen": true,
+  "prospective": false,
+  "target": "Same one-session directional outcome: signal t, entry t+1 close, exit t+2 close; unchanged prices are misses",
+  "models": [
+    "multiscale",
+    "regimes",
+    "reservoir",
+    "stacking",
+    "meta_filter",
+    "agreement"
+  ],
+  "thresholds": [
+    0.5,
+    0.525,
+    0.55,
+    0.575,
+    0.6,
+    0.625,
+    0.65
+  ],
+  "multiscale": "Equal mixture of HGB classifiers on 504/1260/2520 past rows, leaves7, iter80, lr.05, minleaf60, l2=20",
+  "regimes": "GMM3 diagonal on volatility/trend/carry, train-only imputer/scaler, seed42; 50% global HGB plus 50% soft mixture of weighted local HGB; effective sample<200 falls back to global",
+  "reservoir": "64 fixed recurrent units, 80% sparse W, spectral radius .8, leak .25, seed42; past-only rolling252 normalization; L2 logistic readout C=.02",
+  "meta": "Out-of-sample base predictions from 2010 onward; no in-sample stacking. HGB leaves4/iter60/minleaf80/l2=20; disjoint tail252 for probability calibration",
+  "base_training": "max2520; labels mature before first calibration source; calibration252; quarterly warm-up 2010-2015, 21-session refits from 2016",
+  "meta_training": "max1260 OOF rows; labels mature before disjoint calibration252; 21-session refits",
+  "agreement": "Require three base directions to agree; threshold is applied to their mean probability",
+  "selection": "Validation only: max Wilson95 lower bound, n>=100, coverage>=10%; never reselect on final results",
+  "target_acceptance": "Selected final point accuracy>=60%, >=100 signals, coverage>=10%, block CI lower>50%, net Sharpe>0; retrospective evidence cannot confirm live probability",
+  "costs": "Same simulator: fixed USD100k capital, annual dollar risk10k, gross cap2x, 2bps/side + USD2.50/contract-side; rolls and final liquidation charged",
+  "features": "Phase1 causal market/curve/cross-market/calendar plus fixed recurrent states; no revised weather data",
+  "bootstrap": "circular21-session blocks, 2000 replicates, seed42",
+  "cumulative_search_note": "84 model/threshold trials over phases1-2, in addition to earlier strategy benchmarks; intervals are not family-wise corrected"
+}

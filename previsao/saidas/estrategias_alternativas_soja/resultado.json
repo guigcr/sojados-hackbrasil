@@ -1,0 +1,1813 @@
+{
+  "protocol": {
+    "phase": 3,
+    "prior_accuracy_candidates": 84,
+    "validation": [
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    "comparison": [
+      "2020-01-01",
+      "2024-03-28"
+    ],
+    "prospective": false,
+    "daily_target": "Unchanged: price move from t+1 close to t+2 close; unchanged prices are misses",
+    "daily_families": "Calendar month/weekday/month-weekday posterior; Donchian20/60/120; trend pullback; carry+trend unanimity; carry strength",
+    "daily_selection": "validation Wilson lower bound, >=100 signals, >=10% coverage",
+    "swing_target": "Different metric: fraction of completed trades with strictly positive P&L AFTER all costs; never presented as daily directional accuracy",
+    "swing_configurations": [
+      {
+        "id": "carry_tp0.5_sl1.5",
+        "entry": "carry",
+        "take": 0.5,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      {
+        "id": "carry_tp0.5_sl2.5",
+        "entry": "carry",
+        "take": 0.5,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      {
+        "id": "carry_tp0.75_sl1.5",
+        "entry": "carry",
+        "take": 0.75,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      {
+        "id": "carry_tp0.75_sl2.5",
+        "entry": "carry",
+        "take": 0.75,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      {
+        "id": "trend_tp0.5_sl1.5",
+        "entry": "trend",
+        "take": 0.5,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      {
+        "id": "trend_tp0.5_sl2.5",
+        "entry": "trend",
+        "take": 0.5,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      {
+        "id": "trend_tp0.75_sl1.5",
+        "entry": "trend",
+        "take": 0.75,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      {
+        "id": "trend_tp0.75_sl2.5",
+        "entry": "trend",
+        "take": 0.75,
+        "stop": 2.5,
+        "max_hold": 10
+      }
+    ],
+    "swing_entry": "carry sign or EWMA32/128 sign; decision at close t, entry close t+1; EWMA63 unit-dollar-volatility frozen at decision; quantity fixed at entry subject to observed notional cap",
+    "swing_exit": "thresholds observed at daily closes; timeout signalled after10 sessions, executes next close (up to11 sessions); scheduled end liquidation; no intraday highs/lows fabricated",
+    "swing_selection": "validation win rate>=60%, >=50 closed trades, positive net Sharpe and profit factor>1; max Wilson lower bound; no final reselection",
+    "swing_acceptance": "selected final win rate>=60%, >=100 closed trades, positive net Sharpe and profit factor>1; Wilson lower>50%; still retrospective only",
+    "risk": "USD100k initial capital, USD10k annual risk budget, gross cap2x, fractional futures; no reinvestment, margin or taxes",
+    "costs": "2bps of notional plus USD2.50 per contract side; entry, exit and roll charged; notional roll cost uses observed old/new reference prices",
+    "seasonal": "Dirichlet(1,1,1) side frequencies updated only after source+2 outcome; minimum40 same-bucket mature labels; thresholds .55/.60/.65",
+    "multiple_testing": "All candidates recorded; 2020–March2024 comparison already inspected in earlier rounds"
+  },
+  "protocol_sha256": "fca522e7c943679fdfa71d623b64eab7ef2a8cfacb2c9e057162bf9f1312fe24",
+  "code_sha256": "24a124cc0bbd2c4fedc5837f46efc7d31e9063fedd9e958ea2056e5416f9dee7",
+  "data": {
+    "SOYBEAN": {
+      "files": [
+        {
+          "path": "estratégias/pysystemtrade/data/futures/multiple_prices_csv/SOYBEAN.csv",
+          "sha256": "911a09de70eca193a756bf88a12eca98eb195a248f3007ade5573c029f0b1bf4"
+        },
+        {
+          "path": "estratégias/pysystemtrade/data/futures/adjusted_prices_csv/SOYBEAN.csv",
+          "sha256": "a49d86c4525892c5872470299bdae9ea223483a3eaa58564773f956baaaed016"
+        }
+      ],
+      "last_date": "2024-03-28"
+    },
+    "SOYMEAL": {
+      "files": [
+        {
+          "path": "estratégias/pysystemtrade/data/futures/multiple_prices_csv/SOYMEAL.csv",
+          "sha256": "00486aea8d0bf7253f70e249c039ba9d590d3f647009d95dcb7f39619aa3f218"
+        },
+        {
+          "path": "estratégias/pysystemtrade/data/futures/adjusted_prices_csv/SOYMEAL.csv",
+          "sha256": "f2112e982079dbbaa7e9893e750f99983c9667f9cb373fc7cbc63efc1956bb63"
+        }
+      ],
+      "last_date": "2024-03-28"
+    },
+    "SOYOIL": {
+      "files": [
+        {
+          "path": "estratégias/pysystemtrade/data/futures/multiple_prices_csv/SOYOIL.csv",
+          "sha256": "ee1f0aaa9289764be5ece8e1a0261aa25a7ae269d2cd66d14deb69a3544714a6"
+        },
+        {
+          "path": "estratégias/pysystemtrade/data/futures/adjusted_prices_csv/SOYOIL.csv",
+          "sha256": "02102ca8f7df30ad0bfaf6de3fffbd055a157a6264eb892992cb20040f4569f7"
+        }
+      ],
+      "last_date": "2024-03-28"
+    },
+    "common_sessions": 5977,
+    "common_start": "2000-01-03",
+    "common_end": "2024-03-28",
+    "gaps_over_5_calendar_days": 5
+  },
+  "daily_validation": [
+    {
+      "model": "seasonal_month_0.55",
+      "period": "validation",
+      "n": 12,
+      "wins": 5,
+      "accuracy": 0.4166666666666667,
+      "coverage": 0.012048192771084338,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.19326031365875665,
+        0.6804886874504503
+      ],
+      "flat_price_misses": 1,
+      "sessions": 998,
+      "annual_return": -0.0005196520353209934,
+      "annual_vol": 0.007669874440590083,
+      "sharpe": -0.0677523523163456,
+      "total_return": -0.0020579870287712465,
+      "max_drawdown": -0.012748822035041907,
+      "annual_cost": 0.0006659410559971403,
+      "active_fraction": 0.012024048096192385,
+      "annual_turnover": 2.6578255292773663,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "model": "seasonal_month_0.6",
+      "period": "validation",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 996,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 998,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "model": "seasonal_month_0.65",
+      "period": "validation",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 996,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 998,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "model": "seasonal_weekday_0.55",
+      "period": "validation",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 996,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 998,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "model": "seasonal_weekday_0.6",
+      "period": "validation",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 996,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 998,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "model": "seasonal_weekday_0.65",
+      "period": "validation",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 996,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 998,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "model": "seasonal_month_weekday_0.55",
+      "period": "validation",
+      "n": 446,
+      "wins": 220,
+      "accuracy": 0.49327354260089684,
+      "coverage": 0.44779116465863456,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.44713019515566366,
+        0.5395317723389962
+      ],
+      "flat_price_misses": 9,
+      "sessions": 998,
+      "annual_return": -0.02663085436363162,
+      "annual_vol": 0.06578266303211984,
+      "sharpe": -0.40483089519541826,
+      "total_return": -0.10546663751946173,
+      "max_drawdown": -0.17509897680074638,
+      "annual_cost": 0.03215956001817661,
+      "active_fraction": 0.4468937875751503,
+      "annual_turnover": 127.59609085442824,
+      "positive_years": 2,
+      "years": 4
+    },
+    {
+      "model": "seasonal_month_weekday_0.6",
+      "period": "validation",
+      "n": 83,
+      "wins": 36,
+      "accuracy": 0.43373493975903615,
+      "coverage": 0.08333333333333333,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.3323916544628671,
+        0.5409407359716114
+      ],
+      "flat_price_misses": 1,
+      "sessions": 998,
+      "annual_return": -0.029910205403029667,
+      "annual_vol": 0.020328272806359515,
+      "sharpe": -1.4713598980072982,
+      "total_return": -0.11845390869930006,
+      "max_drawdown": -0.12194565324917617,
+      "annual_cost": 0.006449590274741948,
+      "active_fraction": 0.08316633266533066,
+      "annual_turnover": 25.54693842168871,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "model": "seasonal_month_weekday_0.65",
+      "period": "validation",
+      "n": 6,
+      "wins": 2,
+      "accuracy": 0.3333333333333333,
+      "coverage": 0.006024096385542169,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "flat_price_misses": 0,
+      "sessions": 998,
+      "annual_return": -0.00585008758718819,
+      "annual_vol": 0.008492695691827748,
+      "sharpe": -0.6888375375109159,
+      "total_return": -0.023168204015927785,
+      "max_drawdown": -0.023584919517766645,
+      "annual_cost": 0.0004056166308889364,
+      "active_fraction": 0.006012024048096192,
+      "annual_turnover": 1.6178641673005287,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "model": "breakout_20",
+      "period": "validation",
+      "n": 691,
+      "wins": 333,
+      "accuracy": 0.48191027496382055,
+      "coverage": 0.6937751004016064,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.4448574132337624,
+        0.5191631562319245
+      ],
+      "flat_price_misses": 11,
+      "sessions": 998,
+      "annual_return": -0.0255406133809532,
+      "annual_vol": 0.08832647002532866,
+      "sharpe": -0.2891614866260265,
+      "total_return": -0.10114893711980666,
+      "max_drawdown": -0.28236672246155636,
+      "annual_cost": 0.004892118326780619,
+      "active_fraction": 0.6923847695390781,
+      "annual_turnover": 19.130388106208194,
+      "positive_years": 2,
+      "years": 4
+    },
+    {
+      "model": "breakout_20_lowvol",
+      "period": "validation",
+      "n": 404,
+      "wins": 193,
+      "accuracy": 0.4777227722772277,
+      "coverage": 0.40562248995983935,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.42945456843856566,
+        0.5264106345448474
+      ],
+      "flat_price_misses": 7,
+      "sessions": 998,
+      "annual_return": -0.012026794124590576,
+      "annual_vol": 0.05513039909094982,
+      "sharpe": -0.218151769675197,
+      "total_return": -0.04762992276325939,
+      "max_drawdown": -0.15111835688909014,
+      "annual_cost": 0.004558498083440831,
+      "active_fraction": 0.40480961923847697,
+      "annual_turnover": 18.04264606591713,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "model": "breakout_60",
+      "period": "validation",
+      "n": 528,
+      "wins": 262,
+      "accuracy": 0.4962121212121212,
+      "coverage": 0.5301204819277109,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.4537467514019623,
+        0.5387322102629113
+      ],
+      "flat_price_misses": 8,
+      "sessions": 998,
+      "annual_return": 0.006885949460454651,
+      "annual_vol": 0.08635352544861143,
+      "sharpe": 0.07974138200706636,
+      "total_return": 0.02727054587910227,
+      "max_drawdown": -0.1371578535962542,
+      "annual_cost": 0.0020263945012454127,
+      "active_fraction": 0.5290581162324649,
+      "annual_turnover": 8.040988539751833,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "model": "breakout_60_lowvol",
+      "period": "validation",
+      "n": 253,
+      "wins": 123,
+      "accuracy": 0.48616600790513836,
+      "coverage": 0.2540160642570281,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.42524751487339135,
+        0.5474983181703041
+      ],
+      "flat_price_misses": 3,
+      "sessions": 998,
+      "annual_return": -0.011968648404941759,
+      "annual_vol": 0.04577191851857335,
+      "sharpe": -0.26148452571602643,
+      "total_return": -0.04739964725449153,
+      "max_drawdown": -0.08896732133742691,
+      "annual_cost": 0.00223815579397843,
+      "active_fraction": 0.2535070140280561,
+      "annual_turnover": 8.860521470097249,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "model": "breakout_120",
+      "period": "validation",
+      "n": 395,
+      "wins": 204,
+      "accuracy": 0.5164556962025316,
+      "coverage": 0.3965863453815261,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.46725331551785365,
+        0.5653410893828775
+      ],
+      "flat_price_misses": 5,
+      "sessions": 998,
+      "annual_return": 0.011068453859154939,
+      "annual_vol": 0.08039233211948833,
+      "sharpe": 0.1376804673697453,
+      "total_return": 0.043834591077129614,
+      "max_drawdown": -0.11912220659497408,
+      "annual_cost": 0.0010650821800888461,
+      "active_fraction": 0.39579158316633267,
+      "annual_turnover": 4.219199975249825,
+      "positive_years": 2,
+      "years": 4
+    },
+    {
+      "model": "breakout_120_lowvol",
+      "period": "validation",
+      "n": 160,
+      "wins": 85,
+      "accuracy": 0.53125,
+      "coverage": 0.1606425702811245,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.45410272037299715,
+        0.6069318924287838
+      ],
+      "flat_price_misses": 0,
+      "sessions": 998,
+      "annual_return": 0.005912540806350991,
+      "annual_vol": 0.038677914719389264,
+      "sharpe": 0.15286606967430513,
+      "total_return": 0.023415538590231266,
+      "max_drawdown": -0.04335640318080791,
+      "annual_cost": 0.0015920195437191841,
+      "active_fraction": 0.16032064128256512,
+      "annual_turnover": 6.270951612522405,
+      "positive_years": 3,
+      "years": 4
+    },
+    {
+      "model": "trend_pullback_0.5",
+      "period": "validation",
+      "n": 256,
+      "wins": 130,
+      "accuracy": 0.5078125,
+      "coverage": 0.2570281124497992,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.44690987163300716,
+        0.5684841306103388
+      ],
+      "flat_price_misses": 2,
+      "sessions": 998,
+      "annual_return": -0.031603717565191966,
+      "annual_vol": 0.055215907869201566,
+      "sharpe": -0.5723661673743835,
+      "total_return": -0.12516075448437147,
+      "max_drawdown": -0.1252214981012948,
+      "annual_cost": 0.018252433941277055,
+      "active_fraction": 0.2565130260521042,
+      "annual_turnover": 72.40145458304131,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "model": "trend_pullback_1.0",
+      "period": "validation",
+      "n": 129,
+      "wins": 70,
+      "accuracy": 0.5426356589147286,
+      "coverage": 0.12951807228915663,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.45667754222201284,
+        0.62612793204523
+      ],
+      "flat_price_misses": 1,
+      "sessions": 998,
+      "annual_return": -0.018650307831226006,
+      "annual_vol": 0.044564686935767935,
+      "sharpe": -0.41849969367241613,
+      "total_return": -0.07386113974429986,
+      "max_drawdown": -0.09707402998271175,
+      "annual_cost": 0.010001844830042728,
+      "active_fraction": 0.12925851703406813,
+      "annual_turnover": 39.70539055552797,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "model": "trend_pullback_1.5",
+      "period": "validation",
+      "n": 65,
+      "wins": 37,
+      "accuracy": 0.5692307692307692,
+      "coverage": 0.06526104417670683,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.4483297467424586,
+        0.6824054258436073
+      ],
+      "flat_price_misses": 0,
+      "sessions": 998,
+      "annual_return": 0.0002667674447127734,
+      "annual_vol": 0.029111632799795797,
+      "sharpe": 0.009163602967492933,
+      "total_return": 0.0010564837691402484,
+      "max_drawdown": -0.0641163744205,
+      "annual_cost": 0.004964159917943175,
+      "active_fraction": 0.06513026052104208,
+      "annual_turnover": 19.72128275069488,
+      "positive_years": 3,
+      "years": 4
+    },
+    {
+      "model": "carry_trend_agreement",
+      "period": "validation",
+      "n": 748,
+      "wins": 361,
+      "accuracy": 0.48262032085561496,
+      "coverage": 0.751004016064257,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.4469905736134036,
+        0.5184276675663493
+      ],
+      "flat_price_misses": 10,
+      "sessions": 998,
+      "annual_return": -0.03439349588961435,
+      "annual_vol": 0.08704113557531287,
+      "sharpe": -0.3951407074630267,
+      "total_return": -0.13620916229299662,
+      "max_drawdown": -0.1782340038719863,
+      "annual_cost": 0.0017097638589236173,
+      "active_fraction": 0.749498997995992,
+      "annual_turnover": 6.502510867645909,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "model": "carry_trend_power_0.5",
+      "period": "validation",
+      "n": 661,
+      "wins": 320,
+      "accuracy": 0.48411497730711045,
+      "coverage": 0.6636546184738956,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.4462192332794517,
+        0.5221942888898033
+      ],
+      "flat_price_misses": 9,
+      "sessions": 998,
+      "annual_return": -0.031415524693215124,
+      "annual_vol": 0.08393830519931253,
+      "sharpe": -0.3742692280791062,
+      "total_return": -0.12441545096757423,
+      "max_drawdown": -0.17443718175736422,
+      "annual_cost": 0.001776219744911918,
+      "active_fraction": 0.6623246492985972,
+      "annual_turnover": 7.050133074326402,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "model": "carry_trend_power_1.0",
+      "period": "validation",
+      "n": 518,
+      "wins": 254,
+      "accuracy": 0.49034749034749037,
+      "coverage": 0.5200803212851406,
+      "eligible_sessions": 996,
+      "wilson95": [
+        0.4475273199787347,
+        0.5333097717644186
+      ],
+      "flat_price_misses": 6,
+      "sessions": 998,
+      "annual_return": -0.04072732288171188,
+      "annual_vol": 0.07748266476488155,
+      "sharpe": -0.5256314171085561,
+      "total_return": -0.16129312792043038,
+      "max_drawdown": -0.21203062299964726,
+      "annual_cost": 0.001671652561122816,
+      "active_fraction": 0.5190380761523046,
+      "annual_turnover": 6.626123503956291,
+      "positive_years": 0,
+      "years": 4
+    }
+  ],
+  "daily_final": [
+    {
+      "model": "seasonal_month_0.55",
+      "period": "final",
+      "n": 86,
+      "wins": 47,
+      "accuracy": 0.5465116279069767,
+      "coverage": 0.0817490494296578,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.4415616959142949,
+        0.6474840531754034
+      ],
+      "flat_price_misses": 1,
+      "sessions": 1054,
+      "annual_return": 0.008600852185302444,
+      "annual_vol": 0.030675683873304212,
+      "sharpe": 0.28038012847000987,
+      "total_return": 0.03597340556868556,
+      "max_drawdown": -0.049431342635364084,
+      "annual_cost": 0.0006556649068882178,
+      "active_fraction": 0.08159392789373814,
+      "annual_turnover": 2.6731895226059015,
+      "positive_years": 2,
+      "years": 5
+    },
+    {
+      "model": "seasonal_month_0.6",
+      "period": "final",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 1054,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 5
+    },
+    {
+      "model": "seasonal_month_0.65",
+      "period": "final",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 1054,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 5
+    },
+    {
+      "model": "seasonal_weekday_0.55",
+      "period": "final",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 1054,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 5
+    },
+    {
+      "model": "seasonal_weekday_0.6",
+      "period": "final",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 1054,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 5
+    },
+    {
+      "model": "seasonal_weekday_0.65",
+      "period": "final",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 1054,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 5
+    },
+    {
+      "model": "seasonal_month_weekday_0.55",
+      "period": "final",
+      "n": 371,
+      "wins": 198,
+      "accuracy": 0.5336927223719676,
+      "coverage": 0.3526615969581749,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.48284454903779694,
+        0.5838503146484496
+      ],
+      "flat_price_misses": 7,
+      "sessions": 1054,
+      "annual_return": 0.0037240676431914846,
+      "annual_vol": 0.06466497871047287,
+      "sharpe": 0.05759017813746454,
+      "total_return": 0.01557606069811035,
+      "max_drawdown": -0.10187105398894158,
+      "annual_cost": 0.02488510118665286,
+      "active_fraction": 0.3519924098671727,
+      "annual_turnover": 102.19247963597996,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "model": "seasonal_month_weekday_0.6",
+      "period": "final",
+      "n": 63,
+      "wins": 34,
+      "accuracy": 0.5396825396825397,
+      "coverage": 0.05988593155893536,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.4178925188089537,
+        0.6569113542395502
+      ],
+      "flat_price_misses": 1,
+      "sessions": 1054,
+      "annual_return": 0.010745994463708268,
+      "annual_vol": 0.036154021978259024,
+      "sharpe": 0.29722818861398875,
+      "total_return": 0.04494554827281161,
+      "max_drawdown": -0.046964252783984306,
+      "annual_cost": 0.005640677641323878,
+      "active_fraction": 0.05977229601518026,
+      "annual_turnover": 23.097853024081168,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "model": "seasonal_month_weekday_0.65",
+      "period": "final",
+      "n": 0,
+      "wins": 0,
+      "accuracy": null,
+      "coverage": 0.0,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        null,
+        null
+      ],
+      "flat_price_misses": 0,
+      "sessions": 1054,
+      "annual_return": 0.0,
+      "annual_vol": 0.0,
+      "sharpe": 0.0,
+      "total_return": 0.0,
+      "max_drawdown": 0.0,
+      "annual_cost": 0.0,
+      "active_fraction": 0.0,
+      "annual_turnover": 0.0,
+      "positive_years": 0,
+      "years": 5
+    },
+    {
+      "model": "breakout_20",
+      "period": "final",
+      "n": 686,
+      "wins": 352,
+      "accuracy": 0.5131195335276968,
+      "coverage": 0.6520912547528517,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.4757476872701856,
+        0.5503452646245462
+      ],
+      "flat_price_misses": 7,
+      "sessions": 1054,
+      "annual_return": 0.039468500023569136,
+      "annual_vol": 0.09036412113339976,
+      "sharpe": 0.4367718019998655,
+      "total_return": 0.16507856755889616,
+      "max_drawdown": -0.16977342769588455,
+      "annual_cost": 0.003591984133918616,
+      "active_fraction": 0.650853889943074,
+      "annual_turnover": 14.603719200115206,
+      "positive_years": 4,
+      "years": 5
+    },
+    {
+      "model": "breakout_20_lowvol",
+      "period": "final",
+      "n": 401,
+      "wins": 204,
+      "accuracy": 0.5087281795511222,
+      "coverage": 0.3811787072243346,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.45994747989694323,
+        0.5573432393401405
+      ],
+      "flat_price_misses": 4,
+      "sessions": 1054,
+      "annual_return": 0.020780244927203484,
+      "annual_vol": 0.06452906196224784,
+      "sharpe": 0.32202924225616025,
+      "total_return": 0.08691419902092234,
+      "max_drawdown": -0.1521953091744669,
+      "annual_cost": 0.0040886476495474436,
+      "active_fraction": 0.38045540796963945,
+      "annual_turnover": 16.76078107445992,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "model": "breakout_60",
+      "period": "final",
+      "n": 745,
+      "wins": 396,
+      "accuracy": 0.5315436241610738,
+      "coverage": 0.7081749049429658,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.49564122623685725,
+        0.5671223927460147
+      ],
+      "flat_price_misses": 8,
+      "sessions": 1054,
+      "annual_return": 0.06811177683517736,
+      "annual_vol": 0.09506943066663832,
+      "sharpe": 0.7164424606055738,
+      "total_return": 0.284880209461416,
+      "max_drawdown": -0.11907957729653917,
+      "annual_cost": 0.0018862938355938947,
+      "active_fraction": 0.706831119544592,
+      "annual_turnover": 7.755810885897317,
+      "positive_years": 4,
+      "years": 5
+    },
+    {
+      "model": "breakout_60_lowvol",
+      "period": "final",
+      "n": 394,
+      "wins": 207,
+      "accuracy": 0.5253807106598984,
+      "coverage": 0.3745247148288973,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.47606652384839426,
+        0.5742047577301652
+      ],
+      "flat_price_misses": 4,
+      "sessions": 1054,
+      "annual_return": 0.013191221932596297,
+      "annual_vol": 0.06599191837485556,
+      "sharpe": 0.19989147546319028,
+      "total_return": 0.05517280919427159,
+      "max_drawdown": -0.13631186848512145,
+      "annual_cost": 0.003828394828785649,
+      "active_fraction": 0.3738140417457306,
+      "annual_turnover": 15.657645565528664,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "model": "breakout_120",
+      "period": "final",
+      "n": 714,
+      "wins": 378,
+      "accuracy": 0.5294117647058824,
+      "coverage": 0.6787072243346007,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.49274072591154855,
+        0.5657680150979212
+      ],
+      "flat_price_misses": 12,
+      "sessions": 1054,
+      "annual_return": 0.06308686191931966,
+      "annual_vol": 0.09333950758324375,
+      "sharpe": 0.6758859517558133,
+      "total_return": 0.2638633034244555,
+      "max_drawdown": -0.11012356920503175,
+      "annual_cost": 0.001330818102919637,
+      "active_fraction": 0.6774193548387096,
+      "annual_turnover": 5.270991531712961,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "model": "breakout_120_lowvol",
+      "period": "final",
+      "n": 397,
+      "wins": 209,
+      "accuracy": 0.5264483627204031,
+      "coverage": 0.3773764258555133,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.4773151228971212,
+        0.5750746674748218
+      ],
+      "flat_price_misses": 7,
+      "sessions": 1054,
+      "annual_return": 0.021257107871757566,
+      "annual_vol": 0.06620001462602443,
+      "sharpe": 0.3211042775721837,
+      "total_return": 0.08890869720965289,
+      "max_drawdown": -0.15217375511995623,
+      "annual_cost": 0.0031163389127292665,
+      "active_fraction": 0.3766603415559772,
+      "annual_turnover": 12.711664484560119,
+      "positive_years": 4,
+      "years": 5
+    },
+    {
+      "model": "trend_pullback_0.5",
+      "period": "final",
+      "n": 279,
+      "wins": 147,
+      "accuracy": 0.5268817204301075,
+      "coverage": 0.2652091254752852,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.4683295455521356,
+        0.5847036980980082
+      ],
+      "flat_price_misses": 4,
+      "sessions": 1054,
+      "annual_return": -0.009935471809708806,
+      "annual_vol": 0.05975216614192094,
+      "sharpe": -0.1662780188773487,
+      "total_return": -0.041555505108861523,
+      "max_drawdown": -0.12057677780604426,
+      "annual_cost": 0.015069596610582988,
+      "active_fraction": 0.2647058823529412,
+      "annual_turnover": 61.87392573997213,
+      "positive_years": 2,
+      "years": 5
+    },
+    {
+      "model": "trend_pullback_1.0",
+      "period": "final",
+      "n": 141,
+      "wins": 74,
+      "accuracy": 0.524822695035461,
+      "coverage": 0.13403041825095058,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.4428344922837585,
+        0.605494211783394
+      ],
+      "flat_price_misses": 1,
+      "sessions": 1054,
+      "annual_return": -0.025595368347549014,
+      "annual_vol": 0.04744100693242664,
+      "sharpe": -0.5395199217420952,
+      "total_return": -0.1070536438028441,
+      "max_drawdown": -0.1542464171907928,
+      "annual_cost": 0.008397586137237756,
+      "active_fraction": 0.13377609108159394,
+      "annual_turnover": 34.54251391621145,
+      "positive_years": 2,
+      "years": 5
+    },
+    {
+      "model": "trend_pullback_1.5",
+      "period": "final",
+      "n": 58,
+      "wins": 31,
+      "accuracy": 0.5344827586206896,
+      "coverage": 0.055133079847908745,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.408001750439952,
+        0.6566797767471373
+      ],
+      "flat_price_misses": 1,
+      "sessions": 1054,
+      "annual_return": 0.003818728760362314,
+      "annual_vol": 0.03325818725171957,
+      "sharpe": 0.11482071261009187,
+      "total_return": 0.01597198457707094,
+      "max_drawdown": -0.08150943157185009,
+      "annual_cost": 0.003996076804106219,
+      "active_fraction": 0.05502846299810247,
+      "annual_turnover": 16.390186815759627,
+      "positive_years": 2,
+      "years": 5
+    },
+    {
+      "model": "carry_trend_agreement",
+      "period": "final",
+      "n": 733,
+      "wins": 403,
+      "accuracy": 0.5497953615279673,
+      "coverage": 0.6967680608365019,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.5136123173022267,
+        0.5854591981861059
+      ],
+      "flat_price_misses": 8,
+      "sessions": 1054,
+      "annual_return": 0.08467530939875037,
+      "annual_vol": 0.09006171318828211,
+      "sharpe": 0.9401920794214631,
+      "total_return": 0.3541578416915985,
+      "max_drawdown": -0.09650381898678195,
+      "annual_cost": 0.0032446176982992223,
+      "active_fraction": 0.6954459203036053,
+      "annual_turnover": 12.961762991869877,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "model": "carry_trend_power_0.5",
+      "period": "final",
+      "n": 621,
+      "wins": 343,
+      "accuracy": 0.5523349436392915,
+      "coverage": 0.5903041825095057,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.5130229621424915,
+        0.5910034258034667
+      ],
+      "flat_price_misses": 8,
+      "sessions": 1054,
+      "annual_return": 0.0789081282963368,
+      "annual_vol": 0.08671709122539259,
+      "sharpe": 0.9099489752399679,
+      "total_return": 0.33003637787436113,
+      "max_drawdown": -0.10634353443905964,
+      "annual_cost": 0.0029946166720456148,
+      "active_fraction": 0.5891840607210627,
+      "annual_turnover": 11.947282419462237,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "model": "carry_trend_power_1.0",
+      "period": "final",
+      "n": 537,
+      "wins": 298,
+      "accuracy": 0.5549348230912476,
+      "coverage": 0.5104562737642585,
+      "eligible_sessions": 1052,
+      "wilson95": [
+        0.5126590346915979,
+        0.596430235440632
+      ],
+      "flat_price_misses": 7,
+      "sessions": 1054,
+      "annual_return": 0.07736505082715434,
+      "annual_vol": 0.08372970481707617,
+      "sharpe": 0.9239857108797092,
+      "total_return": 0.3235823951262726,
+      "max_drawdown": -0.10562644217674788,
+      "annual_cost": 0.0026779894042090694,
+      "active_fraction": 0.5094876660341556,
+      "annual_turnover": 10.686975650788662,
+      "positive_years": 3,
+      "years": 5
+    }
+  ],
+  "selected_daily": {
+    "model": "breakout_120",
+    "period": "final",
+    "n": 714,
+    "wins": 378,
+    "accuracy": 0.5294117647058824,
+    "coverage": 0.6787072243346007,
+    "eligible_sessions": 1052,
+    "wilson95": [
+      0.49274072591154855,
+      0.5657680150979212
+    ],
+    "flat_price_misses": 12,
+    "sessions": 1054,
+    "annual_return": 0.06308686191931966,
+    "annual_vol": 0.09333950758324375,
+    "sharpe": 0.6758859517558133,
+    "total_return": 0.2638633034244555,
+    "max_drawdown": -0.11012356920503175,
+    "annual_cost": 0.001330818102919637,
+    "active_fraction": 0.6774193548387096,
+    "annual_turnover": 5.270991531712961,
+    "positive_years": 3,
+    "years": 5
+  },
+  "swing_validation": [
+    {
+      "id": "carry_tp0.5_sl1.5",
+      "config": {
+        "id": "carry_tp0.5_sl1.5",
+        "entry": "carry",
+        "take": 0.5,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      "closed_trades": 198,
+      "winning_trades": 109,
+      "round_trip_win_rate": 0.5505050505050505,
+      "wilson95": [
+        0.48091153393562375,
+        0.6181761367384523
+      ],
+      "block_win_rate_ci95": [
+        0.4769170984455959,
+        0.6201955213903744
+      ],
+      "profit_factor": 0.8025003406723562,
+      "average_win_usd": 855.7629440927749,
+      "average_loss_usd": -1306.0047087158673,
+      "net_expectancy_usd": -115.94069782626126,
+      "mean_holding_sessions": 4.0353535353535355,
+      "sessions": 998,
+      "annual_return": -0.05796570199137405,
+      "annual_vol": 0.08935850805237221,
+      "sharpe": -0.6486869941628935,
+      "total_return": -0.22956258169599697,
+      "max_drawdown": -0.23657821130852386,
+      "annual_cost": 0.018557056400724043,
+      "active_fraction": 0.8006012024048096,
+      "annual_turnover": 73.6141158609409,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "id": "carry_tp0.5_sl2.5",
+      "config": {
+        "id": "carry_tp0.5_sl2.5",
+        "entry": "carry",
+        "take": 0.5,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      "closed_trades": 171,
+      "winning_trades": 102,
+      "round_trip_win_rate": 0.5964912280701754,
+      "wilson95": [
+        0.5216202249217822,
+        0.6671221947685192
+      ],
+      "block_win_rate_ci95": [
+        0.5282761578044597,
+        0.6666666666666666
+      ],
+      "profit_factor": 0.7786539475769794,
+      "average_win_usd": 809.279532334056,
+      "average_loss_usd": -1536.4030053558583,
+      "net_expectancy_usd": -137.2239477864359,
+      "mean_holding_sessions": 4.830409356725146,
+      "sessions": 998,
+      "annual_return": -0.05925104567147389,
+      "annual_vol": 0.09190889019296934,
+      "sharpe": -0.6446715388149291,
+      "total_return": -0.2346529507148054,
+      "max_drawdown": -0.23608149448973192,
+      "annual_cost": 0.015921022826203873,
+      "active_fraction": 0.8276553106212425,
+      "annual_turnover": 63.16378228925488,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "id": "carry_tp0.75_sl1.5",
+      "config": {
+        "id": "carry_tp0.75_sl1.5",
+        "entry": "carry",
+        "take": 0.75,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      "closed_trades": 186,
+      "winning_trades": 104,
+      "round_trip_win_rate": 0.5591397849462365,
+      "wilson95": [
+        0.48730717575485916,
+        0.6285789965104892
+      ],
+      "block_win_rate_ci95": [
+        0.48633879781420764,
+        0.6329972785749628
+      ],
+      "profit_factor": 0.856984586756142,
+      "average_win_usd": 900.0838520416618,
+      "average_loss_usd": -1332.0773572907585,
+      "net_expectancy_usd": -83.98721873929767,
+      "mean_holding_sessions": 4.360215053763441,
+      "sessions": 998,
+      "annual_return": -0.039445379927338285,
+      "annual_vol": 0.08922990534907638,
+      "sharpe": -0.4420645721075685,
+      "total_return": -0.15621622685509373,
+      "max_drawdown": -0.22560054251714778,
+      "annual_cost": 0.017247826015896448,
+      "active_fraction": 0.812625250501002,
+      "annual_turnover": 68.43080588540701,
+      "positive_years": 2,
+      "years": 4
+    },
+    {
+      "id": "carry_tp0.75_sl2.5",
+      "config": {
+        "id": "carry_tp0.75_sl2.5",
+        "entry": "carry",
+        "take": 0.75,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      "closed_trades": 156,
+      "winning_trades": 91,
+      "round_trip_win_rate": 0.5833333333333334,
+      "wilson95": [
+        0.5048757102828269,
+        0.6577854678109373
+      ],
+      "block_win_rate_ci95": [
+        0.5101973239626977,
+        0.6560559315286624
+      ],
+      "profit_factor": 0.7619133949549157,
+      "average_win_usd": 860.3698761927026,
+      "average_loss_usd": -1580.9117343855833,
+      "net_expectancy_usd": -156.830794881583,
+      "mean_holding_sessions": 5.391025641025641,
+      "sessions": 998,
+      "annual_return": -0.06177687583551893,
+      "annual_vol": 0.09219388858941399,
+      "sharpe": -0.67007560675353,
+      "total_return": -0.24465604001526975,
+      "max_drawdown": -0.24606591271677458,
+      "annual_cost": 0.014541311541989134,
+      "active_fraction": 0.842685370741483,
+      "annual_turnover": 57.710702314724436,
+      "positive_years": 1,
+      "years": 4
+    },
+    {
+      "id": "trend_tp0.5_sl1.5",
+      "config": {
+        "id": "trend_tp0.5_sl1.5",
+        "entry": "trend",
+        "take": 0.5,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      "closed_trades": 191,
+      "winning_trades": 97,
+      "round_trip_win_rate": 0.5078534031413613,
+      "wilson95": [
+        0.43750054278981076,
+        0.577896590952453
+      ],
+      "block_win_rate_ci95": [
+        0.4426229508196721,
+        0.5759315899134523
+      ],
+      "profit_factor": 0.6958252475072126,
+      "average_win_usd": 882.6941058868068,
+      "average_loss_usd": -1309.0430357848065,
+      "net_expectancy_usd": -195.96186959555783,
+      "mean_holding_sessions": 4.219895287958115,
+      "sessions": 998,
+      "annual_return": -0.09450938584542477,
+      "annual_vol": 0.0913079844722589,
+      "sharpe": -1.0350615709203232,
+      "total_return": -0.3742871709275155,
+      "max_drawdown": -0.3954689776937198,
+      "annual_cost": 0.01764333729006026,
+      "active_fraction": 0.8076152304609219,
+      "annual_turnover": 69.97980066318415,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "id": "trend_tp0.5_sl2.5",
+      "config": {
+        "id": "trend_tp0.5_sl2.5",
+        "entry": "trend",
+        "take": 0.5,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      "closed_trades": 161,
+      "winning_trades": 87,
+      "round_trip_win_rate": 0.5403726708074534,
+      "wilson95": [
+        0.46334706624244665,
+        0.6155165891328719
+      ],
+      "block_win_rate_ci95": [
+        0.4645045329959941,
+        0.6130952380952381
+      ],
+      "profit_factor": 0.6469331304190689,
+      "average_win_usd": 848.9776573669191,
+      "average_loss_usd": -1542.8524742763498,
+      "net_expectancy_usd": -250.37283792253356,
+      "mean_holding_sessions": 5.192546583850931,
+      "sessions": 998,
+      "annual_return": -0.10178483747688406,
+      "annual_vol": 0.0932746993091478,
+      "sharpe": -1.0912373690911663,
+      "total_return": -0.4031002690552785,
+      "max_drawdown": -0.42111687769571293,
+      "annual_cost": 0.014997240861380533,
+      "active_fraction": 0.8376753507014028,
+      "annual_turnover": 59.47738678271975,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "id": "trend_tp0.75_sl1.5",
+      "config": {
+        "id": "trend_tp0.75_sl1.5",
+        "entry": "trend",
+        "take": 0.75,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      "closed_trades": 180,
+      "winning_trades": 94,
+      "round_trip_win_rate": 0.5222222222222223,
+      "wilson95": [
+        0.4495514284463794,
+        0.593964327201549
+      ],
+      "block_win_rate_ci95": [
+        0.45303623659408515,
+        0.5909153691612256
+      ],
+      "profit_factor": 0.7651212015831811,
+      "average_win_usd": 951.2707235667907,
+      "average_loss_usd": -1358.9494334779977,
+      "net_expectancy_usd": -152.5011292434969,
+      "mean_holding_sessions": 4.538888888888889,
+      "sessions": 998,
+      "annual_return": -0.06931313850185392,
+      "annual_vol": 0.09132691850178219,
+      "sharpe": -0.7589562818820095,
+      "total_return": -0.2745020326382943,
+      "max_drawdown": -0.3091557736944035,
+      "annual_cost": 0.016385325732048674,
+      "active_fraction": 0.8186372745490982,
+      "annual_turnover": 65.00961238383695,
+      "positive_years": 0,
+      "years": 4
+    },
+    {
+      "id": "trend_tp0.75_sl2.5",
+      "config": {
+        "id": "trend_tp0.75_sl2.5",
+        "entry": "trend",
+        "take": 0.75,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      "closed_trades": 148,
+      "winning_trades": 79,
+      "round_trip_win_rate": 0.5337837837837838,
+      "wilson95": [
+        0.4535777042836432,
+        0.6122804617117769
+      ],
+      "block_win_rate_ci95": [
+        0.45863878446115286,
+        0.60625
+      ],
+      "profit_factor": 0.612943383719915,
+      "average_win_usd": 870.0151975431006,
+      "average_loss_usd": -1625.1164186845824,
+      "net_expectancy_usd": -293.2556235360218,
+      "mean_holding_sessions": 5.736486486486487,
+      "sessions": 998,
+      "annual_return": -0.10959180095590652,
+      "annual_vol": 0.09374209901699182,
+      "sharpe": -1.1690777367385572,
+      "total_return": -0.4340183228333121,
+      "max_drawdown": -0.4350747450177238,
+      "annual_cost": 0.013734680028372586,
+      "active_fraction": 0.8507014028056112,
+      "annual_turnover": 54.501542243665725,
+      "positive_years": 0,
+      "years": 4
+    }
+  ],
+  "swing_final": [
+    {
+      "id": "carry_tp0.5_sl1.5",
+      "config": {
+        "id": "carry_tp0.5_sl1.5",
+        "entry": "carry",
+        "take": 0.5,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      "closed_trades": 219,
+      "winning_trades": 128,
+      "round_trip_win_rate": 0.5844748858447488,
+      "wilson95": [
+        0.5182981992728495,
+        0.6477391269760846
+      ],
+      "block_win_rate_ci95": [
+        0.52,
+        0.6445795167151933
+      ],
+      "profit_factor": 1.1633941148095055,
+      "average_win_usd": 959.6758292956815,
+      "average_loss_usd": -1160.2892577597352,
+      "net_expectancy_usd": 78.77709449183267,
+      "mean_holding_sessions": 3.73972602739726,
+      "sessions": 1054,
+      "annual_return": 0.041248105225951244,
+      "annual_vol": 0.09325392345887666,
+      "sharpe": 0.4423203195749821,
+      "total_return": 0.17252183693711332,
+      "max_drawdown": -0.16261294061968357,
+      "annual_cost": 0.017160808406153152,
+      "active_fraction": 0.7770398481973435,
+      "annual_turnover": 70.63970270078353,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "id": "carry_tp0.5_sl2.5",
+      "config": {
+        "id": "carry_tp0.5_sl2.5",
+        "entry": "carry",
+        "take": 0.5,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      "closed_trades": 191,
+      "winning_trades": 127,
+      "round_trip_win_rate": 0.6649214659685864,
+      "wilson95": [
+        0.5953127273079359,
+        0.7280270812796026
+      ],
+      "block_win_rate_ci95": [
+        0.5978039041703638,
+        0.7272727272727273
+      ],
+      "profit_factor": 1.2538890669179135,
+      "average_win_usd": 938.7047542955087,
+      "average_loss_usd": -1485.571806909371,
+      "net_expectancy_usd": 126.38171808026095,
+      "mean_holding_sessions": 4.455497382198953,
+      "sessions": 1054,
+      "annual_return": 0.05771351854496319,
+      "annual_vol": 0.09592614243646597,
+      "sharpe": 0.6016453604729091,
+      "total_return": 0.2413890815332984,
+      "max_drawdown": -0.13287951322702907,
+      "annual_cost": 0.015161917942865701,
+      "active_fraction": 0.8074003795066413,
+      "annual_turnover": 62.38539663716239,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "id": "carry_tp0.75_sl1.5",
+      "config": {
+        "id": "carry_tp0.75_sl1.5",
+        "entry": "carry",
+        "take": 0.75,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      "closed_trades": 207,
+      "winning_trades": 117,
+      "round_trip_win_rate": 0.5652173913043478,
+      "wilson95": [
+        0.49710507600691406,
+        0.6309532297505016
+      ],
+      "block_win_rate_ci95": [
+        0.49509558823529415,
+        0.6285714285714286
+      ],
+      "profit_factor": 1.0688767041998388,
+      "average_win_usd": 988.5117404337677,
+      "average_loss_usd": -1202.2577136489265,
+      "net_expectancy_usd": 36.00328213694418,
+      "mean_holding_sessions": 4.019323671497585,
+      "sessions": 1054,
+      "annual_return": 0.017818550373733928,
+      "annual_vol": 0.09250341425534256,
+      "sharpe": 0.19262586702527915,
+      "total_return": 0.07452679402347462,
+      "max_drawdown": -0.20001206835797714,
+      "annual_cost": 0.016132221499394347,
+      "active_fraction": 0.7893738140417458,
+      "annual_turnover": 66.4127047933228,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "id": "carry_tp0.75_sl2.5",
+      "config": {
+        "id": "carry_tp0.75_sl2.5",
+        "entry": "carry",
+        "take": 0.75,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      "closed_trades": 174,
+      "winning_trades": 115,
+      "round_trip_win_rate": 0.6609195402298851,
+      "wilson95": [
+        0.5877811810750897,
+        0.7271060244806247
+      ],
+      "block_win_rate_ci95": [
+        0.591715976331361,
+        0.7272853535353535
+      ],
+      "profit_factor": 1.2728134284034047,
+      "average_win_usd": 999.05099046906,
+      "average_loss_usd": -1529.9200452933442,
+      "net_expectancy_usd": 141.5263289174403,
+      "mean_holding_sessions": 5.005747126436781,
+      "sessions": 1054,
+      "annual_return": 0.05887710123692524,
+      "annual_vol": 0.09613959107757096,
+      "sharpe": 0.6124126447492355,
+      "total_return": 0.24625581231634563,
+      "max_drawdown": -0.12861322712889456,
+      "annual_cost": 0.013868927701841997,
+      "active_fraction": 0.8263757115749526,
+      "annual_turnover": 56.98127145416286,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "id": "trend_tp0.5_sl1.5",
+      "config": {
+        "id": "trend_tp0.5_sl1.5",
+        "entry": "trend",
+        "take": 0.5,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      "closed_trades": 219,
+      "winning_trades": 121,
+      "round_trip_win_rate": 0.5525114155251142,
+      "wilson95": [
+        0.4863151769493061,
+        0.6168972150432745
+      ],
+      "block_win_rate_ci95": [
+        0.4884765834315722,
+        0.6153846153846154
+      ],
+      "profit_factor": 0.9190244930304926,
+      "average_win_usd": 935.7007089711446,
+      "average_loss_usd": -1257.0980918878397,
+      "net_expectancy_usd": -45.55172246346923,
+      "mean_holding_sessions": 3.808219178082192,
+      "sessions": 1054,
+      "annual_return": -0.023851123902409305,
+      "annual_vol": 0.09352727866347481,
+      "sharpe": -0.25501783269274014,
+      "total_return": -0.09975827219499789,
+      "max_drawdown": -0.2676679796159426,
+      "annual_cost": 0.017019783406103123,
+      "active_fraction": 0.7912713472485768,
+      "annual_turnover": 70.08096659995336,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "id": "trend_tp0.5_sl2.5",
+      "config": {
+        "id": "trend_tp0.5_sl2.5",
+        "entry": "trend",
+        "take": 0.5,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      "closed_trades": 187,
+      "winning_trades": 117,
+      "round_trip_win_rate": 0.6256684491978609,
+      "wilson95": [
+        0.5544309726982822,
+        0.6918467506561542
+      ],
+      "block_win_rate_ci95": [
+        0.5568166461916462,
+        0.6891242014185824
+      ],
+      "profit_factor": 1.0387315566717696,
+      "average_win_usd": 944.4870258423521,
+      "average_loss_usd": -1519.779186640558,
+      "net_expectancy_usd": 22.034432934310644,
+      "mean_holding_sessions": 4.6310160427807485,
+      "sessions": 1054,
+      "annual_return": 0.009851523886114367,
+      "annual_vol": 0.09621421970929751,
+      "sharpe": 0.10239155829439606,
+      "total_return": 0.041204389587160994,
+      "max_drawdown": -0.12787754073359592,
+      "annual_cost": 0.015089150524051052,
+      "active_fraction": 0.8216318785578748,
+      "annual_turnover": 62.01156229552873,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "id": "trend_tp0.75_sl1.5",
+      "config": {
+        "id": "trend_tp0.75_sl1.5",
+        "entry": "trend",
+        "take": 0.75,
+        "stop": 1.5,
+        "max_hold": 10
+      },
+      "closed_trades": 205,
+      "winning_trades": 108,
+      "round_trip_win_rate": 0.526829268292683,
+      "wilson95": [
+        0.45861916628441224,
+        0.5940523677209325
+      ],
+      "block_win_rate_ci95": [
+        0.46303562145703886,
+        0.5913512323943662
+      ],
+      "profit_factor": 0.8506119884669731,
+      "average_win_usd": 980.2957932600269,
+      "average_loss_usd": -1283.1506870850226,
+      "net_expectancy_usd": -90.70083402519154,
+      "mean_holding_sessions": 4.131707317073171,
+      "sessions": 1054,
+      "annual_return": -0.044455456221455365,
+      "annual_vol": 0.09383388526633285,
+      "sharpe": -0.47376761705300263,
+      "total_return": -0.18593670975164267,
+      "max_drawdown": -0.2974031068391775,
+      "annual_cost": 0.01596872089501711,
+      "active_fraction": 0.8036053130929791,
+      "annual_turnover": 65.72382781874174,
+      "positive_years": 3,
+      "years": 5
+    },
+    {
+      "id": "trend_tp0.75_sl2.5",
+      "config": {
+        "id": "trend_tp0.75_sl2.5",
+        "entry": "trend",
+        "take": 0.75,
+        "stop": 2.5,
+        "max_hold": 10
+      },
+      "closed_trades": 177,
+      "winning_trades": 109,
+      "round_trip_win_rate": 0.615819209039548,
+      "wilson95": [
+        0.5424248876684948,
+        0.6842930356847549
+      ],
+      "block_win_rate_ci95": [
+        0.5515415157425467,
+        0.6828023091838532
+      ],
+      "profit_factor": 1.0363096622200565,
+      "average_win_usd": 1010.6711952438047,
+      "average_loss_usd": -1563.2841551032736,
+      "net_expectancy_usd": 21.806992850576886,
+      "mean_holding_sessions": 4.9491525423728815,
+      "sessions": 1054,
+      "annual_return": 0.009228454545608451,
+      "annual_vol": 0.0962839220660146,
+      "sharpe": 0.0958462674513944,
+      "total_return": 0.03859837734552096,
+      "max_drawdown": -0.1346310643998886,
+      "annual_cost": 0.014303234022491196,
+      "active_fraction": 0.8311195445920304,
+      "annual_turnover": 58.70877804802387,
+      "positive_years": 3,
+      "years": 5
+    }
+  ],
+  "selected_swing": null,
+  "swing_historical_criteria_met": false,
+  "live_promoted": false,
+  "daily_trials_this_round": 21,
+  "swing_trials_this_round": 8,
+  "prior_accuracy_trials": 84
+}
