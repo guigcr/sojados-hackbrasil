@@ -1,0 +1,131 @@
+{
+  "tipo_modelo": "Global_Unificado_Painel",
+  "horizonte": 1,
+  "features": [
+    "fourier_sin",
+    "fourier_cos",
+    "gdd_diario",
+    "gdd_acum_15d",
+    "calor_extremo_7d",
+    "risco_geada_3d",
+    "dtr",
+    "anomalia_lag_1",
+    "anomalia_lag_2",
+    "anomalia_lag_3",
+    "anomalia_lag_7",
+    "precip_7d",
+    "balanco_hidrico_15d",
+    "umidade_solo",
+    "radiacao_solar",
+    "nebulosidade",
+    "vpd_max",
+    "umidade_relativa",
+    "ponto_orvalho",
+    "vento_max",
+    "pressao_msl",
+    "delta_pressao_24h",
+    "anomalia_media_30d",
+    "oni",
+    "cidade_cat",
+    "regiao_cat"
+  ],
+  "target": "target_anomalia_z",
+  "params": {
+    "objective": "regression",
+    "n_estimators": 600,
+    "learning_rate": 0.02,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 80,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbose": -1
+  },
+  "cv_global": {
+    "rmse_medio": 0.5776461669252052,
+    "mae_medio": 0.4388605631138315
+  },
+  "holdout_nacional": {
+    "rmse_medio": 0.6453804254886071,
+    "mae_medio": 0.4841613449831709
+  },
+  "cidades": {
+    "Sorriso_MT": {
+      "regiao": "Centro-Oeste",
+      "holdout": {
+        "rmse": 0.7347841713651804,
+        "mae": 0.5314468970429859,
+        "rmse_persistencia": 0.8325618995829192
+      }
+    },
+    "Rondonopolis_MT": {
+      "regiao": "Centro-Oeste",
+      "holdout": {
+        "rmse": 0.6286543409424941,
+        "mae": 0.4632224163361647,
+        "rmse_persistencia": 0.7028232860105417
+      }
+    },
+    "Rio_Verde_GO": {
+      "regiao": "Centro-Oeste",
+      "holdout": {
+        "rmse": 0.6595416470104059,
+        "mae": 0.4795513961427187,
+        "rmse_persistencia": 0.762507110304704
+      }
+    },
+    "Dourados_MS": {
+      "regiao": "Centro-Oeste",
+      "holdout": {
+        "rmse": 0.6516791310439333,
+        "mae": 0.49679859133868043,
+        "rmse_persistencia": 0.7760776523013622
+      }
+    },
+    "Cascavel_PR": {
+      "regiao": "Sul",
+      "holdout": {
+        "rmse": 0.6316032069791342,
+        "mae": 0.47880454726568084,
+        "rmse_persistencia": 0.7427119313144341
+      }
+    },
+    "Londrina_PR": {
+      "regiao": "Sul",
+      "holdout": {
+        "rmse": 0.6407546839298667,
+        "mae": 0.4878335296482824,
+        "rmse_persistencia": 0.748728587163142
+      }
+    },
+    "Passo_Fundo_RS": {
+      "regiao": "Sul",
+      "holdout": {
+        "rmse": 0.6172010137621163,
+        "mae": 0.4720867575219842,
+        "rmse_persistencia": 0.757874956083729
+      }
+    },
+    "Luis_Eduardo_Magalhaes_BA": {
+      "regiao": "MATOPIBA",
+      "holdout": {
+        "rmse": 0.5332442472643762,
+        "mae": 0.40806267885464326,
+        "rmse_persistencia": 0.5885872674714427
+      }
+    },
+    "Balsas_MA": {
+      "regiao": "MATOPIBA",
+      "holdout": {
+        "rmse": 0.7109613870999564,
+        "mae": 0.539645290697398,
+        "rmse_persistencia": 0.7487585181604359
+      }
+    }
+  },
+  "modelo_producao": "lgbm_anomalia_producao.joblib"
+}

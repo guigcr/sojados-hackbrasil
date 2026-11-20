@@ -1,0 +1,116 @@
+---
+import { MODELS } from '../../site-sojados-main/src/data/mock';
+---
+<section id="agricultural-forecasts">
+ <div class="context-bar">COMMODITIES / AGROFUTURO</div>
+ <h2>Agricultural Forecasts</h2><p><a href="/fiagro-terminal">Open Fiagro paper trading ↗</a></p>
+ <p class="subtitle" id="soy-reference">Paranaguá reference · BRL per 60 kg bag</p>
+ <nav class="workspace-switch" aria-label="Forecast sections"><a href="#forecast">Forecasts</a><a href="#models">Models</a><a href="#regions">Regions</a><a href="#methodology">Methodology</a></nav>
+ <p class="feed-bar" id="soy-status" role="status">Loading data…</p>
+ <section class="panel" id="forecast">
+  <div class="filters"><label>Commodity<select id="soy-commodity"><option value="soja">Soybeans</option><option value="milho">Corn</option></select></label>
+   <label>Model<select id="soy-model">{MODELS.map(m=><option value={m.id}>{m.short}</option>)}</select></label>
+   <label>Forecast horizon<select id="soy-horizon"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></label>
+   <button id="soy-csv" disabled>Download forecast CSV</button>
+  </div>
+  <div class="soy-summary" id="soy-summary"></div>
+  <div class="soy-chart"><canvas id="soy-chart" role="img" aria-label="Soybean price history, forecast and interval"></canvas></div>
+  <p class="note">Solid line · history. Dashed line · forecast. Shaded area · model interval. Dates follow the source dataset.</p>
+ </section>
+ <section class="panel"><div class="panel-top"><h2>Forecast details</h2></div><div class="table-wrap"><table><thead><tr><th>Month</th><th>Forecast</th><th>Lower</th><th>Upper</th></tr></thead><tbody id="soy-rows"></tbody></table></div></section>
+ <section class="panel"><div class="panel-top"><h2 id="models">Model comparison</h2></div><div class="table-wrap"><table><thead><tr><th>Model</th><th>MAPE (%)</th><th>RMSE</th><th>MAE</th><th>R²</th><th>Direction (%)</th></tr></thead><tbody id="soy-metrics"></tbody></table></div></section>
+ <section class="panel"><div class="panel-top"><h2 id="regions">Brazilian regions</h2></div><div class="table-wrap"><table><thead><tr><th>State</th><th>Hub</th><th>Production (million tonnes)</th><th>Local price (BRL)</th><th>Expected change (%)</th></tr></thead><tbody id="soy-states"></tbody></table></div></section>
+ <section class="panel"><div class="panel-top"><h2>Historical model comparison</h2></div><div class="table-wrap"><table><thead><tr><th>Month</th><th>Reference</th>{MODELS.map(m=><th>{m.short}</th>)}</tr></thead><tbody id="soy-backtest"></tbody></table></div></section>
+ <section class="panel"><div class="panel-top"><h2>Forecast drivers</h2></div><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Source</th><th>Relative importance</th></tr></thead><tbody id="soy-features"></tbody></table></div></section>
+ <section class="panel" id="methodology"><div class="panel-top"><h2>Models and methodology</h2></div><div class="soy-models">{MODELS.map(m=><article><h3>{m.name}</h3><p>{m.family}</p><p>{m.description}</p></article>)}</div><p class="note">All panels use the AgroFuturo data service. In demonstration mode, historical series, forecast intervals, validation metrics and feature importance are generated examples. API mode uses the configured backend outputs. The interval label and historical comparison depend on the model provider’s validation.</p></section>
+</section>
+<script>
+ import { api, USING_MOCK } from '../../site-sojados-main/src/services/api';
+ import { MODELS } from '../../site-sojados-main/src/data/mock';
+ import type { Commodity, ModelId } from '../../site-sojados-main/src/data/types';
+ import { downloadCsv } from '../scripts/market-csv.js';
+ const get = (id: string) => document.getElementById(id)!;
+ const commodity = get('soy-commodity') as HTMLSelectElement;
+ const model = get('soy-model') as HTMLSelectElement;
+ const horizon = get('soy-horizon') as HTMLSelectElement;
+ const button = get('soy-csv') as HTMLButtonElement;
+ const canvas = get('soy-chart') as HTMLCanvasElement;
+ const money = (n:number) => new Intl.NumberFormat('en-US',{style:'currency',currency:'BRL'}).format(n);
+ let version=0;
+ let redraw=()=>{};
+ function rows(id:string, data:(string|number)[][]){
+  get(id).replaceChildren(...data.map(values=>{
+   const row=document.createElement('tr');
+   for(const value of values) row.insertCell().textContent=String(value);
+   return row;
+  }));
+ }
+ async function load(){
+  const request=++version;
+  const selected=commodity.value as Commodity;
+  get('soy-reference').textContent=selected==='soja'?'Paranaguá reference · BRL per 60 kg bag':'Campinas reference · BRL per 60 kg bag';
+  button.disabled=true;
+  get('soy-status').textContent=USING_MOCK?'Illustrative data · synchronized with AgroFuturo’s simulated dataset. Forecasts and metrics are simulated.':'Loading AgroFuturo API data…';
+  try{
+   const [history,forecast,metrics,states,features,backtest]=await Promise.all([
+    api.history(selected),api.forecast(selected,model.value as ModelId,Number(horizon.value)),api.metrics(selected),api.states(),api.features(selected),api.backtest(selected)
+   ]);
+   if(request!==version)return;
+   if(!history.length||!forecast.length)throw new Error('No forecast available.');
+   const last=history.at(-1)!, end=forecast.at(-1)!;
+   get('soy-summary').replaceChildren(...[
+    ['Latest source price',money(last.price)],['Forecast',money(end.mean)],['Change',((end.mean/last.price-1)*100).toFixed(2)+'%']
+   ].map(([label,value])=>{const div=document.createElement('div');const title=document.createElement('span');title.textContent=label;const strong=document.createElement('strong');strong.textContent=value;div.append(title,strong);return div;}));
+   rows('soy-rows',forecast.map(f=>[f.date,money(f.mean),money(f.lower),money(f.upper)]));
+   rows('soy-metrics',metrics.map(m=>[MODELS.find(v=>v.id===m.model)?.short||m.model,m.mape,m.rmse,m.mae,m.r2,m.directional]));
+   rows('soy-states',states.map(s=>[s.name,s.hub,s.production[selected],money(s.localPrice[selected]),s.expectedChange[selected]]));
+   rows('soy-features',features.map(f=>[f.feature,f.source,(f.importance*100).toFixed(1)+'%']));
+   rows('soy-backtest',backtest.map(b=>[b.label,b.real,...MODELS.map(m=>b[m.id]??'—')]));
+   if(!USING_MOCK)get('soy-status').textContent='AgroFuturo API · latest historical month '+last.date;
+   button.onclick=()=>downloadCsv(selected+'-'+model.value,[['Date','Mean','Lower','Upper','Currency','Mode'],...forecast.map(f=>[f.date,f.mean,f.lower,f.upper,'BRL',USING_MOCK?'simulated':'api'])]);
+   button.disabled=false;
+   redraw=()=>{
+    const points=history.slice(-24);
+    const width=canvas.clientWidth,height=300, scale=devicePixelRatio||1;
+    if(!width)return;
+    canvas.width=width*scale;canvas.height=height*scale;
+    const ctx=canvas.getContext('2d')!;ctx.scale(scale,scale);
+    const values=[...points.map(p=>p.price),...forecast.flatMap(f=>[f.lower,f.upper,f.mean])];
+    const min=Math.min(...values)*.97,max=Math.max(...values)*1.03;
+    const x=(i:number)=>55+i*(width-75)/(points.length+forecast.length-1);
+    const y=(v:number)=>20+(max-v)/(max-min||1)*240;
+    ctx.font='11px system-ui';
+    for(let i=0;i<5;i++){const v=min+(max-min)*i/4;ctx.fillStyle='#64748b';ctx.fillText(v.toFixed(0),4,y(v));ctx.strokeStyle='#e5ebe7';ctx.beginPath();ctx.moveTo(50,y(v));ctx.lineTo(width,y(v));ctx.stroke();}
+    ctx.fillStyle='#08785722';ctx.beginPath();
+    forecast.forEach((f,i)=>{if(i===0)ctx.moveTo(x(points.length+i),y(f.upper));else ctx.lineTo(x(points.length+i),y(f.upper));});
+    for(let i=forecast.length-1;i>=0;i--)ctx.lineTo(x(points.length+i),y(forecast[i].lower));
+    ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#087857';ctx.lineWidth=2;ctx.beginPath();
+    points.forEach((p,i)=>{if(i===0)ctx.moveTo(x(i),y(p.price));else ctx.lineTo(x(i),y(p.price));});ctx.stroke();
+    ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x(points.length-1),y(last.price));
+    forecast.forEach((f,i)=>ctx.lineTo(x(points.length+i),y(f.mean)));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#64748b';ctx.fillText(points[0].date,55,285);ctx.fillText(end.date,Math.max(55,width-85),285);
+   };
+   redraw();
+  }catch(error){
+   if(request!==version)return;
+   get('soy-status').textContent=error instanceof Error?error.message:'Forecast unavailable.';
+   get('soy-summary').replaceChildren();
+   for(const id of ['soy-rows','soy-metrics','soy-states','soy-features','soy-backtest'])get(id).replaceChildren();
+   redraw=()=>canvas.getContext('2d')?.clearRect(0,0,canvas.width,canvas.height);redraw();
+  }
+ }
+ commodity.onchange=model.onchange=horizon.onchange=()=>void load();
+ new ResizeObserver(()=>redraw()).observe(canvas);
+ void load();
+</script>
+<style>
+ .soy-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:20px}.soy-models p{line-height:1.6;color:#64748b} :global(html){scroll-behavior:smooth}
+ .soy-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px}
+ .soy-summary :global(span){display:block;color:#64748b;font-size:12px}
+ .soy-summary :global(strong){display:block;font-size:24px;margin-top:6px}
+ .soy-chart{padding:10px 20px}.soy-chart canvas{width:100%;height:300px;display:block}
+ .note{padding:0 20px 16px;color:#64748b;font-size:12px}
+ @media(max-width:600px){.soy-summary{grid-template-columns:1fr}}
+</style>
+

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
+import HomeDesk from "../components/HomeDesk.astro";
+import ResearchWorkspace from "../components/ResearchWorkspace.astro";
+import "../styles/home-desk.css";
 import Audience from "../components/Audience.astro";
 import Product from "../components/Product.astro";
 import Method from "../components/Method.astro";
@@ -9,13 +11,17 @@ import PredictionFeed from "../components/PredictionFeed.astro";
 import Pilot from "../components/Pilot.astro";
 import FAQ from "../components/FAQ.astro";
 import FinalCTA from "../components/FinalCTA.astro";
+import AgriculturalForecasts from '../components/AgriculturalForecasts.astro';
+import '../styles/agricultural-home.css';
 import Footer from "../components/Footer.astro";
 ---
 
-<BaseLayout>
+<BaseLayout title="Eventline — Agricultural research & paper trading" description="Follow soybean market snapshots and daily model analysis. Practice Fiagro trading with a virtual BRL portfolio.">
   <Header />
   <main id="main">
-    <Hero />
+    <HomeDesk />
+    <details class="wrap home-details"><summary>Agricultural forecasts & model explorer <span>Forecasts · model comparison · regions · methodology ↓</span></summary><div class="agricultural-home"><AgriculturalForecasts /></div></details>
+    <details class="wrap home-details"><summary>Prediction market scenario lab <span>Explore contract relationships ↓</span></summary><div class="home-research-preview"><h2>Explore related contracts</h2><ResearchWorkspace /></div></details>
     <Audience />
     <Product />
     <Method />

@@ -1,0 +1,17 @@
+[
+  {
+    "tipo": "fundamentos",
+    "data": "2026-11-13",
+    "validade_dias": 35,
+    "altista": "O USDA elevou a projeção de exportações de soja dos EUA para 1,72 bilhão de bushels e reduziu os estoques finais projetados para 300 milhões de bushels.",
+    "baixista": "No mesmo relatório, o USDA elevou a projeção de produção americana para cerca de 4,57 bilhões de bushels.",
+    "fonte": "https://ers.usda.gov/media/30364/ocs-26k.pdf"
+  },
+  {
+    "tipo": "notícias",
+    "data": "2026-11-19",
+    "validade_dias": 2,
+    "baixista": "A Successful Farming reportou que o atraso na entrada de navios de soja em portos chineses preocupou o mercado. O efeito sobre as exportações dos EUA ainda era incerto.",
+    "fonte": "https://www.agriculture.com/corn-wheat-livestock-higher-and-soybeans-lower-or-thursday-nov-19-2026-12265647"
+  }
+]

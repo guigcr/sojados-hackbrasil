@@ -1,0 +1,86 @@
+{
+  "contrato": "ZSF27.CBT",
+  "corte": "2026-11-19",
+  "alvo": "2026-11-20",
+  "unidade": "centavos de dólar por bushel",
+  "histórico": "zsf27_2026-11-19.csv",
+  "quantitativo": {
+    "início_histórico": "2026-10-28",
+    "n_fechamentos": 17,
+    "preço_referência": 1207.5,
+    "preço_central": 1207.5,
+    "método_preço": "passeio aleatório (retorno central de 0%)",
+    "faixa_empírica_p10_p90": [
+      1194.6258882452178,
+      1216.485588545864
+    ],
+    "n_retornos_faixa": 16,
+    "volatilidade_diária": 0.011226584707142268,
+    "retorno_1_sessão": -0.007602219026094148,
+    "retorno_5_sessões": -0.009433962264150941,
+    "maior_alta_recente": 0.03345255628024413,
+    "validação_preço": {
+      "n": 6,
+      "mae_passeio_aleatório": 0.006570230220678856,
+      "mae_média_móvel": 0.007226295347267128
+    },
+    "direção": {
+      "método": "frequência histórica suavizada (Beta 1,1)",
+      "probabilidade_alta": 0.2777777777777778,
+      "altas_observadas": 4,
+      "retornos_observados": 16,
+      "wilson_95_frequência": [
+        0.10182067491213048,
+        0.49498316535508774
+      ],
+      "walk_forward_logit": null
+    }
+  },
+  "mesa": {
+    "analista_técnico": "O contrato variou -0.76% na última sessão e -0.94% em cinco sessões.",
+    "analistas_fundamentos_e_notícias": [
+      {
+        "tipo": "fundamentos",
+        "data": "2026-11-13",
+        "validade_dias": 35,
+        "altista": "O USDA elevou a projeção de exportações de soja dos EUA para 1,72 bilhão de bushels e reduziu os estoques finais projetados para 300 milhões de bushels.",
+        "baixista": "No mesmo relatório, o USDA elevou a projeção de produção americana para cerca de 4,57 bilhões de bushels.",
+        "fonte": "https://ers.usda.gov/media/30364/ocs-26k.pdf"
+      },
+      {
+        "tipo": "notícias",
+        "data": "2026-11-19",
+        "validade_dias": 2,
+        "baixista": "A Successful Farming reportou que o atraso na entrada de navios de soja em portos chineses preocupou o mercado. O efeito sobre as exportações dos EUA ainda era incerto.",
+        "fonte": "https://www.agriculture.com/corn-wheat-livestock-higher-and-soybeans-lower-or-thursday-nov-19-2026-12265647"
+      }
+    ],
+    "analista_clima": {
+      "última_data_observada": "2026-11-08",
+      "defasagem_dias": 11,
+      "chuva_7d_mm": {
+        "Balsas_MA": 18.9,
+        "Cascavel_PR": 102.9,
+        "Dourados_MS": 29.7,
+        "Londrina_PR": 60.0,
+        "Luis_Eduardo_Magalhaes_BA": 11.9,
+        "Passo_Fundo_RS": 106.8,
+        "Rio_Verde_GO": 35.6,
+        "Rondonopolis_MT": 3.4,
+        "Sorriso_MT": 8.1
+      }
+    },
+    "debate_altista": [
+      "O USDA elevou a projeção de exportações de soja dos EUA para 1,72 bilhão de bushels e reduziu os estoques finais projetados para 300 milhões de bushels.",
+      "A maior alta diária da janela recente foi de +3.35%, o que ajuda a dimensionar a possibilidade de repique."
+    ],
+    "debate_baixista": [
+      "No mesmo relatório, o USDA elevou a projeção de produção americana para cerca de 4,57 bilhões de bushels.",
+      "A Successful Farming reportou que o atraso na entrada de navios de soja em portos chineses preocupou o mercado. O efeito sobre as exportações dos EUA ainda era incerto.",
+      "O contrato variou -0.76% na última sessão e -0.94% em cinco sessões."
+    ],
+    "trader": "Registrar e acompanhar a projeção do próximo fechamento.",
+    "risco": "Faixa empírica baseada em quantis recentes, sem cobertura futura validada. O resultado probabilístico descreve o modelo informado e exige validação independente.",
+    "gestor": "Monitorar em pesquisa. A amostra atual permite somente avaliação exploratória."
+  }
+}

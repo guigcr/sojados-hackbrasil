@@ -4,7 +4,7 @@ import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/600.css';
 import '../styles/markets.css';
 
-interface Props { section: 'stocks' | 'strategies' | 'strategy' | 'crypto' | 'ipos' | 'brazil' | 'predictions' }
+interface Props { section: 'stocks' | 'fiagro' | 'soybeans' | 'strategies' | 'strategy' | 'crypto' | 'ipos' | 'brazil' | 'predictions' }
 const { section } = Astro.props;
 const brazilSections = [
   ['/fixed-income', 'Fixed income'],
@@ -31,8 +31,8 @@ const brazilSections = [
     <nav aria-label="Brazil research">
       {brazilSections.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.replace(/\/$/, '') === href ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <nav aria-label="Prediction research"><a href="/predictions" aria-current={section === 'predictions' ? 'page' : undefined}>Prediction markets</a></nav>
-    <nav aria-label="Strategy tools"><a href="/strategies/pairs-trading" aria-current={section === 'strategies' ? 'page' : undefined}><span>⇄</span> Trading Strategies</a><a href="/strategy-lab" class:list={[{active: section === 'strategy'}]} aria-current={section === 'strategy' ? 'page' : undefined}><span>↗</span> Strategy Lab</a></nav>
+    <nav aria-label="Prediction research"><a href="/soybeans" aria-current={section === 'soybeans' ? 'page' : undefined}>Soybean Forecast</a><a href="/predictions" aria-current={section === 'predictions' ? 'page' : undefined}>Prediction markets</a></nav>
+    <nav aria-label="Strategy tools"><a href="/fiagro-terminal" aria-current={section === 'fiagro' ? 'page' : undefined}><span>↗</span> Fiagro Paper Trading</a><a href="/strategies/pairs-trading" aria-current={section === 'strategies' ? 'page' : undefined}><span>⇄</span> Trading Strategies</a><a href="/strategy-lab" class:list={[{active: section === 'strategy'}]} aria-current={section === 'strategy' ? 'page' : undefined}><span>↗</span> Strategy Lab</a></nav>
     <div class="sidebar-note"><a href="/">About Eventline ↗</a></div>
   </aside>
   <slot />

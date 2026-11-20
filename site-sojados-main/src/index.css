@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    @apply bg-cream-50 text-ink font-sans antialiased;
+    min-height: 100vh;
+  }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.02em; }
+  ::selection { @apply bg-brand-800 text-cream-50; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-cream-300/70 bg-white shadow-soft; }
+  .card-soft { @apply rounded-2xl border border-cream-300/60 bg-cream-100; }
+  .card-pad { @apply p-5 sm:p-6; }
+  .text-gradient { @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-800 via-brand-600 to-brand-400; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50
+      disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-brand-800 text-cream-50 hover:bg-brand-700; }
+  .btn-ghost { @apply btn border border-cream-300 bg-white text-ink hover:bg-cream-100; }
+  .btn-cream { @apply btn bg-cream-200 text-brand-800 hover:bg-cream-100; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition cursor-pointer select-none; }
+  .chip-off { @apply chip border-cream-300 bg-white text-ink/80 hover:border-brand-400 hover:text-brand-800; }
+  .chip-on { @apply chip border-brand-800 bg-brand-800 text-cream-50; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-700; }
+  .label { @apply text-xs font-semibold uppercase tracking-wider text-ink-muted; }
+  .section-title { @apply font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl; }
+  .tile { @apply rounded-xl border border-cream-300/70 bg-cream-50 p-3; }
+}
+
+.recharts-cartesian-grid line { stroke: rgba(6, 64, 43, 0.08); }
+.recharts-text { fill: #56655c; font-size: 12px; }
+.on-dark .recharts-cartesian-grid line { stroke: rgba(237, 232, 208, 0.1); }
+.on-dark .recharts-text { fill: rgba(237, 232, 208, 0.7); }

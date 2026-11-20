@@ -1,0 +1,59 @@
+{
+  "cidade": "Sorriso_MT",
+  "horizonte": 1,
+  "features": [
+    "fourier_sin",
+    "fourier_cos",
+    "gdd_diario",
+    "gdd_acum_15d",
+    "calor_extremo_7d",
+    "risco_geada_3d",
+    "dtr",
+    "anomalia_lag_1",
+    "anomalia_lag_2",
+    "anomalia_lag_3",
+    "anomalia_lag_7",
+    "precip_7d",
+    "balanco_hidrico_15d",
+    "umidade_solo",
+    "radiacao_solar",
+    "nebulosidade",
+    "vpd_max",
+    "umidade_relativa",
+    "ponto_orvalho",
+    "vento_max",
+    "pressao_msl",
+    "delta_pressao_24h",
+    "anomalia_media_30d",
+    "oni"
+  ],
+  "target": "target_anomalia_z",
+  "treino": [
+    "2010-01-31",
+    "2020-12-31"
+  ],
+  "params": {
+    "objective": "regression",
+    "n_estimators": 600,
+    "learning_rate": 0.02,
+    "num_leaves": 15,
+    "max_depth": 5,
+    "min_child_samples": 60,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbose": -1
+  },
+  "cv": {
+    "rmse_medio": 0.6472739921418651,
+    "mae_medio": 0.49838557321137966
+  },
+  "holdout": {
+    "rmse": 0.7545959158743467,
+    "mae": 0.5503543100391702,
+    "rmse_persistencia": 0.8325618995829192
+  }
+}

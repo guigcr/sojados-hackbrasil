@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newAccount, placeOrder, matchOrders, cancelOrder, availableCash, availableQuantity, freshQuote } from '../src/lib/paper-engine.js';
+import { newAccount, placeOrder, matchOrders, cancelOrder, availableCash, availableQuantity, freshQuote, createPaperEngine } from '../src/lib/paper-engine.js';
 
 const now = 100000;
 const quote = { bid: 99, ask: 100, time: now };
@@ -54,4 +54,32 @@ test('stale and invalid prices cannot execute orders', () => {
   for(const quantity of [NaN,Infinity,0,-1]) assert.throws(()=>placeOrder(newAccount(),order({quantity}),quote,now));
   const pending = placeOrder(newAccount(),order({type:'limit',limit:90}),quote,now);
   assert.equal(matchOrders(pending,{BTC:{bid:88,ask:89,time:0}},now).orders.length,1);
+});
+
+
+test('Fiagro engine keeps BRL accounts separate and enforces whole fund units', () => {
+  const funds = createPaperEngine({ symbols: ['KNCA11'], wholeUnits: true, currency: 'BRL', assetLabel: 'fund units' });
+  const buy = order({ symbol: 'KNCA11', quantity: 10 });
+  const account = funds.placeOrder(funds.newAccount(), buy, quote, now);
+  assert.equal(account.positions.KNCA11.quantity, 10);
+  assert.throws(() => placeOrder(account, order({}), quote, now));
+  assert.throws(() => funds.placeOrder(account, { ...buy, quantity: 1.5 }, quote, now));
+  assert.throws(() => funds.placeOrder(account, order({}), quote, now));
+  const restored = funds.validateAccount(JSON.parse(JSON.stringify(account)));
+  near(restored.cash, account.cash);
+  const invalid = structuredClone(account);
+  invalid.positions.KNCA11.quantity = 0.5;
+  assert.throws(() => funds.validateAccount(invalid));
+});
+
+test('Fiagro limit orders retain reservations until a qualifying replay close', () => {
+  const funds = createPaperEngine({ symbols: ['KNCA11'], wholeUnits: true, currency: 'BRL' });
+  const pending = funds.placeOrder(funds.newAccount(), order({ symbol: 'KNCA11', type: 'limit', limit: 90 }), quote, now);
+  assert.equal(pending.orders.length, 1);
+  near(funds.availableCash(pending), 100000 - 900 * 1.001);
+  const matched = funds.matchOrders(pending, { KNCA11: { bid: 88, ask: 89, time: now } }, now);
+  assert.equal(matched.orders.length, 0);
+  assert.equal(matched.positions.KNCA11.quantity, 10);
+  const again = funds.matchOrders(matched, { KNCA11: { bid: 88, ask: 89, time: now } }, now);
+  assert.equal(again.fills.length, 1);
 });

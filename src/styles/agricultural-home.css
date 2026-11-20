@@ -1,0 +1,16 @@
+.agricultural-home{padding-top:50px;padding-bottom:50px}
+.agricultural-home .panel{border:1px solid #dce4dd;border-radius:12px;background:#fff;margin:20px 0;overflow:hidden}
+.agricultural-home .panel-top{padding:20px}
+.agricultural-home h1{font-size:clamp(30px,4vw,44px)}
+.agricultural-home h2{font-size:20px}
+.agricultural-home .subtitle,.agricultural-home .context-bar{color:#637267;margin-bottom:16px}
+.agricultural-home .feed-bar{padding:12px 16px;background:#eff4ef;border-radius:8px;margin:20px 0;font-size:13px}
+.agricultural-home .filters,.agricultural-home .workspace-switch{display:flex;flex-wrap:wrap;gap:16px;padding:16px}
+.agricultural-home .filters label{display:grid;gap:6px;font-size:13px}
+.agricultural-home .filters select,.agricultural-home button{border:1px solid #dce4dd;border-radius:6px;padding:8px;background:white}
+.agricultural-home button:disabled{opacity:.5}
+.agricultural-home .table-wrap{overflow:auto}
+.agricultural-home table{width:100%;border-collapse:collapse;font-size:13px}
+.agricultural-home th,.agricultural-home td{padding:12px 16px;text-align:left;border-bottom:1px solid #e5ebe7;white-space:nowrap}
+.agricultural-home th{background:#f3f6f3}
+.agricultural-home :focus-visible{outline:2px solid #087857;outline-offset:3px}

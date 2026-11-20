@@ -1,3 +1,4 @@
+import { agroLiveMiddleware } from './agro-live.mjs';
 import { strategyApi } from './strategy-api.mjs';
 import { researchFeeds } from './research-feeds.mjs';
 import { fixedIncomeMiddleware } from './fixed-income.mjs';
@@ -70,6 +71,7 @@ export function marketApiMiddleware(req, res, next) {
   if (req.url?.startsWith('/api/ipos/')) return void ipoMiddleware(req, res);
   if ((req.url || '').split('?')[0] === '/api/markets/stream') return stockStreamMiddleware(req, res, next);
   const url = new URL(req.url || '/', 'http://localhost');
+  if (url.pathname === '/api/agro/live') return void agroLiveMiddleware(req,res);
   if (url.pathname.startsWith('/api/fixed-income/')) return void fixedIncomeMiddleware(req,res,url.pathname.split('/').at(-1));
   if (url.pathname.startsWith('/api/research/')) return void researchFeeds(req,res,url.pathname);
   if (url.pathname === '/api/strategy') return void strategyApi(req,res,url);

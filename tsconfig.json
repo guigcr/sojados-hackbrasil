@@ -5,6 +5,7 @@
     "**/*"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    "site-sojados-main"
   ]
 }
