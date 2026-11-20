@@ -1,0 +1,5 @@
+date,contract,action,order_side,contracts,reference_price,fill_price,commission_usd,slippage_usd,total_cost_usd,reason
+2022-11-15,ZSX26,OPEN,BUY,1,1221.75,1222.0,2.5,12.5,15.0,signal
+2024-09-12,ZSX26,CLOSE,SELL,1,1064.5,1064.25,2.5,12.5,15.0,signal_change_or_roll
+2024-09-12,ZSN27,OPEN,BUY,1,1071.75,1072.0,2.5,12.5,15.0,signal
+2026-11-19,ZSN27,CLOSE,SELL,1,1224.25,1224.0,2.5,12.5,15.0,end_of_test

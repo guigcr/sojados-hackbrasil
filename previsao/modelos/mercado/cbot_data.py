@@ -266,7 +266,10 @@ def serie_continua(ctr: pd.DataFrame, min_volume=0) -> pd.DataFrame:
     venc = pd.Series({k: venc_key(k) for k in close.columns})
 
     # contrato escolhido por dia: maior volume; sem volume -> menor vencimento disponivel
-    escolha = vol.idxmax(axis=1)
+    # Evita idxmax em linhas inteiramente NA (deprecated no pandas e será erro
+    # em versões futuras). O fallback por vencimento cobre essas sessões.
+    escolha = vol.fillna(-np.inf).idxmax(axis=1)
+    escolha = escolha.where(vol.notna().any(axis=1))
     fallback = close.apply(lambda r: venc[r.dropna().index].idxmin() if r.notna().any() else None, axis=1)
     escolha = escolha.fillna(fallback)
     ordem = escolha.map(venc)

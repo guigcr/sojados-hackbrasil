@@ -4,8 +4,9 @@ quant_zs.py - modelo quant simples (direcao do dia seguinte) + backtest + paper 
 Ideia: no fechamento do dia t o modelo da P(alta em t+1). Se P > limiar -> compra; se P < 1-limiar -> vende;
 senao fica fora. A posicao e carregada de t ate t+1 (fechamento a fechamento).
 
-Tudo aqui e deliberadamente simples e honesto: o objetivo e MEDIR se o modelo acerta mais que o acaso,
-nao vender um backtest bonito. Acerto de ~50-53% e o esperado em mercado liquido.
+O modelo de direcao e uma camada de previsao. O backtest percentual abaixo e
+legado/diagnostico; para simular negociacao de contratos futuros, use o motor em
+``modelos.mercado.trading`` (contratos individuais, fills na proxima abertura e custos por lado).
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import warnings
 from scipy.stats import binomtest
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, roc_auc_score
@@ -61,8 +63,16 @@ def novo_modelo(C=0.1):
 
 # ----------------------------------------------------------------------------- walk-forward
 def walk_forward(X: pd.DataFrame, y: pd.Series, min_train=750, step=21, janela=None, C=0.1) -> pd.Series:
-    """Previsoes fora da amostra: treina com o passado, preve o proximo bloco de `step` dias, avanca.
-    janela=None -> janela expansiva; janela=N -> so os ultimos N dias."""
+    """Previsoes fora da amostra em blocos cronologicos.
+
+    ``janela=None`` usa janela expansiva; ``janela=N`` usa os ultimos N exemplos.
+    O tamanho minimo de treino respeita ``min_train`` (ou ``janela`` quando menor).
+    """
+    if len(X) != len(y) or not X.index.equals(y.index):
+        raise ValueError("X e y precisam ter o mesmo tamanho e indice.")
+    if min_train < 1 or step < 1 or (janela is not None and janela < min_train) or C <= 0:
+        raise ValueError("min_train e step precisam ser positivos; janela deve ser >= min_train; C > 0.")
+    min_required = min_train
     ok = X.notna().all(axis=1)
     proba = pd.Series(np.nan, index=X.index, name="p_up")
     idx = np.where(ok)[0]
@@ -70,7 +80,7 @@ def walk_forward(X: pd.DataFrame, y: pd.Series, min_train=750, step=21, janela=N
         tr_idx = idx[:i] if janela is None else idx[max(0, i - janela):i]
         tr_idx = tr_idx[~np.isnan(y.iloc[tr_idx].to_numpy())]
         te_idx = idx[i:i + step]
-        if len(tr_idx) < 100 or len(te_idx) == 0 or y.iloc[tr_idx].nunique() < 2:
+        if len(tr_idx) < min_required or len(te_idx) == 0 or y.iloc[tr_idx].nunique() < 2:
             continue
         m = novo_modelo(C).fit(X.iloc[tr_idx], y.iloc[tr_idx])
         proba.iloc[te_idx] = m.predict_proba(X.iloc[te_idx])[:, 1]
@@ -84,15 +94,22 @@ def avaliar(y: pd.Series, p: pd.Series) -> dict:
     pred = (d["p"] > 0.5).astype(float)
     acertos = int((pred == d["y"]).sum())
     n = len(d)
-    base_up = d["y"].mean()
-    teste = binomtest(acertos, n, max(base_up, 1 - base_up), alternative="greater")
+    if d.empty:
+        return {"n_previsoes": 0, "acerto": np.nan, "baseline_lado_mais_comum": np.nan,
+                "p_valor_vs_baseline": None, "auc": np.nan, "brier": np.nan,
+                "nota_inferencia": "Sem previsoes avaliaveis."}
+    base_up = float(d["y"].mean())
+    auc = float(roc_auc_score(d["y"], d["p"])) if d["y"].nunique() == 2 else np.nan
     return {
-        "n_previsoes": n,
-        "acerto": acertos / n,
+        "n_previsoes": len(d),
+        "acerto": acertos / len(d),
         "baseline_lado_mais_comum": max(base_up, 1 - base_up),
-        "p_valor_vs_baseline": teste.pvalue,        # < 0.05 = acerto dificilmente e sorte
-        "auc": roc_auc_score(d["y"], d["p"]),        # 0.5 = nenhum poder preditivo
-        "brier": brier_score_loss(d["y"], d["p"]),   # menor e melhor (0.25 = chute 50%)
+        # Nao calcular p-valor usando a prevalencia do proprio conjunto de teste como
+        # parametro nulo: isso nao constitui um teste valido contra o baseline.
+        "p_valor_vs_baseline": None,
+        "auc": auc,
+        "brier": float(brier_score_loss(d["y"], d["p"])),
+        "nota_inferencia": "Acuracia e baseline sao descritivos; significancia exige teste pareado e protocolo pre-registrado.",
     }
 
 
@@ -115,8 +132,16 @@ def posicao(p: pd.Series, limiar=0.55, long_only=False) -> pd.Series:
 
 
 def backtest(ret: pd.Series, pos: pd.Series, custo_bps=2.0) -> pd.DataFrame:
-    """ret = retorno diario da serie; pos[t] vale para o retorno de t+1.
-    custo_bps cobra por unidade de posicao negociada (comissao + slippage). ~2 bps ~ 1/5 de tick em ZS."""
+    """Backtest percentual legado para diagnóstico de sinais, não P&L de futuros.
+
+    ``ret`` é o retorno da série (não o P&L por contrato); ``pos[t]`` vale para
+    ``ret[t+1]``. Para contratos ZS, prefira ``trading.run_backtest``.
+    """
+    warnings.warn(
+        "quant_zs.backtest é uma simulação percentual legada; use trading.run_backtest "
+        "para contratos, próxima abertura, custos e P&L financeiro.",
+        UserWarning, stacklevel=2,
+    )
     d = pd.concat([ret.shift(-1).rename("ret_next"), pos.rename("pos")], axis=1).dropna()
     giro = d["pos"].diff().abs().fillna(d["pos"].abs())
     d["pnl"] = d["pos"] * d["ret_next"] - giro * custo_bps / 1e4
@@ -148,13 +173,16 @@ def metricas(bt: pd.DataFrame) -> dict:
 
 
 # ----------------------------------------------------------------------------- paper trading
-LEDGER_COLS = ["signal_date", "contract", "p_up", "side", "entry_px", "exit_date", "exit_px",
+LEDGER_COLS = ["signal_date", "contract", "p_up", "side", "contracts", "entry_px", "exit_date", "exit_px",
                "up_real", "acertou_direcao", "pnl_usd", "status"]
 
 
 def ler_ledger(path: Path = LEDGER) -> pd.DataFrame:
     if Path(path).exists():
-        return pd.read_csv(path, dtype={"exit_date": "object"})
+        ledger = pd.read_csv(path, dtype={"exit_date": "object"})
+        if "contracts" not in ledger:
+            ledger["contracts"] = 1
+        return ledger
     return pd.DataFrame(columns=LEDGER_COLS)
 
 
@@ -170,16 +198,34 @@ def sinal_de_hoje(feat: pd.DataFrame, y: pd.Series, C=0.1, janela=None) -> float
 
 def paper_step(precos: pd.DataFrame, p_hoje: float, limiar=0.55, long_only=False,
                contratos=1, custo_usd=25.0, path: Path = LEDGER) -> pd.DataFrame:
-    """Um passo diario do paper trading. Rode DEPOIS do fechamento, com os precos ja atualizados.
+    """Placar de previsao close-to-close, NAO simulador de execucao.
 
-    1) Resolve sinais abertos cujo proximo pregao ja existe (preco de saida = fechamento do MESMO contrato).
-    2) Registra o sinal de hoje (entrada = fechamento de hoje), se ainda nao foi registrado.
-
-    precos: DataFrame long com date, contract, close  (use serie_continua para a frente + contratos)
-    custo_usd: custo ida-e-volta por contrato (comissao + slippage); so cobrado quando ha posicao.
+    A entrada no fechamento da data do sinal e apenas uma referencia estatistica
+    para avaliar a previsao do fechamento seguinte. Nao representa fill executavel.
+    Para P&L de trading, use ``modelos.mercado.trading.run_backtest``, que executa
+    na abertura da sessao seguinte e calcula o P&L por contrato.
     """
+    if not np.isfinite(p_hoje) or not 0 <= p_hoje <= 1:
+        raise ValueError("p_hoje precisa ser uma probabilidade finita entre 0 e 1.")
+    if not 0.5 < limiar < 1 or contratos < 1 or custo_usd < 0:
+        raise ValueError("Use limiar entre 0,5 e 1, contratos positivos e custo não negativo.")
+    warnings.warn(
+        "paper_step e um placar de previsao close-to-close, nao um backtest de execucao. "
+        "Use o modulo trading para simular fills na proxima abertura.",
+        UserWarning, stacklevel=2,
+    )
     led = ler_ledger(path)
-    px = precos.pivot_table(index="date", columns="contract", values="close", aggfunc="last").sort_index()
+    dados = precos.copy()
+    dados["date"] = pd.to_datetime(dados["date"], errors="raise").dt.strftime("%Y-%m-%d")
+    ultima_data = dados["date"].max()
+    candidatos = dados.loc[dados["date"] == ultima_data].copy()
+    if candidatos.empty:
+        raise ValueError("Nao ha precos disponiveis para registrar o sinal.")
+    if "volume" in candidatos and candidatos["volume"].notna().any():
+        escolhido = candidatos.sort_values(["volume", "contract"], ascending=[False, True]).iloc[0]
+    else:
+        escolhido = candidatos.sort_values("contract").iloc[0]
+    px = dados.pivot_table(index="date", columns="contract", values="close", aggfunc="last").sort_index()
     datas = list(px.index)
 
     # 1) resolver abertos
@@ -196,16 +242,18 @@ def paper_step(precos: pd.DataFrame, p_hoje: float, limiar=0.55, long_only=False
         up = float(exit_px > row["entry_px"])
         led.loc[i, ["exit_date", "exit_px", "up_real", "status"]] = [d_exit, exit_px, up, "fechado"]
         led.loc[i, "acertou_direcao"] = float((row["p_up"] > 0.5) == (up == 1))
-        bruto = row["side"] * (exit_px - row["entry_px"]) * USD_PER_CENT * contratos
-        led.loc[i, "pnl_usd"] = bruto - (custo_usd * contratos if row["side"] != 0 else 0.0)
+        quantidade = int(row.get("contracts", contratos))
+        bruto = row["side"] * (exit_px - row["entry_px"]) * USD_PER_CENT * quantidade
+        led.loc[i, "pnl_usd"] = bruto - (custo_usd * quantidade if row["side"] != 0 else 0.0)
 
     # 2) sinal de hoje
     hoje = datas[-1]
     if hoje not in set(led["signal_date"]):
-        contrato = precos.sort_values("date").iloc[-1]["contract"]
-        side = 1 if p_hoje > limiar else (0 if long_only else -1) if p_hoje < 1 - limiar else 0
+        contrato = str(escolhido["contract"])
+        side = 1 if p_hoje > limiar else (-1 if p_hoje < 1 - limiar and not long_only else 0)
         novo = {"signal_date": hoje, "contract": contrato, "p_up": round(p_hoje, 4), "side": side,
-                "entry_px": px.at[hoje, contrato], "exit_date": None, "exit_px": np.nan,
+                "contracts": int(contratos), "entry_px": px.at[hoje, contrato],
+                "exit_date": None, "exit_px": np.nan,
                 "up_real": np.nan, "acertou_direcao": np.nan, "pnl_usd": np.nan, "status": "aberto"}
         led = pd.concat([led, pd.DataFrame([novo])], ignore_index=True)
 

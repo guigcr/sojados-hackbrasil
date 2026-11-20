@@ -1,0 +1,80 @@
+{
+  "metrics": {
+    "sessions": 1009,
+    "starting_capital_usd": 100000.0,
+    "ending_equity_usd": 105780.0,
+    "net_pnl_usd": 5780.0,
+    "net_return": 0.057800000000000074,
+    "max_drawdown": -0.07940067522610217,
+    "sharpe_daily_annualized": 0.28103575454451485,
+    "sortino_daily_annualized": 0.4060981899246641,
+    "profit_factor_daily": 1.0491444361781272,
+    "positive_calendar_day_rate": 0.40336967294350845,
+    "days_with_exposure_or_pnl": 809,
+    "positive_active_day_rate": 0.5030902348578492,
+    "fills": 8,
+    "contracts_traded": 8,
+    "total_costs_usd": 120.0,
+    "note": "P&L líquido diário; Sharpe/Sortino anualizados por 252 sessões. Não é evidência de rentabilidade futura."
+  },
+  "strategy_metrics": {
+    "sessions": 1009,
+    "starting_capital_usd": 100000.0,
+    "ending_equity_usd": 105780.0,
+    "net_pnl_usd": 5780.0,
+    "net_return": 0.057800000000000074,
+    "max_drawdown": -0.07940067522610217,
+    "sharpe_daily_annualized": 0.28103575454451485,
+    "sortino_daily_annualized": 0.4060981899246641,
+    "profit_factor_daily": 1.0491444361781272,
+    "positive_calendar_day_rate": 0.40336967294350845,
+    "days_with_exposure_or_pnl": 809,
+    "positive_active_day_rate": 0.5030902348578492,
+    "fills": 8,
+    "contracts_traded": 8,
+    "total_costs_usd": 120.0,
+    "note": "P&L líquido diário; Sharpe/Sortino anualizados por 252 sessões. Não é evidência de rentabilidade futura."
+  },
+  "long_front_contract_benchmark_metrics": {
+    "sessions": 1009,
+    "starting_capital_usd": 100000.0,
+    "ending_equity_usd": 99702.5,
+    "net_pnl_usd": -297.5,
+    "net_return": -0.00297499999999995,
+    "max_drawdown": -0.11483692018128233,
+    "sharpe_daily_annualized": 0.022301407036964017,
+    "sortino_daily_annualized": 0.03175392570417557,
+    "profit_factor_daily": 0.9980553013465813,
+    "positive_calendar_day_rate": 0.4886025768087215,
+    "days_with_exposure_or_pnl": 1008,
+    "positive_active_day_rate": 0.48908730158730157,
+    "fills": 4,
+    "contracts_traded": 4,
+    "total_costs_usd": 60.0,
+    "note": "P&L líquido diário; Sharpe/Sortino anualizados por 252 sessões. Não é evidência de rentabilidade futura."
+  },
+  "assumptions": {
+    "contract_spec": {
+      "usd_per_price_unit": 50.0,
+      "tick_size": 0.25,
+      "commission_per_contract_side_usd": 2.5,
+      "slippage_ticks_per_side": 1.0,
+      "margin_per_contract_usd": null
+    },
+    "backtest_config": {
+      "starting_capital_usd": 100000.0,
+      "default_contracts": 1,
+      "liquidate_at_end": true
+    },
+    "execution": "signal_at_close__fill_at_next_session_open",
+    "mark_to_market": "previous_position_close_to_open_then_current_position_open_to_close",
+    "uses_individual_contract_bars": true,
+    "live_orders_sent": false
+  },
+  "strategy": "trend",
+  "signal_count": 810,
+  "source": "mirror",
+  "first_bar_date": "2022-11-14",
+  "last_bar_date": "2026-11-19",
+  "contract_bar_rows": 4487
+}
