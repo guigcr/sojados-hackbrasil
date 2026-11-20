@@ -1,0 +1,43 @@
+name: Soja RAG foundation
+on:
+  push:
+    paths: ["soja_rag/**", ".github/workflows/sojarag.yml"]
+  pull_request:
+    paths: ["soja_rag/**", ".github/workflows/sojarag.yml"]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+      - run: uv sync --locked --group dev
+        working-directory: soja_rag
+      - run: uv run --locked ruff check . && uv run --locked ruff format --check . && uv run --locked mypy sojarag
+        working-directory: soja_rag
+      - run: uv run --locked pytest -m "not postgres"
+        working-directory: soja_rag
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+      - run: uv sync --locked --group dev
+        working-directory: soja_rag
+      - run: |
+          export SOJA_POSTGRES_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_hex(24))')"
+          docker compose up --build -d db
+          docker compose run --rm migrate
+          docker compose run --rm --no-deps health
+          export SOJA_TEST_DATABASE_URL="postgresql+psycopg://sojarag:${SOJA_POSTGRES_PASSWORD}@localhost:5433/sojarag"
+          uv run --locked pytest -m postgres --no-cov
+        working-directory: soja_rag

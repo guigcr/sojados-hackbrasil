@@ -1,0 +1,381 @@
+"""The source reliability figures (B34 #520 §3) and the dead-source streak (§4).
+
+One function over the layer_runs store. These tests build rows in memory: the
+computation never touches the filesystem, so no HISTORY_DIR is needed.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date, time, timedelta
+from zoneinfo import ZoneInfo
+
+import pytest
+
+import config
+from pipeline import reliability
+from pipeline.layer_runs import LayerRun
+
+MON = date(2026, 10, 5)
+
+
+def _weekdays(start: date, n: int) -> list[date]:
+    out, day = [], start
+    while len(out) < n:
+        if day.weekday() < 5:
+            out.append(day)
+        day += timedelta(days=1)
+    return out
+
+
+def _row(session: date, layer: str, status: str, run: str | None = None,
+         hour: int = 20, rendered: bool = True) -> LayerRun:
+    return LayerRun(
+        run_id=run or f"{session.isoformat()}-{hour}",
+        workflow="Update Dashboard/schedule",
+        run_started_at=f"{session.isoformat()}T{hour:02d}:00:00Z",
+        session_date=session,
+        layer_name=layer,
+        status=status,
+        observed_at=session.isoformat(),
+        rendered_at=f"{session.isoformat()}T{hour:02d}:30:00+00:00" if rendered else None,
+    )
+
+
+def _layer(block: dict, name: str) -> dict:
+    return next(entry for entry in block["layers"] if entry["layer"] == name)
+
+
+# ── basket ─────────────────────────────────────────────────────────────────
+
+
+def test_availability_basket_is_basket_v1s_nine_layers() -> None:
+    # Pinned to docs/plans/source-reliability-a19.md §1: strata 1-6 and 9,
+    # plus the Layer 11b closes the Gulf basis strikes on (B37 #534); derived
+    # strata 7-8 have no layer of their own.
+    assert config.AVAILABILITY_BASKET == (
+        "forward_curve", "contract_bars", "dce", "agrural", "cepea",
+        "magyp_fob", "gulf_bids", "currencies", "us_processor_cash",
+    )
+    assert set(config.AVAILABILITY_BASKET) <= set(config.PRODUCTION_LAYER_KEYS)
+    assert not hasattr(config, "TRIAL_CRITICAL_LAYERS")
+
+
+def test_private_layers_are_the_rosters_private_entries() -> None:
+    private = {key for key, *_rest, desc in config.PRODUCTION_LAYERS if "(private)" in desc}
+    assert set(config.PRIVATE_LAYERS) == private
+
+
+def test_available_statuses_are_the_notes_three_words() -> None:
+    assert frozenset({"success", "usable_partial", "no_publication"}) == reliability.AVAILABLE_STATUSES
+
+
+# ── figures ────────────────────────────────────────────────────────────────
+
+
+def test_empty_store_is_withheld_with_a_reason() -> None:
+    block = reliability.reliability([], set(), through=MON)
+    assert block["state"] == "no_record"
+    assert block["reason"]
+
+
+def test_all_green_window_is_fully_available() -> None:
+    sessions = _weekdays(MON, 30)
+    rows = [_row(s, "safex", "success") for s in sessions]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("safex",), basket=())
+
+    safex = _layer(block, "safex")
+    assert block["state"] == "ok"
+    assert block["window"]["sessions"] == 30
+    assert safex["logged_sessions"] == 30
+    assert safex["availability_pct"] == 100.0
+    assert safex["longest_unavailable_streak"] == 0
+    assert safex["open_at_end"] is False
+    assert safex["median_recovery_sessions"] is None
+
+
+def test_a_weekday_with_no_run_row_is_no_run_and_unavailable() -> None:
+    sessions = _weekdays(MON, 5)
+    rows = [_row(s, "safex", "success") for s in sessions if s != sessions[2]]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("safex",), basket=())
+
+    safex = _layer(block, "safex")
+    assert safex["logged_sessions"] == 4
+    assert safex["availability_pct"] == 80.0
+    assert safex["longest_unavailable_streak"] == 1
+    assert block["edition"]["sessions_with_run"] == 4
+    assert block["edition"]["longest_no_run_gap"] == 1
+
+
+def test_weekend_runs_add_runs_never_sessions() -> None:
+    # A Saturday dispatch serves Friday's session (session_date is a weekday
+    # by construction); the window still counts five sessions for the week.
+    sessions = _weekdays(MON, 5)
+    rows = [_row(s, "safex", "success") for s in sessions]
+    rows.append(_row(sessions[-1], "safex", "failed", run="sat", hour=23))
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("safex",), basket=())
+    assert block["window"]["sessions"] == 5
+    assert _layer(block, "safex")["availability_pct"] == 80.0  # last run of Friday failed
+
+
+def test_last_run_decides_availability_and_first_run_shows_the_retry() -> None:
+    sessions = _weekdays(MON, 2)
+    rows = [
+        _row(sessions[0], "gulf_bids", "failed", hour=20),
+        _row(sessions[0], "gulf_bids", "success", hour=22),
+        _row(sessions[1], "gulf_bids", "success", hour=20),
+    ]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("gulf_bids",), basket=())
+    gulf = _layer(block, "gulf_bids")
+    assert gulf["availability_pct"] == 100.0
+    assert gulf["first_run_availability_pct"] == 50.0
+
+
+@pytest.mark.parametrize("status", ["stale", "failed", "incomplete", "skipped_unconfigured", "not_run"])
+def test_every_other_state_is_unavailable(status: str) -> None:
+    rows = [_row(MON, "safex", status)]
+    block = reliability.reliability(rows, set(), through=MON, layers=("safex",), basket=())
+    assert _layer(block, "safex")["availability_pct"] == 0.0
+
+
+def test_streaks_recovery_and_open_at_end() -> None:
+    sessions = _weekdays(MON, 10)
+    pattern = ["success", "failed", "failed", "success", "failed", "failed", "failed", "failed",
+               "success", "failed"]
+    rows = [_row(s, "safex", st) for s, st in zip(sessions, pattern, strict=True)]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("safex",), basket=())
+    safex = _layer(block, "safex")
+    assert safex["longest_unavailable_streak"] == 4
+    assert safex["median_recovery_sessions"] == 3.0  # closed streaks of 2 and 4
+    assert safex["open_at_end"] is True
+    assert safex["open_streak"] == 1
+
+
+def test_window_is_the_last_n_sessions_through_the_given_session() -> None:
+    sessions = _weekdays(MON, 35)
+    rows = [_row(s, "safex", "failed") for s in sessions[:5]]
+    rows += [_row(s, "safex", "success") for s in sessions[5:]]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("safex",), basket=())
+    assert block["window"]["first_session"] == sessions[5].isoformat()
+    assert _layer(block, "safex")["availability_pct"] == 100.0
+
+
+def test_window_never_reaches_back_before_the_record_began() -> None:
+    sessions = _weekdays(MON, 3)
+    rows = [_row(s, "safex", "success") for s in sessions]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("safex",), basket=())
+    assert block["window"]["sessions"] == 3
+    assert block["window"]["record_started"] == sessions[0].isoformat()
+    assert _layer(block, "safex")["availability_pct"] == 100.0
+
+
+def test_rows_after_through_are_ignored() -> None:
+    sessions = _weekdays(MON, 3)
+    rows = [_row(s, "safex", "success") for s in sessions[:2]] + [_row(sessions[2], "safex", "failed")]
+    block = reliability.reliability(rows, set(), through=sessions[1], layers=("safex",), basket=())
+    assert _layer(block, "safex")["availability_pct"] == 100.0
+
+
+def test_surfaced_within_one_run_reads_the_alert_receipts() -> None:
+    sessions = _weekdays(MON, 2)
+    rows = [_row(sessions[0], "safex", "failed", run="a"), _row(sessions[1], "safex", "stale", run="b"),
+            _row(sessions[1], "dce", "success", run="b")]
+    block = reliability.reliability(rows, {("a", "safex")}, through=sessions[-1],
+                                    layers=("safex", "dce"), basket=())
+    assert _layer(block, "safex")["failing_runs"] == 2
+    assert _layer(block, "safex")["surfaced_within_one_run_pct"] == 50.0
+    # No failing run: nothing to surface, so no figure — not a vacuous 100.
+    assert _layer(block, "dce")["surfaced_within_one_run_pct"] is None
+
+
+def test_basket_layers_are_tagged_and_edition_share_reported() -> None:
+    sessions = _weekdays(MON, 2)
+    rows = [_row(sessions[0], "dce", "success"), _row(sessions[1], "dce", "success", rendered=False)]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("dce", "safex"), basket=("dce",))
+    assert _layer(block, "dce")["basket"] is True
+    assert _layer(block, "safex")["basket"] is False
+    assert block["edition"]["sessions_with_edition"] == 1
+
+
+def test_thresholds_are_reported_from_config_never_gating() -> None:
+    sessions = _weekdays(MON, 30)
+    rows = [_row(s, "dce", "success") for s in sessions]
+    rows[3] = _row(sessions[3], "dce", "failed")
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("dce",), basket=("dce",))
+    t = block["thresholds"]
+    assert t["T2_min_availability_pct"]["value"] == config.RELIABILITY_T2_MIN_AVAILABILITY_PCT
+    assert t["T1_continuous"]["met"] is True
+    assert t["T2_min_availability_pct"]["met"] is True  # 29/30 = 96.7
+    assert t["T3_max_streak_sessions"]["met"] is True
+    assert t["T4_surfaced_within_one_run_pct"]["met"] is False  # one unsurfaced failure
+
+
+def test_t1_fails_on_a_short_record_or_a_long_gap() -> None:
+    sessions = _weekdays(MON, 30)
+    rows = [_row(s, "dce", "success") for s in sessions if s not in sessions[10:13]]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("dce",), basket=("dce",))
+    assert block["window"]["restarted_at"] == sessions[13].isoformat()
+    assert block["window"]["restart_gap"] == 3
+    assert block["window"]["sessions"] == 17
+    assert block["thresholds"]["T1_continuous"]["met"] is False
+
+    short = reliability.reliability(rows[:5], set(), through=sessions[4], layers=("dce",), basket=("dce",))
+    assert short["thresholds"]["T1_continuous"]["met"] is False
+
+
+def test_a_long_gap_restarts_the_window_never_trims_it() -> None:
+    # The fifth audit's reproduction (#533): 1 logged + 3 with no run + 28
+    # logged is 32 weekdays, and the last 30 hold only one gap day. Cutting
+    # the window first trimmed the gap away; the restart must enforce it.
+    sessions = _weekdays(MON, 32)
+    rows = [_row(sessions[0], "dce", "failed")] + [_row(s, "dce", "success") for s in sessions[4:]]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("dce",), basket=("dce",))
+
+    window = block["window"]
+    assert window["record_started"] == sessions[0].isoformat()
+    assert window["restarted_at"] == sessions[4].isoformat()
+    assert window["restart_gap"] == 3
+    assert window["evidence_sessions"] == 28
+    assert window["sessions"] == 28
+    assert window["first_session"] == sessions[4].isoformat()
+    assert block["edition"]["longest_no_run_gap"] == 0
+    assert block["thresholds"]["T1_continuous"]["met"] is False
+    # T2–T4 compute over the same restarted window: the pre-gap failure is gone.
+    dce = _layer(block, "dce")
+    assert dce["availability_pct"] == 100.0
+    assert dce["failing_runs"] == 0
+
+
+def test_a_tolerated_gap_neither_restarts_nor_shortens_the_record() -> None:
+    sessions = _weekdays(MON, 32)
+    rows = [_row(sessions[0], "dce", "success")] + [_row(s, "dce", "success") for s in sessions[3:]]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("dce",), basket=("dce",))
+
+    window = block["window"]
+    assert window["restarted_at"] is None
+    assert window["restart_gap"] is None
+    assert window["evidence_sessions"] == 32
+    assert window["sessions"] == 30
+    assert block["edition"]["longest_no_run_gap"] == 1
+    assert block["thresholds"]["T1_continuous"]["met"] is True
+
+
+def test_the_last_long_gap_is_the_one_that_restarts() -> None:
+    sessions = _weekdays(MON, 50)
+    logged = sessions[:5] + sessions[9:20] + sessions[25:]
+    rows = [_row(s, "dce", "success") for s in logged]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("dce",), basket=("dce",))
+    assert block["window"]["restarted_at"] == sessions[25].isoformat()
+    assert block["window"]["restart_gap"] == 5
+    assert block["window"]["evidence_sessions"] == 25
+
+
+def test_an_open_long_gap_withholds_the_figures_until_a_session_is_logged() -> None:
+    # A dead deploy: the window has restarted but no session after the gap
+    # exists yet, so there is no evidence to compute over.
+    sessions = _weekdays(MON, 10)
+    rows = [_row(s, "dce", "success") for s in sessions[:7]]
+    block = reliability.reliability(rows, set(), through=sessions[-1], layers=("dce",), basket=("dce",))
+    assert block["state"] == "restarting"
+    assert sessions[7].isoformat() in block["reason"]
+    # T1 is answered, not withheld: the open gap means it is not met.
+    assert block["data"]["thresholds"]["T1_continuous"]["met"] is False
+    window = block["data"]["window"]
+    assert window["record_started"] == sessions[0].isoformat()
+    assert window["gap_first_session"] == sessions[7].isoformat()
+    assert window["restart_gap"] == 3
+    assert window["restarted_at"] is None
+    assert window["evidence_sessions"] == 0
+
+    # Two trailing sessions are a tolerated gap, not a restart.
+    tolerated = reliability.reliability(rows, set(), through=sessions[8], layers=("dce",), basket=("dce",))
+    assert tolerated["state"] == "ok"
+    assert tolerated["window"]["restarted_at"] is None
+
+
+# ── dead source ────────────────────────────────────────────────────────────
+
+
+def test_dead_layers_need_three_consecutive_unavailable_sessions() -> None:
+    sessions = _weekdays(MON, 4)
+    rows = [_row(sessions[0], "safex", "success")]
+    rows += [_row(s, "safex", "failed") for s in sessions[1:3]]
+    assert reliability.dead_layers(rows, layers=("safex",)) == {}
+
+    rows.append(_row(sessions[3], "safex", "failed"))
+    dead = reliability.dead_layers(rows, layers=("safex",))
+    assert dead["safex"].sessions == 3
+    assert dead["safex"].first_session == sessions[1]
+    assert dead["safex"].last_status == "failed"
+
+
+def test_dead_streak_counts_sessions_not_runs() -> None:
+    # Seven failing runs in one morning are one unavailable session.
+    rows = [_row(MON, "gulf_bids", "failed", run=f"r{h}", hour=h) for h in range(10, 17)]
+    rows.append(_row(MON + timedelta(days=1), "gulf_bids", "success"))
+    assert reliability.dead_layers(rows, layers=("gulf_bids",)) == {}
+
+
+def test_no_run_sessions_extend_a_dead_streak() -> None:
+    sessions = _weekdays(MON, 4)
+    rows = [_row(sessions[0], "safex", "success"), _row(sessions[0], "dce", "success"),
+            _row(sessions[3], "safex", "failed"), _row(sessions[3], "dce", "success")]
+    dead = reliability.dead_layers(rows, layers=("safex", "dce"))
+    assert set(dead) == {"safex"}
+    assert dead["safex"].sessions == 3
+
+
+def test_dead_streak_never_counts_sessions_before_the_record() -> None:
+    rows = [_row(MON, "safex", "failed")]
+    assert reliability.dead_layers(rows, layers=("safex",)) == {}
+
+
+def test_dead_streak_says_when_it_opens_at_the_record_start() -> None:
+    # #566: india_domestic was dark from 2026-10-09, the record began 10-16, so
+    # "3 sessions from 10-16" is a floor. The streak must say it cannot see
+    # further back, rather than read as an outage that began with the record.
+    sessions = _weekdays(MON, 4)
+    rows = [_row(s, "safex", "failed") for s in sessions]
+    rows += [_row(sessions[0], "dce", "success")] + [_row(s, "dce", "failed") for s in sessions[1:]]
+    dead = reliability.dead_layers(rows, layers=("safex", "dce"))
+    assert dead["safex"].opens_at_record_start is True
+    assert dead["safex"].first_session == sessions[0]
+    assert dead["dce"].opens_at_record_start is False
+
+
+
+def test_decision_cutoff_uses_one_promotion_and_keeps_all_sessions() -> None:
+    friday = date(2026, 10, 9)
+    friday, monday, tuesday, wednesday, thursday = _weekdays(friday, 5)
+    first = _row(friday, "gulf_bids", "success", run="friday-1")
+    second = _row(friday, "currencies", "success", run="friday-2")
+    monday_freight = replace(
+        _row(monday, "gulf_bids", "success", run="monday"),
+        rendered_at="2026-10-13T06:00:00Z",
+    )
+    monday_fx = replace(monday_freight, layer_name="currencies", status="no_publication")
+    tuesday_late = replace(
+        _row(tuesday, "gulf_bids", "success", run="tuesday"),
+        rendered_at="2026-10-14T06:00:01Z",
+    )
+    report = reliability.decision_cutoff_report(
+        [
+            first, second, monday_freight, monday_fx, tuesday_late,
+            _row(wednesday, "gulf_bids", "success", rendered=False),
+        ],
+        through=thursday,
+        cutoff_time=time(9),
+        cutoff_zone=ZoneInfo("Asia/Jerusalem"),
+        basket=("gulf_bids", "currencies"),
+        window=6,
+    )
+    assert [row["state"] for row in report["sessions"]] == [
+        "no_record", "basket_incomplete", "basket_ready", "late",
+        "no_promoted_edition", "no_promoted_edition",
+    ]
+    assert report["sessions"][1]["cutoff_at"] == "2026-10-12T09:00:00+03:00"
+    assert report["sessions"][2]["run_id"] == "monday"
+    assert report["sessions"][2]["layers"]["currencies"]["status"] == "no_publication"
+    assert report["sessions"][3]["first_late_rendered_at"] == "2026-10-14T06:00:01Z"
+    assert report["sessions_with_record_window"] == 5
+    assert report["readiness_pct"] == 20

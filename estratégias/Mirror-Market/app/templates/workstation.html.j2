@@ -1,0 +1,1048 @@
+{% extends "_base.html.j2" %}
+{#
+  Futures Workstation — the Phase 3 page.
+
+  Markup only. Every number, label, warning and reason comes from
+  app/workstation_page.py; this template never decides whether a price is a
+  settlement, whether a curve is coherent, or whether a hedge is sound.
+
+  Two treatments are load-bearing and must not be softened:
+
+  * the NOT ROUTED banner on the ticket, which is the difference between a
+    proposal and something that could be mistaken for an order;
+  * the "delayed close" label on every price. There is no CSS state in this
+    file that renders a delayed reference price the way a settlement would be
+    rendered, because there is no settlement here to render.
+#}
+{% import 'blocks/_macros.html.j2' as f %}
+{% set v = workstation %}
+
+{% block title %}Mirror Market — Futures Workstation{% endblock %}
+
+{% block brand %}<h1>Mirror<br><em>Workstation</em></h1>{% endblock %}
+
+{% block mast_meta %}
+    <div class="day">{{ day_line }}</div>
+    <div>Generated {{ generated_at }}</div>
+    <div>Hedge method {{ v.method_version }} · as of {{ v.as_of }}</div>
+    <div>delayed reference data — no routing</div>
+{% endblock %}
+
+{% block page_css %}
+{% include '_market_css.html.j2' %}
+
+/* ---- the standing banner ----
+   Repeated at the top of the page and again on the ticket. A single banner at
+   the top is scrolled past; the one that matters is beside the thing it
+   qualifies. */
+.routing-note { background: rgba(194,59,46,0.07); border: 1px solid var(--bearish); border-left-width: 3px; border-radius: 4px; padding: 10px 16px; margin: 14px 0 4px; font-size: 13px; color: var(--bearish); }
+.routing-note strong { font-family: var(--display); letter-spacing: 0.04em; }
+
+.ref-note { background: #E8C983; color: #4A3608; border-radius: 4px; padding: 9px 14px; font-size: 12px; margin-bottom: 12px; }
+
+/* ---- alerts ---- */
+.al { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px dotted var(--rule); font-size: 13px; }
+.al:last-child { border-bottom: none; }
+.al > * { min-width: 0; overflow-wrap: anywhere; }
+.al-kind { font-family: var(--mono); font-size: 11px; color: var(--text-dim); }
+.sev { font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+.sev-alert { background: var(--bearish); color: #fff; }
+.sev-warning { background: #E8C983; color: #4A3608; }
+.sev-info { background: #E4E8E4; color: var(--text-muted); }
+
+/* ---- contract cards ---- */
+.contract-card { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+.contract-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.contract-head h3 { font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+.spec-line { font-size: 11px; color: var(--text-dim); margin-bottom: 10px; overflow-wrap: anywhere; }
+.sym { font-family: var(--mono); font-weight: 500; }
+.ptype { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 3px; background: #E4E8E4; color: var(--text-muted); white-space: nowrap; }
+.incoherent { background: rgba(194,59,46,0.07); border-left: 3px solid var(--bearish); padding: 8px 12px; font-size: 12px; color: var(--bearish); margin-bottom: 10px; overflow-wrap: anywhere; }
+
+/* ---- contract-row expander: our chart, then third-party links (#320, #328) ----
+   Split territories, approved 2026-08-23 (DESIGN.md): the panel's top zone is
+   OURS — paper background, --green left border, the contract's own stored
+   closes on our timestamps — and the bottom strip is the only third-party
+   surface left on the page: cool slate on an --info rule, holding plain links
+   out to TradingView and Barchart. Nothing third-party renders here any more
+   (#328: their free embed widget refuses CME symbols); the border colour is
+   the territory line.
+
+   Every affordance is gated on `.tv-ready`, which the script adds only after
+   the wiring succeeds — with script off the page loses the expander cleanly
+   rather than offering a chevron that does nothing. */
+.tv-toggle { display: none; font-family: var(--mono); font-size: 11px; color: var(--info); background: none; border: none; padding: 0 0 0 6px; cursor: pointer; }
+.dtable.tv-ready .tv-toggle { display: inline-block; }
+.dtable.tv-ready tr.crow.has-tv { cursor: pointer; }
+.dtable.tv-ready tr.crow.has-tv:hover td { background: rgba(47,93,143,0.05); }
+/* Explicit rather than relying on the UA's `[hidden]` default: a table row is
+   the one element a stray `display` rule is most likely to have opinions
+   about. */
+tr.tv-panel[hidden] { display: none; }
+tr.tv-panel > td { padding: 0; }
+/* our territory */
+.tv-ours { background: var(--paper); border-left: 3px solid var(--green); padding: 12px 14px 10px; }
+.tv-our-stamp { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.tv-withheld { font-size: 12px; color: var(--text-muted); padding: 6px 0 2px; overflow-wrap: anywhere; }
+.tv-chart { margin-top: 8px; }
+/* The interactive chart (#332): our stored bars drawn by the vendored
+   lightweight-charts bundle (TradingView's Apache-2.0 library, served from
+   this site's own assets/ — code, never data). A fixed height because the
+   library fills its container; the inline-SVG path below stays as the
+   fallback when the bundle is absent or fails, so the panel never goes
+   chartless with data in hand. width:0 + min-width:100% keeps the canvas out
+   of the table's width computation: without it the drawn canvas props the
+   cell open, the table can never shrink below the chart's first-drawn width,
+   and narrowing the window leaves the chart cut off. */
+.tv-lw { height: 240px; margin-top: 8px; width: 0; min-width: 100%; }
+.tv-svg { width: 100%; height: auto; display: block; }
+.tv-svg .ax { stroke: var(--rule); stroke-width: 1; }
+.tv-svg .lbl { font-family: var(--mono); font-size: 9px; fill: var(--text-dim); text-anchor: end; }
+.tv-svg .lbl.dt { text-anchor: start; }
+.tv-svg .lbl.dt.end { text-anchor: end; }
+.tv-svg .ln { fill: none; stroke: var(--green); stroke-width: 1.4; }
+.tv-svg .pt { stroke: none; fill: var(--green); }
+/* their territory: links only */
+.tv-links { background: #EEF1F4; border-left: 3px solid var(--info); padding: 10px 14px 12px; }
+.tv-stamp { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--info); }
+.tv-linkrow { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.tv-link { font-family: var(--mono); font-size: 12px; color: var(--info); text-decoration: none; background: #FFFFFF; border: 1px solid #C7CFD6; border-radius: 4px; padding: 5px 10px; }
+.tv-link:hover { border-color: var(--info); }
+.tv-disclaimer { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin: 4px 0 0; overflow-wrap: anywhere; }
+.tv-toggle .chev { display: inline-block; transition: transform 0.1s; }
+.dtable tr.crow.open .tv-toggle .chev { transform: rotate(90deg); }
+
+/* ---- hedge ---- */
+.hedge-card { background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--green); border-radius: 8px; padding: 16px 18px; margin-bottom: 16px; }
+.hedge-lead { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.hedge-lead .unit { font-size: 13px; color: var(--text-dim); font-weight: 500; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 6px 0; border-bottom: 1px dotted var(--rule); font-size: 13px; align-items: baseline; }
+.kv:last-child { border-bottom: none; }
+.kv .lbl { color: var(--text-muted); min-width: 0; overflow-wrap: anywhere; }
+.kv .val { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ---- ticket ---- */
+.ticket { background: #FFFFFF; border: 1px solid var(--rule-heavy); border-radius: 8px; padding: 0; overflow: hidden; margin-bottom: 16px; }
+.ticket-banner { background: var(--bearish); color: #fff; font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: 0.08em; padding: 8px 16px; }
+.ticket pre { margin: 0; padding: 14px 16px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; white-space: pre; overflow-x: auto; }
+
+.note-block { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 10px 0; overflow-wrap: anywhere; }
+.assump { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.assump li { margin-bottom: 3px; overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+  .hedge-lead { font-size: 20px; }
+  .al { grid-template-columns: auto 1fr; }
+  .al-kind { display: none; }
+}
+{% endblock %}
+
+{% block subnav %}
+<nav class="index-nav">
+  {% for s in v.sections %}
+  <a href="#section-{{ s.id }}"><span class="no">{{ s.no }}</span>{{ s.title }}</a>
+  {% endfor %}
+</nav>
+{% endblock %}
+
+{% block content %}
+
+<div class="routing-note">
+  <strong>NOT ROUTED.</strong>
+  Nothing on this page reaches a venue, a broker or an execution system, and this software has no
+  capability to send one. Prices are delayed daily closes, not proven exchange settlements.
+</div>
+
+{% for s in v.sections %}
+<section class="block" id="section-{{ s.id }}">
+  <div class="block-head">
+    <span class="block-no">{{ s.no }}</span>
+    <h2>{{ s.title }}</h2>
+    <span class="why">{{ s.why }}</span>
+  </div>
+
+  {% if s.state != 'ok' %}
+  <div class="empty-state state-{{ s.state }}">
+    <span class="es-label">{% if s.state == 'absent' %}no source{% else %}nothing to show{% endif %}</span>
+    {{ s.reason }}
+  </div>
+
+  {#- ------------------------------------------------------------------ 01 -#}
+  {% elif s.id == 'alerts' %}
+  <div class="caption">
+    {{ s.data.counts.alert }} alert · {{ s.data.counts.warning }} warning · {{ s.data.counts.info }} info
+  </div>
+  {% for a in s.data.alerts %}
+  <div class="al">
+    <span class="sev sev-{{ a.severity }}">{{ a.severity }}</span>
+    <span class="al-kind">{{ a.kind }}</span>
+    <span>{{ a.message }}</span>
+  </div>
+  {% endfor %}
+
+  {#- ------------------------------------------------------------------ 02 -#}
+  {% elif s.id == 'contracts' %}
+  {% for c in s.data.commodities %}
+  {% if c.state != 'ok' %}
+  <div class="empty-state state-empty"><span class="es-label">no data</span>{{ c.commodity }} — {{ c.reason }}</div>
+  {% else %}
+  <div class="contract-card">
+    <div class="contract-head">
+      <h3>{{ c.display }}</h3>
+      <span class="ptype">{{ c.native_unit_label }}</span>
+      <span class="ptype">expiry rule {{ c.expiry_confidence|replace('_', ' ') }}</span>
+    </div>
+    <div class="spec-line">
+      {{ f.num(c.contract_size) }} {{ c.size_unit|replace('_', ' ') }} per contract
+      = {{ '%.4f'|format(c.mt_per_contract) }} MT ·
+      tick {{ c.tick_size }} = {{ f.usd(c.tick_value_usd, 2) }} ·
+      observed {{ c.observation_date or 'never' }}{% if c.age_days is not none %} ({{ c.age_days }}d){% endif %} ·
+      {{ c.freshness }}
+    </div>
+    {% if not c.coherent %}
+    <div class="incoherent">Curve is not a single session — {{ c.coherence_note }}</div>
+    {% endif %}
+    <div class="table-scroll">
+    <table class="dtable">
+      <thead>
+        <tr>
+          <th>Contract</th><th>Month</th><th class="num">Price</th><th class="num">USD/MT</th>
+          <th class="num">Sessions to LTD</th><th>Last trade</th><th>First notice</th>
+          <th class="num">Volume</th><th class="num">Open interest</th><th>Price type</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for leg in c.legs %}
+        {%- set tv = leg.tradingview_symbol -%}
+        {#- No symbol, no expander: app/tradingview.py maps only venues that have
+            been checked, and a chart of the wrong contract beside a right price
+            is worse than no chart at all. -#}
+        <tr class="crow{% if tv %} has-tv{% endif %}">
+          <td class="sym strong">{{ leg.symbol }}
+            {%- if tv %}<button type="button" class="tv-toggle" aria-expanded="false" aria-controls="tv-{{ tv|replace(":", "-") }}"><span class="chev" aria-hidden="true">&#9656;</span><span class="sr-only">Show the chart panel for {{ leg.symbol }}</span></button>{% endif %}</td>
+          <td>{{ leg.label }}</td>
+          <td class="num">{{ '{:,.2f}'.format(leg.price) }}</td>
+          <td class="num">{{ '{:,.2f}'.format(leg.usd_per_mt) }}</td>
+          <td class="num">{% if leg.days_to_expiry is none %}<span class="muted">rule not encoded</span>{% else %}{{ leg.days_to_expiry }}{% endif %}</td>
+          <td>{{ leg.last_trade or '—' }}</td>
+          <td>{{ leg.first_notice or '—' }}</td>
+          <td class="num">{% if leg.volume is none %}<span class="muted">not published</span>{% else %}{{ f.num(leg.volume) }}{% endif %}</td>
+          <td class="num"><span class="muted">not published</span></td>
+          <td><span class="ptype">{{ leg.price_label }}</span></td>
+        </tr>
+        {%- if tv %}
+        <tr class="tv-panel" id="tv-{{ tv|replace(":", "-") }}" hidden>
+          <td colspan="10">
+            {#- Our territory first: this contract's own stored closes, our
+                palette, our timestamps. The stamp and the withheld reason both
+                come whole from app/workstation_page.py — no wording that
+                separates ours from theirs is decided here. The SVG is drawn on
+                first expand from the JSON below (same pattern as the ledger
+                drill-down, M21 #250); nothing is requested from anywhere. -#}
+            <div class="tv-ours">
+              {%- if leg.close_history.points %}
+              <div class="tv-our-stamp">{{ leg.close_history.stamp }}</div>
+              {#- The regime is decided in app/workstation_page.py, once:
+                  candles need full bars, sparse closes stay dots, and the
+                  script draws what it is told rather than re-deriving the
+                  thresholds. -#}
+              <div class="tv-chart" data-symbol="{{ leg.symbol }}" data-regime="{{ leg.close_history.regime }}"><script type="application/json">{{ {"points": leg.close_history.points, "candles": leg.close_history.candles, "volumes": leg.close_history.volumes}|tojson }}</script></div>
+              {%- else %}
+              <div class="tv-withheld">{{ leg.close_history.withheld_reason }}</div>
+              {%- endif %}
+            </div>
+            {#- Their territory: plain outbound links, the only third-party
+                surface left after #328 (their embed widget refuses CME
+                symbols). A link is not an embed — no attribution markup is
+                required or shipped. -#}
+            <div class="tv-links">
+              <div class="tv-stamp">{{ s.data.chart_stamp }}</div>
+              <div class="tv-linkrow">
+                <a class="tv-link" href="{{ leg.tradingview_url }}" rel="noopener nofollow" target="_blank">{{ tv }} on TradingView&nbsp;&#8599;</a>
+                {%- if leg.barchart_url %}
+                <a class="tv-link" href="{{ leg.barchart_url }}" rel="noopener nofollow" target="_blank">{{ leg.symbol }} on Barchart&nbsp;&#8599;</a>
+                {%- endif %}
+              </div>
+              <div class="tv-disclaimer">{{ s.data.chart_disclaimer }}</div>
+            </div>
+          </td>
+        </tr>
+        {%- endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  {% endif %}
+  {% endfor %}
+
+  {#- ------------------------------------------------------------------ 03 -#}
+  {% elif s.id == 'curve' %}
+  {% for c in s.data.commodities %}
+  <div class="contract-card">
+    <div class="contract-head">
+      <h3>{{ c.display }}</h3>
+      <span class="ptype">{{ c.structure }}</span>
+      {% if c.slope_usd_mt_per_month is not none %}
+      <span class="ptype">{{ '{:+.2f}'.format(c.slope_usd_mt_per_month) }} USD/MT per month</span>
+      {% endif %}
+    </div>
+    <div class="spec-line">{{ c.implication }}</div>
+    {% if not c.coherent %}
+    <div class="incoherent">
+      Not every contract month printed on one session, so the off-session legs were
+      dropped — {{ c.coherence_note }}. The spreads and structure below use only the
+      legs that share one session.
+    </div>
+    {% endif %}
+    <div class="table-scroll">
+    <table class="dtable">
+      <thead>
+        <tr>
+          <th>Spread</th><th class="num">Native</th><th class="num">USD/MT</th>
+          <th class="num">USD/MT per month</th><th class="num">Annualised</th>
+          <th class="num">Business days</th><th>Same session</th>
+          <th class="num">Percentile</th><th class="num">Sessions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for sp in c.spreads %}
+      {% set hist = (c.histories | selectattr('symbols', 'equalto', sp.near ~ '-' ~ sp.far) | list | first) %}
+        <tr>
+          <td class="sym">{{ sp.near }}–{{ sp.far }}</td>
+          <td class="num">{% if sp.value is none %}<span class="muted">withheld</span>{% else %}{{ '{:+,.2f}'.format(sp.value) }}{% endif %}</td>
+          <td class="num">{% if sp.usd_per_mt is none %}<span class="muted">withheld</span>{% else %}{{ '{:+,.2f}'.format(sp.usd_per_mt) }}{% endif %}</td>
+          <td class="num">{% if sp.usd_per_mt_per_month is none %}<span class="muted">n/a</span>{% else %}{{ '{:+,.2f}'.format(sp.usd_per_mt_per_month) }}{% endif %}</td>
+          <td class="num">{% if sp.annualised_pct is none and not sp.same_session %}<span class="muted">withheld</span>{% elif sp.annualised_pct is none %}<span class="muted">expiry rule not encoded</span>{% else %}{{ '{:+.2f}'.format(sp.annualised_pct) }}%{% endif %}</td>
+          <td class="num">{{ sp.business_days if sp.business_days is not none else '—' }}</td>
+          <td>{% if sp.same_session %}{{ sp.observation_date }}{% else %}<span class="down">no</span>{% endif %}</td>
+          <td class="num">{% if hist and hist.percentile is not none %}{{ '{:.0f}'.format(hist.percentile) }}{% else %}<span class="muted">withheld</span>{% endif %}</td>
+          <td class="num">{{ hist.sample_size if hist else 0 }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% for hist in c.histories %}{% if hist.withheld_reason %}
+    <div class="note-block">{{ hist.symbols }}: {{ hist.withheld_reason }}</div>
+    {% endif %}{% endfor %}
+    {% if c.aggregate_open_interest %}
+    <div class="note-block">
+      Open interest, all months combined:
+      <strong>{{ '{:,.0f}'.format(c.aggregate_open_interest.contracts) }}</strong> contracts
+      as of {{ c.aggregate_open_interest.report_date }}
+      ({{ c.aggregate_open_interest.source }}). Not a per-month figure.
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="note-block">{{ s.data.open_interest_note }}</div>
+  <div class="note-block">{{ s.data.aggregate_open_interest_note }}</div>
+
+  {#- ------------------------------------------------------------------ 04 -#}
+  {% elif s.id == 'crush' %}
+  <div class="contract-card">
+    <div class="contract-head">
+      <h3>{{ s.data.period_label }}</h3>
+      <span class="ptype">{{ s.data.label }}</span>
+      <span class="ptype">{{ 'hedgeable months' if s.data.hedgeable else 'not placeable' }}</span>
+    </div>
+    <div class="spec-line">{{ s.data.meaning }}</div>
+    <div class="table-scroll">
+    <table class="dtable">
+      <thead>
+        <tr>
+          <th>Leg</th><th>Contract</th><th>Month</th><th class="num">Native</th>
+          <th class="num">USD/MT</th><th class="num">Yield MT/MT</th>
+          <th class="num">Contribution USD/MT</th><th>Price type</th><th>Observed</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for leg in s.data.legs %}
+        <tr>
+          <td>{{ leg.role }}</td>
+          <td class="sym">{{ leg.symbol }}</td>
+          <td>{{ leg.contract_label }}</td>
+          <td class="num">{{ leg.native_display }} {{ leg.native_unit_label }}</td>
+          <td class="num">{{ '{:,.2f}'.format(leg.usd_per_mt) }}</td>
+          <td class="num">{% if leg.yield_mt is none %}—{% else %}{{ '{:.6f}'.format(leg.yield_mt) }}{% endif %}</td>
+          <td class="num">{{ '{:+,.2f}'.format(leg.contribution_usd_mt) }}</td>
+          <td>{{ leg.price_label }}{% if not leg.settlement_proven %} <span class="muted">· settlement not proven</span>{% endif %}</td>
+          <td>{{ leg.observation_date }}</td>
+        </tr>
+      {% endfor %}
+        <tr>
+          <td colspan="6"><strong>Margin</strong></td>
+          <td class="num"><strong>{{ '{:+,.2f}'.format(s.data.margin_usd_mt) }}</strong></td>
+          <td colspan="2">revenue {{ '{:,.2f}'.format(s.data.revenue_usd_mt) }} − bean {{ '{:,.2f}'.format(s.data.bean_cost_usd_mt) }}</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note-block">{{ s.data.convention }}</div>
+    <div class="note-block">{{ s.data.provider_display }} — {{ s.data.provider_note }}</div>
+    {% for note in s.data.curve_notes %}<div class="incoherent">{{ note }}</div>{% endfor %}
+  </div>
+
+  {#- ------------------------------------------------------------------ 05 -#}
+  {% elif s.id == 'hedge' %}
+  {% if s.data.is_reference %}
+  <div class="ref-note">{{ s.data.reference_label }}</div>
+  {% endif %}
+  {% for p in s.data.proposals %}
+  <div class="hedge-card">
+    <div class="hedge-lead">
+      {% if p.legs %}
+      {{ p.legs[0].side|upper }} {{ p.legs[0].contracts }} × <span class="sym">{{ p.legs[0].symbol }}</span>
+      <span class="unit">against {{ f.num(p.exposure.quantity_mt, 1) }} MT {{ p.exposure.side }} {{ p.exposure.commodity }}</span>
+      {% else %}
+      No hedge could be sized
+      {% endif %}
+    </div>
+    <div class="caption">
+      pricing {{ p.exposure.pricing_start }} → {{ p.exposure.pricing_end }} ·
+      basis convention {{ p.exposure.basis_convention|replace('_', ' ') }} ·
+      proposal {{ p.id }}
+    </div>
+    {% for leg in p.legs %}
+    <div class="kv"><span class="lbl">{{ leg.symbol }} — {{ leg.side }} {{ leg.contracts }} at {{ '{:,.2f}'.format(leg.reference_price) }} ({{ leg.reference_price_label }}, {{ leg.observation_date }})</span><span class="val">{{ f.usd(leg.notional_usd, 0) }}</span></div>
+    <div class="kv"><span class="lbl">&nbsp;&nbsp;hedge ratio {{ '%.4f'|format(leg.hedge_ratio) }} — {{ leg.hedge_ratio_source }}</span><span class="val">{{ f.num(leg.futures_mt, 1) }} MT</span></div>
+    {% if leg.cross_hedge_note %}<div class="note-block">&nbsp;&nbsp;{{ leg.cross_hedge_note }}</div>{% endif %}
+    {% endfor %}
+    <div class="kv"><span class="lbl">Expected hedge coverage</span><span class="val">{{ '%.2f'|format(p.coverage_pct) }}%</span></div>
+    <div class="kv"><span class="lbl">Residual exposure ({{ 'over-hedged' if p.over_hedged else 'unhedged' }})</span><span class="val">{{ '{:+,.1f}'.format(p.residual_mt) }} MT</span></div>
+    <div class="kv"><span class="lbl">Basis risk — USD per 1 USD/MT of basis move</span><span class="val">{{ f.usd(p.basis_risk_usd_per_mt_move, 0) }}</span></div>
+    <div class="kv"><span class="lbl">FX exposure{% if p.fx.pair %} ({{ p.fx.pair }}{% if p.fx.rate %} at {{ '%.6f'|format(p.fx.rate) }}, {{ p.fx.rate_date }}{% endif %}){% endif %}</span><span class="val">{% if p.fx.amount_usd is none %}<span class="muted">none</span>{% else %}{{ f.usd(p.fx.amount_usd, 0) }}{% endif %}</span></div>
+    <div class="note-block">{{ p.fx.note }}</div>
+    {% for w in p.warnings %}
+    <div class="alert alert-{{ 'err' if w.severity == 'alert' else 'warn' if w.severity == 'warning' else 'info' }}">{{ w.message }}</div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  {% if s.data.crush %}
+  <div class="hedge-card">
+    <div class="hedge-lead">Crush structure <span class="unit">— short the beans, long the products</span></div>
+    <div class="note-block">{{ s.data.crush_note }}</div>
+    {% for leg in s.data.crush.legs %}
+    <div class="kv"><span class="lbl">{{ leg.symbol }} — {{ leg.side }} {{ leg.contracts }} ({{ '%.4f'|format(leg.hedge_ratio) }} MT/MT)</span><span class="val">{{ f.usd(leg.notional_usd, 0) }}</span></div>
+    {% endfor %}
+    <div class="kv"><span class="lbl">Coverage (bean leg)</span><span class="val">{{ '%.2f'|format(s.data.crush.coverage_pct) }}%</span></div>
+  </div>
+  {% endif %}
+
+  {#- ------------------------------------------------------------------ 05 -#}
+  {% elif s.id == 'scenarios' %}
+  {% if s.data.is_reference %}<div class="ref-note">{{ v.reference_label }}</div>{% endif %}
+  {% for panel in s.data.panels %}
+  <div class="contract-card">
+    <div class="contract-head"><h3>{{ panel.commodity }} — {{ f.num(panel.quantity_mt, 1) }} MT</h3></div>
+    <div class="table-scroll">
+    <table class="dtable">
+      <thead>
+        <tr>
+          <th>Scenario</th><th class="num">Physical</th><th class="num">Futures</th>
+          <th class="num">of which basis</th><th class="num">FX</th><th class="num">Net</th>
+          <th class="num">Unhedged</th><th class="num">Effectiveness</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in panel.results %}
+        <tr>
+          <td>{{ r.scenario.name }}</td>
+          <td class="num">{{ '{:+,.0f}'.format(r.physical_pnl_usd) }}</td>
+          <td class="num">{{ '{:+,.0f}'.format(r.futures_pnl_usd) }}</td>
+          <td class="num">{{ '{:+,.0f}'.format(r.basis_pnl_usd) }}</td>
+          <td class="num">{{ '{:+,.0f}'.format(r.fx_pnl_usd) }}</td>
+          <td class="num strong">{{ '{:+,.0f}'.format(r.net_pnl_usd) }}</td>
+          <td class="num">{{ '{:+,.0f}'.format(r.unhedged_pnl_usd) }}</td>
+          <td class="num">{% if r.hedge_effectiveness_pct is none %}<span class="muted">undefined</span>{% else %}{{ '%.1f'|format(r.hedge_effectiveness_pct) }}%{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% for r in panel.results %}{% for n in r.notes %}
+    <div class="note-block">{{ r.scenario.name }}: {{ n }}</div>
+    {% endfor %}{% endfor %}
+  </div>
+  {% endfor %}
+
+  {#- ------------------------------------------------------------------ 06 -#}
+  {% elif s.id == 'ticket' %}
+  {% if s.data.is_reference %}<div class="ref-note">{{ v.reference_label }}</div>{% endif %}
+  {% for t in s.data.tickets %}
+  <div class="ticket">
+    <div class="ticket-banner">{{ s.data.banner }}</div>
+    <pre>{{ t.text }}</pre>
+  </div>
+  {% endfor %}
+
+  {#- ------------------------------------------------------------------ 07 -#}
+  {% elif s.id == 'book' %}
+  {% set val = s.data.valuation %}
+  <div class="caption">
+    entered from {{ s.data.loaded_from | join(', ') }} · marked {{ val.as_of }}
+  </div>
+  <div class="table-scroll">
+  <table class="dtable">
+    <thead>
+      <tr>
+        <th>Position</th><th>Kind</th><th class="num">Net</th><th class="num">Net MT</th>
+        <th class="num">Avg cost</th><th class="num">Mark</th><th>Mark type</th>
+        <th class="num">Unrealised</th><th class="num">Realised</th>
+        <th class="num">Futures</th><th class="num">Basis</th><th class="num">FX</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for p in val.positions %}
+      <tr>
+        <td class="sym strong">{{ p.key }}</td>
+        <td>{{ p.kind }}</td>
+        <td class="num">{{ '{:+,.2f}'.format(p.net_quantity) }}</td>
+        <td class="num">{{ '{:+,.1f}'.format(p.net_mt) }}</td>
+        <td class="num">{% if p.average_cost is none %}<span class="muted">n/a</span>{% else %}{{ '{:,.2f}'.format(p.average_cost) }}{% endif %}</td>
+        <td class="num">{% if p.mark is none %}<span class="muted">unmarked</span>{% else %}{{ '{:,.2f}'.format(p.mark) }}{% endif %}</td>
+        <td><span class="ptype">{{ p.mark_label }}</span></td>
+        <td class="num">{% if p.unrealised_usd is none %}<span class="muted">n/a</span>{% else %}{{ '{:+,.0f}'.format(p.unrealised_usd) }}{% endif %}</td>
+        <td class="num">{{ '{:+,.0f}'.format(p.realised_usd) }}</td>
+        <td class="num">{% if p.attribution.futures is none %}<span class="muted">—</span>{% else %}{{ '{:+,.0f}'.format(p.attribution.futures) }}{% endif %}</td>
+        <td class="num">{% if p.attribution.basis is none %}<span class="muted">—</span>{% else %}{{ '{:+,.0f}'.format(p.attribution.basis) }}{% endif %}</td>
+        <td class="num">{% if p.attribution.fx is none %}<span class="muted">—</span>{% else %}{{ '{:+,.0f}'.format(p.attribution.fx) }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="kv"><span class="lbl">Total unrealised</span><span class="val">{{ '{:+,.0f}'.format(val.total_unrealised_usd) }} USD</span></div>
+  <div class="kv"><span class="lbl">Total realised</span><span class="val">{{ '{:+,.0f}'.format(val.total_realised_usd) }} USD</span></div>
+  {% for b in val.breaches %}
+  <div class="alert alert-err">Limit breach — {{ b.key }} for {{ b.scope }}: limit {{ f.num(b.maximum) }}, observed {{ f.num(b.observed) }}</div>
+  {% endfor %}
+  {% for p in val.positions %}{% for w in p.warnings %}
+  <div class="note-block">{{ p.key }}: {{ w }}</div>
+  {% endfor %}{% endfor %}
+  <div class="note-block">{{ val.mark_note }}</div>
+  <div class="note-block"><strong>Basis:</strong> {{ s.data.pnl_basis_note }}</div>
+
+  {#- ------------------------------------------------------------------ 08 -#}
+  {% elif s.id == 'exposure' %}
+  <div class="caption">as of {{ s.data.as_of }}</div>
+  <div class="table-scroll">
+  <table class="dtable">
+    <thead>
+      <tr>
+        <th>View</th><th>Scope</th><th class="num">MT</th><th class="num">Lots</th>
+        <th>Per unit move</th><th class="num">USD exposed</th><th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for line in s.data.lines %}
+      <tr>
+        <td class="sym">{{ line.view|replace('_', ' ') }}</td>
+        <td class="strong">{{ line.key }}</td>
+        <td class="num">{% if line.quantity_mt is none %}—{% else %}{{ '{:+,.0f}'.format(line.quantity_mt) }}{% endif %}</td>
+        <td class="num">{% if line.contracts is none %}—{% else %}{{ '{:+,.0f}'.format(line.contracts) }}{% endif %}</td>
+        <td>{{ line.unit_move_label }}</td>
+        <td class="num">{% if line.usd_exposure is none %}<span class="muted">unmeasured</span>{% else %}{{ '{:+,.0f}'.format(line.usd_exposure) }}{% endif %}</td>
+        <td class="muted">{{ line.note }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% for line in s.data.lines %}{% for w in line.warnings %}
+  <div class="note-block">{{ line.key }}: {{ w }}</div>
+  {% endfor %}{% endfor %}
+  {% for w in s.data.warnings %}<div class="alert alert-warn">{{ w }}</div>{% endfor %}
+  <div class="note-block">{{ s.data.method_note }}</div>
+
+  {#- ------------------------------------------------------------------ 09 -#}
+  {% elif s.id == 'limits' %}
+  <div class="table-scroll">
+  <table class="dtable">
+    <thead>
+      <tr>
+        <th>Limit</th><th>Scope</th><th>Measures</th><th class="num">Observed</th>
+        <th class="num">Warn at</th><th class="num">Maximum</th><th class="num">Headroom</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for c in s.data.checks %}
+      <tr>
+        <td class="sym strong">{{ c.key }}</td>
+        <td>{{ c.scope_key }}</td>
+        <td class="muted">{{ c.measures }}</td>
+        <td class="num">{{ '{:+,.0f}'.format(c.observed) }} {{ c.unit }}</td>
+        <td class="num">{% if c.warn_at is none %}<span class="muted">none set</span>{% else %}{{ f.num(c.warn_at) }}{% endif %}</td>
+        <td class="num">{{ f.num(c.maximum) }}</td>
+        <td class="num">{{ '{:+,.0f}'.format(c.headroom) }}</td>
+        <td><span class="ptype">{{ c.status }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% for b in s.data.breaches %}
+  <div class="alert alert-err">Limit breach — {{ b.key }} for {{ b.scope_key }}: limit {{ f.num(b.maximum) }} {{ b.unit }}, observed {{ f.num(b.observed) }}, over by {{ f.num(b.excess) }}</div>
+  {% endfor %}
+  {% if s.data.unmeasured_note %}<div class="alert alert-warn">{{ s.data.unmeasured_note }}</div>{% endif %}
+  <div class="note-block">{{ s.data.enforcement_note }}</div>
+
+  {#- ------------------------------------------------------------------ 10 -#}
+  {% elif s.id == 'clearing' %}
+  <div class="caption">
+    statement {{ s.data.statement_date }} · valued {{ s.data.as_of }} · tolerance USD {{ f.num(s.data.tolerance_usd) }}
+  </div>
+  <div class="kv"><span class="lbl">Official — {{ s.data.official.basis|replace('_', ' ') }}</span><span class="val">{% if s.data.official.unrealised_usd is none %}<span class="muted">not stated</span>{% else %}{{ '{:+,.0f}'.format(s.data.official.unrealised_usd) }} USD{% endif %}</span></div>
+  <div class="kv"><span class="lbl">Ours — {{ s.data.management.basis|replace('_', ' ') }}</span><span class="val">{% if s.data.management.unrealised_usd is none %}<span class="muted">not stated</span>{% else %}{{ '{:+,.0f}'.format(s.data.management.unrealised_usd) }} USD{% endif %}</span></div>
+  <div class="table-scroll">
+  <table class="dtable">
+    <thead>
+      <tr>
+        <th>Contract</th><th class="num">Their lots</th><th class="num">Our lots</th>
+        <th class="num">Settlement</th><th class="num">Our mark</th>
+        <th class="num">Their unrealised</th><th class="num">Ours</th>
+        <th class="num">Difference</th><th>Agrees</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for r in s.data.rows %}
+      <tr>
+        <td class="sym strong">{{ r.key }}</td>
+        <td class="num">{% if r.official_quantity is none %}<span class="muted">absent</span>{% else %}{{ '{:+,.0f}'.format(r.official_quantity) }}{% endif %}</td>
+        <td class="num">{% if r.management_quantity is none %}<span class="muted">absent</span>{% else %}{{ '{:+,.0f}'.format(r.management_quantity) }}{% endif %}</td>
+        <td class="num">{% if r.settlement_price is none %}—{% else %}{{ '{:,.2f}'.format(r.settlement_price) }}{% endif %}</td>
+        <td class="num">{% if r.mark is none %}—{% else %}{{ '{:,.2f}'.format(r.mark) }}{% endif %}</td>
+        <td class="num">{% if r.official_unrealised_usd is none %}<span class="muted">not stated</span>{% else %}{{ '{:+,.0f}'.format(r.official_unrealised_usd) }}{% endif %}</td>
+        <td class="num">{% if r.management_unrealised_usd is none %}<span class="muted">n/a</span>{% else %}{{ '{:+,.0f}'.format(r.management_unrealised_usd) }}{% endif %}</td>
+        <td class="num">{% if r.difference_usd is none %}<span class="muted">—</span>{% else %}{{ '{:+,.0f}'.format(r.difference_usd) }}{% endif %}</td>
+        <td>{% if r.agrees is none %}<span class="muted">unknown</span>{% elif r.agrees %}yes{% else %}<span class="down">no</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% for r in s.data.rows %}{% for n in r.notes %}
+  <div class="note-block">{{ r.key }}: {{ n }}</div>
+  {% endfor %}{% endfor %}
+  {% for w in s.data.warnings %}<div class="alert alert-warn">{{ w }}</div>{% endfor %}
+  <div class="note-block"><strong>{{ s.data.summary }}</strong></div>
+  <div class="note-block">{{ s.data.never_merged_note }}</div>
+
+  {#- ------------------------------------------------------------------ 11 -#}
+  {% elif s.id == 'calendar' %}
+  <div class="table-scroll">
+  <table class="dtable">
+    <thead>
+      <tr>
+        <th>Release</th><th>Agency</th><th>Expected</th><th class="num">Days</th>
+        <th>Schedule basis</th><th>Our newest observation</th><th>Why it matters</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for e in s.data.events %}
+      <tr>
+        <td class="strong">{{ e.name }}</td>
+        <td>{{ e.agency }}</td>
+        <td>{{ e.expected_date }} <span class="ptype">{{ e.confidence|replace("_", " ") }}</span></td>
+        <td class="num">{{ e.days_away }}</td>
+        <td>{{ e.cadence }}{% if e.schedule_url %} · <a href="{{ e.schedule_url }}">publisher calendar</a>{% endif %}</td>
+        <td>{% if e.last_observed %}{{ e.last_observed }}{% if e.stale %} <span class="sev sev-warning">stale</span>{% endif %}{% else %}<span class="muted">not tracked</span>{% endif %}</td>
+        <td>{{ e.what_moves }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% for e in s.data.events %}{% if e.note %}<div class="note-block">{{ e.name }}: {{ e.note }}</div>{% endif %}{% endfor %}
+  <div class="note-block">{{ s.data.scope_note }}</div>
+
+  {#- ------------------------------------------------------------------ 09 -#}
+  {% elif s.id == 'options' %}
+  <div class="empty-state state-empty">
+    <span class="es-label">no chain</span>
+    {{ s.data.reason }}
+  </div>
+  <div class="note-block"><strong>Manual workflow.</strong> {{ s.data.manual_workflow }}</div>
+  <div class="note-block">{{ s.data.manual_note }}</div>
+  <div class="note-block"><strong>Model.</strong> {{ s.data.model }} — assumptions, all of which bite:</div>
+  <ul class="assump">
+    {% for a in s.data.model_assumptions %}<li>{{ a }}</li>{% endfor %}
+  </ul>
+
+  <h3 style="font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:0.05em;margin:16px 0 6px">Where Black-76 is wrong about these options</h3>
+  <div class="table-scroll">
+  <table class="dtable">
+    <thead><tr><th>Assumption</th><th>What a listed grain option does</th><th>Consequence</th><th>Bites</th></tr></thead>
+    <tbody>
+    {% for lim in s.data.limitations %}
+      <tr>
+        <td>{{ lim.assumption }}</td>
+        <td>{{ lim.reality }}</td>
+        <td>{{ lim.why }}</td>
+        <td><span class="ptype">{{ lim.direction }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="note-block">{{ s.data.rate_note }}</div>
+
+  {#- ----------------------------------------------------------------- 13 -#}
+  {% elif s.id == 'options_entered' %}
+  <div class="note-block">{{ s.data.rate_note }}</div>
+  <div class="table-scroll">
+  <table class="dtable">
+    <thead>
+      <tr>
+        <th>Option</th><th class="num">Strike</th><th>Expiry</th>
+        <th class="num">Forward</th><th class="num">Vol</th><th class="num">Premium</th>
+        <th class="num">USD/contract</th><th class="num">Delta</th><th class="num">Vega</th>
+        <th class="num">Theta</th><th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for row in s.data.entered %}
+      {% if row.valued %}
+      <tr>
+        <td class="sym">{{ row.contract.symbol }}</td>
+        <td class="num">{{ '{:g}'.format(row.contract.strike) }}</td>
+        <td>{{ row.contract.expiry }}</td>
+        <td class="num">{{ '{:,.2f}'.format(row.forward) }}</td>
+        <td class="num">{{ '{:.1f}'.format(row.volatility * 100) }}%</td>
+        <td class="num">{{ '{:,.3f}'.format(row.premium) }}</td>
+        <td class="num">{{ '{:,.0f}'.format(row.premium_usd) }}</td>
+        <td class="num">{{ '{:+.3f}'.format(row.greeks.delta) }}</td>
+        <td class="num">{{ '{:+.3f}'.format(row.greeks.vega_per_vol_point) }}</td>
+        <td class="num">{{ '{:+.3f}'.format(row.greeks.theta_per_day) }}</td>
+        <td>{{ row.volatility_source }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td class="sym">{{ row.contract.symbol }}</td>
+        <td class="num">{{ '{:g}'.format(row.contract.strike) }}</td>
+        <td>{{ row.contract.expiry }}</td>
+        <td colspan="7" class="muted">not valued — {{ row.reason }}</td>
+        <td>{{ row.source }}</td>
+      </tr>
+      {% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <div class="note-block">
+    Every row above is a <strong>model value</strong> from an input you supplied, not a market
+    price. Entered from: {{ s.data.entered_from|join(', ') }}.
+  </div>
+  {% for lim in s.data.limitations %}
+  <div class="note-block"><strong>{{ lim.direction }}</strong> — {{ lim.why }}</div>
+  {% endfor %}
+
+  {#- ------------------------------------------------------------------ 10 -#}
+  {% elif s.id == 'provider' %}
+  <div class="kv"><span class="lbl">Provider</span><span class="val">{{ s.data.provider.display }}</span></div>
+  <div class="kv"><span class="lbl">Price type</span><span class="val">{{ s.data.price_type|replace('_', ' ') }}</span></div>
+  <div class="kv"><span class="lbl">Settlement authoritative</span><span class="val">{{ 'yes' if s.data.provider.settlement_authoritative else 'no' }}</span></div>
+  <div class="kv"><span class="lbl">Method version</span><span class="val">{{ s.data.method_version }}</span></div>
+  <div class="note-block">{{ s.data.provider.note }}</div>
+  <div class="note-block">{{ s.data.no_routing_note }}</div>
+
+  <h3 style="font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:0.05em;margin:16px 0 6px">Continuous series and how they were rolled</h3>
+  {% for commodity, series in s.data.continuous.items() %}
+  <div class="kv">
+    <span class="lbl">{{ commodity }} — stitched from named contracts</span>
+    <span class="val">{% if series.available %}{{ series.roll_method }}{% else %}<span class="muted">unavailable</span>{% endif %}</span>
+  </div>
+  <div class="note-block">
+    {% if series.available %}{{ series.method_description }} {{ series.adjustment_note }}{% else %}{{ series.reason }}{% endif %}
+  </div>
+  <div class="kv">
+    <span class="lbl">{{ commodity }} — the stored front-month series</span>
+    <span class="val">{{ series.provider_series.roll_method if series.provider_series.available else 'unavailable' }}</span>
+  </div>
+  <div class="note-block">
+    {% if series.provider_series.available %}{{ series.provider_series.method_description }}{% else %}{{ series.provider_series.reason }}{% endif %}
+  </div>
+  {% endfor %}
+
+  <h3 style="font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:0.05em;margin:16px 0 6px">Contract termination rules</h3>
+  <div class="table-scroll">
+  <table class="dtable">
+    <thead><tr><th>Commodity</th><th>Root</th><th>Exchange</th><th>Last trade rule</th><th>First notice rule</th><th>Confidence</th></tr></thead>
+    <tbody>
+    {% for r in s.data.expiry_rules %}
+      <tr>
+        <td>{{ r.commodity }}</td><td class="sym">{{ r.root }}</td><td>{{ r.exchange }}</td>
+        <td>{{ r.rule|replace('_', ' ') }}</td>
+        <td>{% if r.first_notice_note %}<span title="{{ r.first_notice_note }}">none — {{ r.first_notice_note }}</span>{% else %}{{ r.first_notice_rule|replace('_', ' ') }}{% endif %}</td>
+        <td><span class="ptype">{{ r.confidence|replace('_', ' ') }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if s.data.not_encoded %}
+  <div class="note-block">
+    No termination rule is encoded for {{ s.data.not_encoded | join(', ') }}. Those products carry no
+    days-to-expiry, no roll window, no annualised carry and no expiry alert — an absence rather than
+    an estimate.
+  </div>
+  {% endif %}
+
+  {% endif %}
+</section>
+{% endfor %}
+
+{% endblock %}
+
+{% block scripts %}
+{#- The vendored chart renderer (#332): TradingView's open-source
+    lightweight-charts bundle, served from THIS site's assets/ — their code
+    under Apache-2.0, never their data or their servers. If it fails to load
+    the inline-SVG fallback below still draws every chart. -#}
+<script src="{{ root }}assets/lightweight-charts.standalone.production.js"></script>
+<script>
+/* Contract-row chart expander (#320, reshaped by #328, made interactive by
+   #332).
+
+   Three things this script must keep true:
+
+   * **Nothing is requested.** The panel's chart is this project's own stored
+     session bars, shipped in the page as JSON and drawn on first expand by
+     the vendored lightweight-charts bundle above (inline SVG when the bundle
+     is unavailable) — no third-party data, no iframe, no network. The links
+     out to TradingView and Barchart are plain anchors the browser follows.
+   * **One at a time.** Same rule as the market-page ledger drill-down: an
+     expansion under the row, never a modal, and opening one closes the last.
+   * **Sparse is drawn honestly.** The server decides `data-regime` once, in
+     app/workstation_page.py: full bars deep enough to read as a series are
+     candles; closes alone are a line; a thin history is dots, never a joined
+     line — a line through the holes asserts a path nobody observed (the
+     ledger's M21 rule). Below two points the server ships a stated reason
+     instead of a chart. This script draws what it is told. */
+(function () {
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DAY = 86400000;
+  var W = 600, H = 140, PAD_L = 46, PAD_R = 10, PAD_T = 12, PAD_B = 22;
+
+  function each(nodes, fn) { Array.prototype.forEach.call(nodes, fn); }
+
+  function fmt(value, places) {
+    return value.toLocaleString('en-US', {
+      minimumFractionDigits: places, maximumFractionDigits: places
+    });
+  }
+
+  /* Enough decimals that the two axis labels are different numbers — fixed
+     precision would print the same figure at both ends of a chart with a
+     visible shape (same helper as the ledger drill-down). */
+  function placesFor(lo, hi) {
+    for (var p = 0; p < 6; p++) {
+      if (fmt(lo, p) !== fmt(hi, p)) return p;
+    }
+    return 6;
+  }
+
+  function shortDate(ms, withYear) {
+    var date = new Date(ms);
+    return date.getUTCDate() + ' ' + MONTHS[date.getUTCMonth()] +
+      (withYear ? ' ' + date.getUTCFullYear() : '');
+  }
+
+  function cssColor(name, fallback) {
+    var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return value || fallback;
+  }
+
+  /* Draw once, on first expand. The data is already in the page; drawing
+     lazily just keeps a dozen collapsed rows from carrying a dozen charts.
+     Preferred renderer first, SVG when it is missing or throws. */
+  function draw(chart) {
+    if (!chart || chart.getAttribute('data-drawn')) return;
+    chart.setAttribute('data-drawn', '1');
+    var data = JSON.parse(chart.querySelector('script').textContent);
+    var regime = chart.getAttribute('data-regime') || 'line';
+    if (window.LightweightCharts) {
+      try {
+        drawInteractive(chart, data, regime);
+        return;
+      } catch (err) {
+        /* fall through to the SVG — a broken bundle must not cost the chart */
+      }
+    }
+    drawSvg(chart, data.points, regime);
+  }
+
+  function drawInteractive(chart, data, regime) {
+    var symbol = chart.getAttribute('data-symbol') || '';
+    var host = document.createElement('div');
+    host.className = 'tv-lw';
+    host.setAttribute('role', 'img');
+    chart.appendChild(host);
+    var text = cssColor('--text-dim', '#6B6F66');
+    var rule = cssColor('--rule', '#D8DCD2');
+    var up = cssColor('--green', '#3D6B35');
+    var down = cssColor('--bearish', '#C23B2E');
+    var lw = LightweightCharts.createChart(host, {
+      autoSize: true,
+      layout: {
+        background: { color: 'transparent' },
+        textColor: text,
+        fontSize: 10,
+        fontFamily: getComputedStyle(host).fontFamily
+        /* The library's attribution logo is left at its default (visible):
+           the bundle is TradingView's Apache-2.0 code and the logo is the
+           attribution their licence terms ask for — same stance as the #320
+           embed's attribution, for the renderer instead of the widget. */
+      },
+      grid: { vertLines: { visible: false }, horzLines: { color: rule } },
+      rightPriceScale: { borderColor: rule },
+      timeScale: { borderColor: rule },
+      handleScroll: true,
+      handleScale: true
+    });
+    var count;
+    if (regime === 'candles' && data.candles.length) {
+      count = data.candles.length;
+      var candles = lw.addSeries(LightweightCharts.CandlestickSeries, {
+        upColor: up, downColor: down, borderVisible: false,
+        wickUpColor: up, wickDownColor: down
+      });
+      candles.setData(data.candles.map(function (c) {
+        return { time: c[0], open: c[1], high: c[2], low: c[3], close: c[4] };
+      }));
+      if (data.volumes.length) {
+        var volume = lw.addSeries(LightweightCharts.HistogramSeries, {
+          priceScaleId: '', priceFormat: { type: 'volume' },
+          color: rule, lastValueVisible: false, priceLineVisible: false
+        });
+        volume.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+        volume.setData(data.volumes.map(function (p) {
+          return { time: p[0], value: p[1] };
+        }));
+      }
+    } else {
+      count = data.points.length;
+      var line = lw.addSeries(LightweightCharts.LineSeries, {
+        color: up, lineWidth: 2,
+        lineVisible: regime !== 'dots',
+        pointMarkersVisible: regime === 'dots',
+        lastValueVisible: true, priceLineVisible: false
+      });
+      line.setData(data.points.map(function (p) {
+        return { time: p[0], value: p[1] };
+      }));
+    }
+    host.setAttribute('aria-label', symbol +
+      ' stored history in USD per metric ton, ' + count + ' sessions');
+    /* Candles open on the last ~six months, the way a chart terminal does —
+       500 sessions squeezed into one screen renders a far-dated month's
+       $2-range bars as sub-pixel smudge. The rest of the record is a scroll
+       or pinch away; the stamp above states its true depth either way. */
+    if (regime === 'candles' && count > 130) {
+      lw.timeScale().setVisibleLogicalRange({ from: count - 126, to: count + 2 });
+    } else {
+      lw.timeScale().fitContent();
+    }
+  }
+
+  function drawSvg(chart, points, regime) {
+    var lo = Infinity, hi = -Infinity;
+    var coords = [];
+    var from = Date.parse(points[0][0]);
+    var to = Date.parse(points[points.length - 1][0]);
+    each(points, function (p) {
+      if (p[1] < lo) lo = p[1];
+      if (p[1] > hi) hi = p[1];
+    });
+    /* Labels state the OBSERVED extremes; padding only buys drawing room. */
+    var dataLo = lo, dataHi = hi;
+    var places = placesFor(dataLo, dataHi);
+    var pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.02 || 1;
+    lo -= pad; hi += pad;
+    var withYear = (to - from) > 180 * DAY;
+    var x = function (t) {
+      return PAD_L + (W - PAD_L - PAD_R) * ((t - from) / (to - from || 1));
+    };
+    var y = function (v) {
+      return PAD_T + (H - PAD_T - PAD_B) * (1 - (v - lo) / (hi - lo || 1));
+    };
+    var symbol = chart.getAttribute('data-symbol') || '';
+    var parts = [
+      '<svg class="tv-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" ',
+      'aria-label="' + symbol + ' stored closes in USD per metric ton, ' +
+        points.length + ' sessions" preserveAspectRatio="xMidYMid meet">',
+      '<line class="ax" x1="' + PAD_L + '" y1="' + (H - PAD_B) + '" x2="' + (W - PAD_R),
+      '" y2="' + (H - PAD_B) + '"/>',
+      '<text class="lbl" x="' + (PAD_L - 6) + '" y="' + (PAD_T + 4) + '">' + fmt(dataHi, places) + '</text>',
+      '<text class="lbl" x="' + (PAD_L - 6) + '" y="' + (H - PAD_B) + '">' + fmt(dataLo, places) + '</text>',
+      '<text class="lbl dt" x="' + PAD_L + '" y="' + (H - 6) + '">' + shortDate(from, withYear) + '</text>',
+      '<text class="lbl dt end" x="' + (W - PAD_R) + '" y="' + (H - 6) + '">' + shortDate(to, withYear) + '</text>'
+    ];
+    each(points, function (p) {
+      coords.push(x(Date.parse(p[0])) + ',' + y(p[1]));
+    });
+    if (regime !== 'dots') {
+      parts.push('<polyline class="ln" points="' + coords.join(' ') + '"/>');
+    }
+    each(points, function (p) {
+      parts.push('<circle class="pt" cx="' + x(Date.parse(p[0])) + '" cy="' + y(p[1]) + '" r="2.2"/>');
+    });
+    parts.push('</svg>');
+    chart.insertAdjacentHTML('beforeend', parts.join(''));
+  }
+
+  function close(row) {
+    row.classList.remove('open');
+    var panel = row.nextElementSibling;
+    if (panel) panel.hidden = true;
+    var chevron = row.querySelector('.tv-toggle');
+    if (chevron) chevron.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggle(row) {
+    var panel = row.nextElementSibling;
+    if (!panel || !panel.classList.contains('tv-panel')) return;
+    var opening = panel.hidden;
+    /* One open at a time across the WHOLE page, not per table — the section
+       renders one table per commodity, and "one at a time" scoped per table
+       would let beans, meal and oil each hold a live third-party frame. */
+    each(document.querySelectorAll('tr.crow.open'), close);
+    if (!opening) return;
+    /* Unhide BEFORE drawing: the interactive chart sizes itself to its
+       container, and a container inside a hidden row measures zero wide —
+       the initial visible range would be computed on nothing and then reset
+       by the resize. The SVG never cared; the renderer does. */
+    panel.hidden = false;
+    draw(panel.querySelector('.tv-chart'));
+    row.classList.add('open');
+    var chevron = row.querySelector('.tv-toggle');
+    if (chevron) chevron.setAttribute('aria-expanded', 'true');
+  }
+
+  var rows = document.querySelectorAll('tr.crow.has-tv');
+  if (!rows.length) return;
+
+  each(rows, function (row) {
+    row.addEventListener('click', function (event) {
+      /* The panel's outbound links are the point of the panel; a row handler
+         that swallowed clicks would never let a reader leave through them. */
+      var node = event.target;
+      while (node && node !== row) {
+        if (node.tagName === 'A') return;
+        node = node.parentNode;
+      }
+      toggle(row);
+    });
+  });
+
+  /* Affordances last: if anything above threw, the page is left exactly as it
+     renders with script off — a plain table, no chevron, nothing promised. */
+  each(document.querySelectorAll('table.dtable'), function (table) {
+    if (table.querySelector('tr.crow.has-tv')) table.classList.add('tv-ready');
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,349 @@
+{#
+  Base template — owns <head> entirely (M8 #150).
+
+  Before this existed, dashboard.html.j2 and players.html.j2 each carried their
+  own font tags, their own Plotly tag and their own copy of the DESIGN.md
+  palette: the design system was already duplicated across the *two* pages that
+  existed. One <head> owner kills that, and is the same mechanism that gives
+  every page the identical masthead and market nav.
+
+  CSS stays inline rather than moving to docs/assets/mirror.css: it is ~5 KB
+  against a multi-MB page, so a second request and a cache-busting problem buy
+  nothing.
+
+  Blocks a page fills:
+    title       <title> text
+    head_extra  page-specific <head> tags (Plotly, etc.)
+    page_css    page-specific rules, appended after the shared core
+    brand       masthead wordmark (defaults to Mirror/Market)
+    mast_meta   right-hand masthead column
+    prenav      anything between the masthead and the market nav (stale note)
+    subnav      the page's own section-anchor bar, under the market nav
+    content     the page body inside .page
+    scripts     page-specific <script> tags before </body>
+
+  `root` is the relative prefix back to docs/ ("" for docs/index.html, "../"
+  for docs/markets/<slug>.html). Pages sit at two depths and the nav is
+  identical on all of them, so every internal href is prefixed with it. See
+  app.markets.relative_root().
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mirror-market-generated-at" content="{{ generated_at_iso|default('') }}">
+<meta name="mirror-market-layer-count" content="{{ production_layers|default([])|length }}">
+<meta name="qa-overflow" content="pending">
+<title>{% block title %}Mirror Market{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+{% block head_extra %}{% endblock %}
+<style>
+:root {
+  --paper: #FAFAF7;
+  --card: #FFFFFF;
+  --rule: #D8DCD8;
+  --rule-heavy: #191C1A;
+  --ink: #191C1A;
+  --green: #2D6A4F;
+  --green-light: #2D6A4F;
+  --text: #191C1A;
+  --text-muted: #5D6660;
+  --text-dim: #9BA39E;
+  --bullish: #1F7A3D;
+  --bearish: #C23B2E;
+  --warning: #A8730A;
+  --info: #2F5D8F;
+  --soybean: #8B6914;
+  --soy-oil: #B05E10;
+  --soy-meal: #8A5A2B;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: 'Archivo', sans-serif;
+  --mono: 'IBM Plex Mono', 'SF Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.up { color: var(--bullish); }
+.down { color: var(--bearish); }
+.muted { color: var(--text-muted); }
+
+.page { max-width: 1180px; min-width: 0; margin: 0 auto; padding: 32px 32px 64px; }
+
+/* ---- masthead ---- */
+.masthead { border-bottom: 3px solid var(--rule-heavy); padding-bottom: 18px; display: flex; align-items: flex-end; gap: 24px; }
+.masthead > *, section, .mc, .chart-box { min-width: 0; }
+.masthead h1 { font-family: var(--display); font-weight: 800; font-size: 42px; letter-spacing: -0.03em; line-height: 1; overflow-wrap: anywhere; }
+.masthead h1 em { font-style: normal; color: var(--green); }
+.mast-meta { margin-left: auto; max-width: 100%; text-align: right; font-size: 12px; color: var(--text-muted); overflow-wrap: anywhere; }
+.mast-meta .day { font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; }
+.mast-meta a { color: var(--green); text-decoration: none; font-weight: 500; }
+.mast-meta a:hover { text-decoration: underline; }
+.mast-critical { color: var(--bearish); font-weight: 600; }
+.mast-partial { color: var(--warning); font-weight: 600; }
+.stale-note { font-size: 12px; color: var(--warning); border-bottom: 1px solid var(--rule); padding: 8px 0; overflow-wrap: anywhere; }
+.stale-note b { font-weight: 600; }
+
+/* ---- market nav ----
+   DESIGN.md :63/:66 — a second thin bar in the masthead, above the page's own
+   section-anchor bar, two bars in the same visual family. Explicitly NOT a
+   sidebar: that is what the 2026-07-28 redesign removed.
+   Order is registry key order = role in the trade, and it is the same
+   declaration M2's headline ledger reads, so nav and ledger cannot disagree.
+   Stubs are dimmed; pages and briefs render identically. Every market appears
+   in every tier, or the reader cannot tell the market exists. */
+.market-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 9px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; align-items: baseline; }
+.market-nav .mn-label { font-family: var(--display); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); }
+.market-nav > * { flex: 0 0 auto; }
+.market-nav a { text-decoration: none; color: var(--text-muted); font-size: 12px; font-weight: 500; transition: color 0.1s; }
+.market-nav a:hover { color: var(--ink); }
+.market-nav a.current { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--green); padding-bottom: 2px; }
+.market-nav a.stub { color: var(--text-dim); }
+.market-nav .mn-end { margin-left: auto; color: var(--green); font-weight: 500; }
+/* Wayfinding pass (2026-10-07): the bar is two labelled groups — places
+   (Headline + markets) and desk tools — separated by a short vertical rule,
+   so four task pages stop reading as four more markets. Same bar, same
+   family, still no sidebar. The utilities at the right end (Briefing, How to
+   read) are reading aids, not places, hence dim. */
+.market-nav .mn-group { display: inline-flex; gap: 16px; align-items: baseline; }
+.market-nav .mn-sep { width: 1px; height: 14px; background: var(--rule-heavy); opacity: 0.35; align-self: center; }
+.market-nav .mn-util { color: var(--text-dim); font-size: 12px; }
+.market-nav .mn-util:hover { color: var(--ink); }
+
+/* ---- how to read (wayfinding pass) ----
+   Collapsed on every page, opened from the nav. Reuses the live components
+   (.kind, .pill, .es-label, .tier-pill) as its swatches so the key cannot
+   drift from the page. Sits between the two nav bars so it opens where the
+   reader is looking, and never pushes the index nav off a phone screen while
+   closed. */
+.how-to-read { border-bottom: 1px solid var(--rule); font-size: 13px; }
+.how-to-read summary { list-style: none; cursor: pointer; padding: 8px 0; color: var(--text-muted); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.how-to-read summary::-webkit-details-marker { display: none; }
+.how-to-read summary::before { content: "\25B8"; font-size: 10px; color: var(--text-dim); }
+.how-to-read[open] summary::before { content: "\25BE"; }
+.how-to-read .htr-no { font-family: var(--mono); font-size: 11px; color: var(--green); font-weight: 500; }
+.how-to-read .htr-sub { color: var(--text-dim); font-size: 12px; }
+.how-to-read .htr-body { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 32px; padding: 6px 0 18px; }
+.how-to-read .htr-group h3 { font-family: var(--display); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+.how-to-read .htr-lede { color: var(--text-muted); font-size: 12px; margin-bottom: 8px; }
+.how-to-read dl { margin: 0; }
+.how-to-read .htr-row { display: grid; grid-template-columns: 176px 1fr; gap: 10px; padding: 5px 0; border-top: 1px dotted var(--rule); align-items: baseline; }
+.how-to-read dt .kind, .how-to-read dt .pill, .how-to-read dt .tier-pill { white-space: nowrap; }
+.how-to-read dt { min-width: 0; }
+.how-to-read dd { margin: 0; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+.how-to-read .htr-word { font-family: var(--mono); font-size: 11px; color: var(--ink); }
+.how-to-read .es-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
+.how-to-read .es-label.state-empty { color: var(--warning); }
+.how-to-read .tier-pill { font-family: var(--display); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 3px; background: var(--green); color: #fff; }
+.how-to-read .tier-pill.brief { background: #E4E8E4; color: var(--text-muted); }
+.how-to-read .tier-pill.stub { background: transparent; border: 1px solid var(--rule); color: var(--text-dim); }
+.how-to-read .htr-foot { grid-column: 1 / -1; font-size: 12px; color: var(--text-dim); }
+.how-to-read .htr-foot a { color: var(--green); text-decoration: none; }
+.how-to-read code { font-family: var(--mono); font-size: 11px; }
+
+/* ---- deeper (wayfinding pass) ----
+   The last line of a headline section: the market-page block that carries
+   the same subject in depth. One line, dotted top rule, mono block number in
+   green like every other section number on the site. */
+.deeper { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-top: 14px; padding-top: 8px; border-top: 1px dotted var(--rule); font-size: 12px; color: var(--text-muted); }
+.deeper .dp-label { font-family: var(--display); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); }
+.deeper .dp-no { font-family: var(--mono); font-size: 11px; color: var(--green); margin-right: 2px; }
+.deeper a { color: var(--green); text-decoration: none; font-weight: 500; }
+.deeper a:hover { text-decoration: underline; }
+.deeper .dp-sep { color: var(--text-dim); }
+
+/* ---- index nav (per-page section anchors) ---- */
+.index-nav { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); display: flex; gap: 20px; padding: 10px 0; overflow-x: auto; white-space: nowrap; }
+.index-nav a { flex: 0 0 auto; text-decoration: none; color: var(--text-muted); font-size: 12px; transition: color 0.1s; }
+.index-nav a:hover { color: var(--ink); }
+.index-nav a .no { font-family: var(--mono); font-size: 11px; color: var(--green); margin-right: 4px; }
+
+/* ---- footer ---- */
+.footer { padding-top: 24px; font-size: 12px; color: var(--text-muted); }
+.footer a { color: var(--green); text-decoration: none; font-weight: 500; }
+.footer a:hover { text-decoration: underline; }
+
+
+/* ---- shared components (M18 #214) ----
+   Cards, alerts, signal badges and sub-headers are rendered by BOTH the
+   headline sections and the nine market blocks, so they live with the palette
+   in the one <head> owner. They were dashboard-only while the dashboard was
+   the only page that had components; a second copy in _market_css.html.j2 is
+   exactly the drift _base exists to prevent. */
+.grid { display: grid; gap: 16px; margin-bottom: 16px; align-items: start; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.mc { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
+.mc-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+.mc-val { font-family: var(--display); font-weight: 700; font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.2; }
+.mc-delta { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+.sig { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dotted var(--rule); align-items: baseline; font-size: 14px; }
+.sig:last-child { border-bottom: none; }
+.badge { font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; min-width: 52px; text-align: center; flex-shrink: 0; }
+.badge-alert { background: var(--bearish); color: #fff; }
+.badge-warning { background: #E8C983; color: #4A3608; }
+.badge-info { background: #E4E8E4; color: var(--text-muted); }
+.sig-commodity { color: var(--text-muted); min-width: 96px; font-size: 13px; flex-shrink: 0; }
+
+.chart-box { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 12px; margin-bottom: 16px; }
+.chart-empty { height: 160px; display: flex; align-items: center; justify-content: center; color: var(--text-dim); font-size: 13px; }
+.subhdr { font-family: var(--display); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin: 4px 0 12px; }
+.divider { border: none; border-top: 1px dotted var(--rule); margin: 20px 0; }
+.caption { font-size: 12px; color: var(--text-muted); margin-top: 4px; margin-bottom: 12px; }
+
+.alert { padding: 10px 16px; border-radius: 4px; font-size: 13px; margin-bottom: 12px; border-left: 3px solid; }
+.alert-ok { background: rgba(31,122,61,0.07); border-color: var(--bullish); color: var(--bullish); }
+.alert-warn { background: rgba(168,115,10,0.08); border-color: var(--warning); color: var(--warning); }
+.alert-err { background: rgba(194,59,46,0.07); border-color: var(--bearish); color: var(--bearish); }
+.alert-info { background: rgba(47,93,143,0.07); border-color: var(--info); color: var(--info); }
+
+.dtable { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dtable th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); padding: 8px 12px; border-bottom: 1px solid var(--rule-heavy); }
+.dtable td { padding: 8px 12px; border-bottom: 1px solid var(--rule); }
+.dtable th.num, .dtable td.num { text-align: right; }
+.dtable td.strong { font-weight: 600; }
+.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll > .dtable { min-width: 760px; }
+
+/* ---- empty states (M1 #143 constraint 2) ----
+   A labelled statement, never a blank. `absent` reads calm (no source exists,
+   by structure); `empty` reads warm (a source exists and gave us nothing).
+   Moved out of _market_css.html.j2 by M16 #208 for the same reason `.kind`
+   was: the headline's crush board renders empty cards too, and a second copy
+   is exactly the drift the one-<head>-owner rule exists to prevent. */
+.empty-state { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; font-size: 13px; color: var(--text-muted); }
+.empty-state .es-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); display: block; margin-bottom: 3px; }
+.empty-state.state-empty { border-left: 3px solid var(--warning); }
+.empty-state.state-empty .es-label { color: var(--warning); }
+
+/* ---- quote-kind label (M3 #145 constraint 4) ----
+   Delayed board closes, physical assessments, administered minimums and weekly
+   assessments are different animals; collapsing them into one "price" label is
+   the easiest way to make the product dishonest. The chip carries the price
+   type as well as the venue — "board" alone reads as the exchange's own
+   settlement, which this stack does not have. Rendered by the market blocks AND
+   by the ledger on both surfaces, so it belongs with the palette. */
+.kind { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 3px; background: #E4E8E4; color: var(--text-muted); }
+
+/* ---- propagation ledger (M3 #145 / M12 #161) ----
+   The state pill is the point of the surface: a market that has not printed
+   must never read as a market that printed unchanged. `repriced` is the only
+   affirmative colour; `no print since` is deliberately quiet unless it is past
+   the gap that is normal for that leg, and `dark` is loud. `out of cadence`
+   (Europe on the headline) is neither an outage nor a print, so it is outlined
+   rather than filled — it carries no value at all. */
+.ledger .lrow.own td { background: rgba(45,106,79,0.045); }
+.ledger .lrow.ref td { color: var(--text-muted); }
+.ledger .caption { margin: 2px 0 0; font-size: 11px; }
+.pill { font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+.pill-repriced { background: rgba(45,106,79,0.12); color: var(--green); }
+.pill-no_print_since { background: #E4E8E4; color: var(--text-muted); }
+.pill-no_print_since.overdue { background: #E8C983; color: #4A3608; }
+.pill-dark { background: var(--bearish); color: #fff; }
+.pill-out_of_cadence { background: transparent; border: 1px solid var(--rule-heavy); color: var(--text-dim); }
+/* Cyclone hazard chip (S2 #374 §8.2): a second chip under the state pill, on
+   market-page ledgers, the origins board and block 06's storm rows. Same
+   shape as .pill; three fills, all existing tokens — the alert badge, the
+   warning badge, the neutral badge. Silent only when fully clear. */
+.hz-chip { display: inline-block; font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; white-space: nowrap; margin-top: 4px; text-decoration: none; }
+.hz-chip.hz-alert { background: var(--bearish); color: #fff; }
+.hz-chip.hz-warning { background: #E8C983; color: #4A3608; }
+.hz-chip.hz-quiet { background: #E4E8E4; color: var(--text-muted); }
+.fx-tag { font-family: var(--mono); font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 3px; background: rgba(47,93,143,0.12); color: var(--info); cursor: help; }
+.ledger-rule { display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; flex-wrap: wrap; }
+.rule-tag { font-family: var(--display); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 3px; background: var(--green); color: #fff; }
+.ledger-good { font-size: 12px; color: var(--text-dim); margin-bottom: 10px; }
+.ledger-note { font-size: 12px; color: var(--text-muted); border-left: 2px solid var(--rule-heavy); padding-left: 12px; margin-top: 12px; }
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .page { padding: 20px 16px 48px; }
+  .masthead { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .masthead h1 { font-size: clamp(32px, 11vw, 42px); }
+  .mast-meta { margin-left: 0; text-align: left; }
+  .market-nav { flex-wrap: nowrap; overflow-x: auto; }
+  .market-nav .mn-end { margin-left: 0; }
+  .how-to-read .htr-body { grid-template-columns: 1fr; }
+  .how-to-read .htr-row { grid-template-columns: 1fr; gap: 2px; }
+}
+{% block page_css %}{% endblock %}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  {% block brand %}<h1>Mirror<br><em>Market</em></h1>{% endblock %}
+  <div class="mast-meta">
+    {% block mast_meta %}{% endblock %}
+  </div>
+</header>
+{% block prenav %}{% endblock %}
+
+<nav class="market-nav">
+  <span class="mn-group">
+  <span class="mn-label">Markets</span>
+  <a href="{{ root }}index.html"{% if current_page == 'headline' %} class="current"{% endif %}>Headline</a>
+  {% for m in market_nav %}
+  {%- set cls = ('current' if current_market == m.slug else '') ~ (' stub' if m.tier == 'stub' else '') %}
+  <a href="{{ m.href }}"{% if cls.strip() %} class="{{ cls.strip() }}"{% endif %}>{{ m.name }}</a>
+  {% endfor %}
+  </span>
+  <span class="mn-sep" aria-hidden="true"></span>
+  {# Origins, Workstation, Opportunities and Players are tasks, not places:
+     cross-market surfaces a buyer opens to *do* something. Labelled as a
+     second group (wayfinding pass) so they stop reading as four more
+     markets. #}
+  <span class="mn-group">
+  <span class="mn-label">Desk</span>
+  <a href="{{ root }}origins.html"{% if current_page == 'origins' %} class="current"{% endif %}>Origins</a>
+  <a href="{{ root }}workstation.html"{% if current_page == 'workstation' %} class="current"{% endif %}>Workstation</a>
+  <a href="{{ root }}opportunities.html"{% if current_page == 'opportunities' %} class="current"{% endif %}>Opportunities</a>
+  <a href="{{ root }}players.html"{% if current_page == 'players' %} class="current"{% endif %}>Players</a>
+  </span>
+  {# Reading aids, pushed right: the full text report and the key. #}
+  <a href="{{ root }}briefing.html" class="mn-end mn-util{% if current_page == 'briefing' %} current{% endif %}">Briefing</a>
+  <a href="#how-to-read" class="mn-util" data-open-key>How to read</a>
+</nav>
+{# The key renders on every page. `how_to_read` is a global installed by
+   app.templating.site_environment; every production renderer goes through
+   that factory (tests/test_wayfinding.py pins it). A bare Environment in a
+   focused test does not, and must still render the page, so the include is
+   guarded rather than failing on an undefined global. #}
+{% if how_to_read is defined %}{% include '_how_to_read.html.j2' %}{% endif %}
+{% block subnav %}{% endblock %}
+
+{% block content %}{% endblock %}
+
+</div>
+{% block scripts %}{% endblock %}
+<script>
+(() => {
+  // "How to read" in the nav opens the key rather than merely jumping to a
+  // closed <details>; the hash still lands on it.
+  const key = document.getElementById('how-to-read');
+  for (const a of document.querySelectorAll('[data-open-key]')) {
+    a.addEventListener('click', () => { if (key) key.open = true; });
+  }
+  if (key && location.hash === '#how-to-read') key.open = true;
+  const report = () => {
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="qa-overflow"]');
+    const overflow = Math.max(root.scrollWidth, document.body.scrollWidth) - root.clientWidth;
+    meta.content = overflow > 1 ? `overflow:${overflow}` : 'ok';
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(report));
+  else requestAnimationFrame(report);
+})();
+</script>
+</body>
+</html>

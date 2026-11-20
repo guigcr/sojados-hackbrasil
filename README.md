@@ -115,6 +115,61 @@ IEX is one exchange; SIP access depends on your account entitlement. Without cre
 - Configure `ANBIMA_CLIENT_ID` e `ANBIMA_CLIENT_SECRET` no servidor para as APIs de Preços e Índices de CRI/CRA e debêntures. As credenciais precisam ter acesso a esses endpoints. A seção Private Credit combina os preços com o registro SND onde há código correspondente. A consulta tem cache de cinco minutos. A data no painel é a referência publicada pela ANBIMA.
 - Para distribuição pública, proteja o acesso aos dados contratados conforme os direitos do feed. Tempo real B3 depende de contratar um sinal e integrar o protocolo do distribuidor escolhido. Nenhuma licença ou assinatura é ativada pelo app.
 
+## Soybean RAG research on the website
+
+The **Soybean Intelligence** panel is available at `/fiagro-terminal#soybean-intelligence`
+and `/soybeans`. It queries the real `soja_rag` database through
+`GET /api/agro/research`. Topic search, custom evidence queries, source links,
+publication/capture/reference dates, historical cutoffs and CSV exports use the
+same point-in-time retrieval as the research package. The browser checks stored
+research every 30 seconds while visible; this does not collect news or invoke an LLM.
+
+On the Fiagro page, **Follow replay date** uses 00:00 UTC at the start of the
+selected session. It follows subsequent replay advances. Later captures remain
+excluded even when they describe old reports. **Use latest** returns to current
+research independently of the historical account. Archive totals describe the
+full database; eligible documents respect the selected cutoff and seven-day
+availability window. Empty results are never replaced by invented evidence.
+
+The API launches the package's local `.venv/bin/python` in a bounded subprocess.
+`SOJA_PYTHON` can select another installed Python interpreter. `SOJA_DATABASE_URL`
+and other `SOJA_*` settings are inherited only on the server. SQLite connections
+are opened in read-only mode. A local setup from the repository root is:
+
+```sh
+cd soja_rag
+make setup
+make migrate
+.venv/bin/sojarag collect
+.venv/bin/sojarag index
+cd ..
+npm run dev
+```
+
+An existing migrated/indexed database needs no recollection. Restart the running
+development server after installing this API; hot reload of page components does
+not necessarily reload server middleware. For a built Node deployment, run
+`npm run build` and `npm start`. The server needs Python, the installed research
+package and access to its persistent database; uploading only `dist/` to a static
+host does not provide the API. Raw archives and the local database stay out of Git.
+
+The AI interpretation panel displays only a completed, recent stored signal with
+verified citations available at the signal's own cutoff. Failed runs, future data,
+unsupported citations, expired signals and no-evidence abstentions are explicit.
+Custom searches retrieve evidence without pretending to generate a new answer.
+LLM confidence is labeled as uncalibrated. Retrieval works without an API key.
+
+To generate actual interpretations, configure `ANTHROPIC_API_KEY`, a valid
+`SOJA_LLM_MODEL`, its documented `SOJA_LLM_CUTOFF` and your call budget in the
+runtime environment, then run the package's `signals` command separately.
+Website polling never incurs model calls. New signal runs are picked up on
+subsequent refreshes. There is no calibrated price forecast or demonstrated news
+alpha implied by this panel. Existing quantitative forecasts remain separate.
+
+Validation: `npm test` includes HTTP cache/concurrency/CSV/error checks for the
+adapter; `cd soja_rag && make test` includes read-only access, temporal exclusion,
+completed-run selection and citation validation for the website payload.
+
 ## Strategy Lab
 
 Open `/strategy-lab` from Paper Trading to backtest Python or C++20 against local B3 COTAHIST daily candles for BOVA11 or PETR4. The backtest has its own R$100,000 balance and exports equity and fills as CSV.

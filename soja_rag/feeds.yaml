@@ -1,0 +1,28 @@
+# VERIFIQUE cada URL no navegador antes de confiar (feeds mudam/saem do ar).
+# filter: true  -> só guarda artigos que citam palavras-chave de soja/mercado
+feeds:
+  - name: google_news_soja_br
+    url: "https://news.google.com/rss/search?q=soja+preco+OR+safra+OR+exportacao+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    lang: pt
+    filter: true
+  - name: google_news_soybean_en
+    url: "https://news.google.com/rss/search?q=soybean+futures+OR+CBOT+OR+WASDE+when:2d&hl=en-US&gl=US&ceid=US:en"
+    lang: en
+    filter: true
+  - name: google_news_soja_ar
+    url: "https://news.google.com/rss/search?q=soja+Rosario+OR+cosecha+OR+exportaciones+when:2d&hl=es-419&gl=AR&ceid=AR:es-419"
+    lang: es
+    filter: true
+  - name: canal_rural
+    url: "https://www.canalrural.com.br/feed/"
+    lang: pt
+    filter: true
+  - name: farmdoc_daily
+    url: "https://farmdocdaily.illinois.edu/feed"
+    lang: en
+    filter: true
+  - name: brownfield
+    url: "https://www.brownfieldagnews.com/feed/"
+    lang: en
+    filter: true
+  # Adicione: Notícias Agrícolas, Agrolink, Cepea, Imea, Bolsa de Rosario, USDA...

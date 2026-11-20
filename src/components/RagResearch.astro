@@ -1,0 +1,40 @@
+---
+import '../styles/rag-research.css';
+const { replay = false } = Astro.props;
+---
+<section class="rag-desk" id="soybean-intelligence" aria-labelledby="rag-title" data-replay={String(replay)}>
+ <header class="rag-heading">
+  <div class="rag-heading-copy"><div class="rag-heading-label"><span class="rag-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4z"/><path d="M13 7.5a3 3 0 0 1 3-3h4V18h-3a4 4 0 0 0-4 3M7 9h3M7 12h3M16 9h1M16 12h1"/></svg></span><p class="rag-eyebrow">AGRICULTURAL RESEARCH / SOYBEANS</p></div><h2 id="rag-title">Soybean intelligence</h2><p>Original sources. Traceable evidence. A clearer view of the market.</p></div>
+  <span class="rag-state" id="rag-state">Connecting</span>
+ </header>
+ <div class="rag-stats" aria-label="Research coverage">
+  <div><span>Research archive</span><strong id="rag-total">—</strong><small>Documents collected</small></div>
+  <div><span>Source coverage</span><strong id="rag-sources">—</strong><small>Research feeds</small></div>
+  <div><span>Available at cutoff</span><strong id="rag-eligible">—</strong><small>Eligible indexed documents</small></div>
+  <div class="rag-capture-stat"><span>Latest capture</span><strong class="rag-stamp" id="rag-observed">—</strong><small>Actual observation time</small></div>
+ </div>
+ <form id="rag-search" class="rag-search">
+  <label class="rag-topic">Research topic<select name="theme" id="rag-theme">
+   <option value="oferta_eua">US supply &amp; USDA</option><option value="clima_brasil">Brazil weather</option>
+   <option value="clima_argentina">Argentina weather</option><option value="demanda_china">China demand</option>
+   <option value="politica_comercial">Trade policy</option><option value="cambio_brl">BRL &amp; export basis</option>
+   <option value="biodiesel_oleo">Biodiesel &amp; crush</option>
+  </select></label>
+  <label class="rag-query">Search the evidence<span class="rag-query-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input name="query" id="rag-query" type="search" maxlength="400" placeholder="Stocks, export demand, weather…" /></span></label>
+  <button class="rag-primary" type="submit">Find evidence</button>
+  <details class="rag-time-panel"><summary><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Historical &amp; replay controls</span><span class="rag-time-hint">Point-in-time research <span aria-hidden="true" class="rag-chevron"></span></span></summary><div class="rag-time-controls">
+   <label>Historical cutoff · UTC<input id="rag-asof" name="asof" type="datetime-local" step="1" /></label>
+   <button type="button" id="rag-latest">Use latest</button>
+   {replay && <button type="button" id="rag-replay" disabled>Follow replay date</button>}
+   <span>Review only evidence available before your chosen cutoff.</span>
+  </div></details>
+ </form>
+ <div class="rag-results-heading"><p id="rag-status" role="status" aria-live="polite">Opening the research archive…</p><div class="rag-actions"><button type="button" id="rag-refresh">Refresh</button><button type="button" id="rag-csv" disabled>Export CSV</button></div></div>
+ <div class="rag-layout">
+  <div class="rag-evidence"><div class="rag-evidence-heading"><h3>Source evidence <span id="rag-count"></span></h3><span>Ranked by relevance</span></div><div id="rag-results"><p class="rag-empty">Sources and publication dates will appear here.</p></div></div>
+  <aside class="rag-interpretation"><div class="rag-ai-heading"><span>RESEARCH BRIEF</span><strong id="rag-direction">Awaiting research</strong></div><div id="rag-signal"><p>A generated interpretation will appear when one is available for the selected topic and cutoff.</p></div><p class="rag-brief-note">Interpretations are grounded in source evidence. Model confidence is not a calibrated probability.</p></aside>
+ </div>
+ <footer class="rag-footer"><p id="rag-check">The archive is checked every 30 seconds while this page is visible.</p><details><summary>Evidence, timing &amp; interpretation</summary><p>Archived documents and source counts describe the full research bank. Eligible evidence uses a seven-day availability window ending at your cutoff. An old report collected today remains unavailable to earlier decisions. Publication dates, reference periods and capture times are shown separately.</p><p>Refresh checks stored research; it does not collect new reports or generate AI analyses. Historical reports provide research context. AI confidence is an uncalibrated model judgment, and predictive value remains unvalidated. Soybean fundamentals do not directly determine the price or credit risk of a Fiagro.</p>{replay && <p>Following replay uses 00:00 UTC at the start of each selected day, before that session’s simulated close. Latest research is independent of the historical paper account.</p>}</details></footer>
+ <noscript><p>This research panel needs JavaScript to query the archive.</p></noscript>
+</section>
+<script>import '../scripts/rag-research.js';</script>

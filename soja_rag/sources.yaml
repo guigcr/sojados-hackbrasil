@@ -1,0 +1,44 @@
+# Reliability scores are explicit research priors, not calibrated truth probabilities.
+sources:
+  - name: farmdoc
+    kind: rss
+    url: https://farmdocdaily.illinois.edu/feed
+    reliability: 0.8
+    limit: 5
+  - name: wasde
+    kind: wasde
+    reliability: 0.95
+    limit: 48
+  - name: gdelt_recent
+    kind: gdelt_doc
+    query: "(soybean OR soja)"
+    reliability: 0.5
+    limit: 100
+  - name: cftc_soybeans
+    kind: cftc
+    query: "SOYBEANS|SOYBEAN OIL|SOYBEAN MEAL"
+    reliability: 0.95
+    limit: 1000
+  - name: conab
+    kind: links
+    url: https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-graos/boletim-da-safra-de-graos
+    reliability: 0.95
+    limit: 48
+    max_pages: 30
+  - name: crop_progress
+    kind: usda_archive
+    url: https://esmis.nal.usda.gov/publication/crop-progress
+    reliability: 0.95
+    limit: 20
+    max_pages: 20
+  - name: nass_soybeans
+    kind: nass
+    reliability: 0.95
+    params:
+      agg_level_desc: NATIONAL
+      statisticcat_desc: PRODUCTION
+      freq_desc: ANNUAL
+  - name: export_sales
+    kind: export_sales
+    reliability: 0.95
+    limit: 4

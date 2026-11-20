@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: sojarag
+      POSTGRES_USER: sojarag
+      POSTGRES_PASSWORD: ${SOJA_POSTGRES_PASSWORD:?Set SOJA_POSTGRES_PASSWORD in your environment}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sojarag -d sojarag"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    build: .
+    environment:
+      SOJA_DATABASE_URL: postgresql+psycopg://sojarag:${SOJA_POSTGRES_PASSWORD}@db/sojarag
+      SOJA_DATA_DIR: /app/data
+    volumes:
+      - ragdata:/app/data
+    command: [".venv/bin/sojarag", "migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+  health:
+    build: .
+    environment:
+      SOJA_DATABASE_URL: postgresql+psycopg://sojarag:${SOJA_POSTGRES_PASSWORD}@db/sojarag
+      SOJA_DATA_DIR: /app/data
+    volumes:
+      - ragdata:/app/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  postgres:
+  ragdata:

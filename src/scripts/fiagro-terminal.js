@@ -167,6 +167,8 @@ function render() {
  el('ft-price').textContent=money(prior?.[4]);
  el('ft-chart-date').textContent=prior?'Last fund observation '+formatDate(prior[0]):'No observations';
  el('ft-date').textContent=formatDate(session.date)+' · '+(dates.indexOf(session.date)+1)+' / '+dates.length;
+ el('ft-date').dataset.date=session.date;
+ document.dispatchEvent(new CustomEvent('eventline:fiagro-date',{detail:{date:session.date}}));
  const end=session.date===dates.at(-1);
  el('ft-next').disabled=el('ft-play').disabled=storageError||end;
  el('ft-submit').disabled=storageError||!current;

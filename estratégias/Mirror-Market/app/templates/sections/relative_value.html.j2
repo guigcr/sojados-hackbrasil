@@ -1,0 +1,135 @@
+{# 05 Relative value. `s` is the section's data (app/sections.py).
+
+   The Crush Spread sub-block that used to open this section moved out to the
+   crush board, section 04 (M16 #208): one CBOT margin on named contracts
+   beside Dalian's, Brazil's and Argentina's, each labelled by kind. #}
+{% import 'sections/_cards.html.j2' as c %}
+{% if s.basis %}
+<div class="subhdr">{{ s.basis.title }}</div>
+<div class="grid grid-2">
+  <div>
+    <div class="mc">
+      <div class="mc-label">{{ s.basis.primary.label }} (USD/MT)</div>
+      <div class="mc-val {{ s.basis.primary.class }}">{{ c.signed(s.basis.primary.current_usd_mt) }}</div>
+      <div class="mc-delta {{ s.basis.primary.class }}">Brazilian {{ s.basis.primary.direction }}</div>
+      <div class="caption">{% if s.basis.primary.as_of %}as of {{ s.basis.primary.as_of }} · {% endif %}{{ s.basis.primary.stats }}</div>
+    </div>
+    {% if s.basis.secondary %}
+    <div class="mc">
+      <div class="mc-label">{{ s.basis.secondary.label }} (USD/MT)</div>
+      <div class="mc-val {{ s.basis.secondary.class }}">{{ c.signed(s.basis.secondary.current_usd_mt) }}</div>
+      <div class="mc-delta {{ s.basis.secondary.class }}">Brazilian {{ s.basis.secondary.direction }}</div>
+      {{ c.asof(s.basis.secondary.as_of) }}
+    </div>
+    {% endif %}
+    {% if s.basis.wedge_usd_mt is not none %}
+    <div class="mc">
+      <div class="mc-label">Port − farm wedge</div>
+      <div class="mc-val {{ 'up' if s.basis.wedge_usd_mt > 0 else 'down' }}">{{ c.signed(s.basis.wedge_usd_mt) }}</div>
+      <div class="mc-delta muted">Paranaguá minus CEPEA</div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="chart-box">{{ s.basis.chart_html | safe }}</div>
+</div>
+<hr class="divider">
+{% endif %}
+
+{% if s.oil_meal %}
+<div class="subhdr">Oil/Meal Ratio</div>
+<div class="grid grid-2">
+  <div class="mc">
+    <div class="mc-label">Current</div>
+    <div class="mc-val">{{ '%.3f'|format(s.oil_meal.current) }}</div>
+    <div class="mc-delta muted">60d avg: {{ '%.3f'|format(s.oil_meal.avg_60d) }}</div>
+    {{ c.asof(s.oil_meal.as_of) }}
+  </div>
+  <div class="chart-box">{{ s.oil_meal.chart_html | safe }}</div>
+</div>
+{% endif %}
+
+{% if s.soy_oil_share %}
+<div class="mc" style="margin-bottom:24px;">
+  <div class="mc-label">Soy oil share of crush</div>
+  <div class="mc-val">{{ '%.1f'|format(s.soy_oil_share.value) }}%</div>
+  <div class="caption">Higher = biodiesel demand pulling oil; lower = feed demand pulling meal{% if s.soy_oil_share.as_of %} · as of {{ s.soy_oil_share.as_of }}{% endif %}</div>
+</div>
+{% endif %}
+
+{% for panel, title in [(s.oil_vs_palm, 'Soy Oil vs Palm Oil'), (s.oil_vs_rapeseed, 'Soy Oil vs CZCE Rapeseed Oil')] %}
+{% if panel %}
+<hr class="divider"><div class="subhdr">{{ title }}</div>
+<div class="grid grid-2">
+  {% for leg in panel.legs %}
+  <div class="mc">
+    <div class="mc-label">{{ leg.label }}</div>
+    <div class="mc-val">{{ '{:,.2f}'.format(leg.value) }}</div>
+    <div class="mc-delta {{ leg.class }}">{{ c.pct(leg.weekly_chg) }}</div>
+    <div class="caption">{% if leg.native %}{{ leg.native }}{% if leg.as_of %} · {% endif %}{% endif %}{% if leg.as_of %}as of {{ leg.as_of }}{% endif %}</div>
+  </div>
+  {% endfor %}
+</div>
+{# B8 #402: a spread is one session's number — struck on the session both legs
+   printed and stamped with it (and with the FX date where that differs, A1
+   #298). No common session, or FX past the cap, renders the reason, not a
+   number; the two dated legs above stay. Palm carries neither and skips. #}
+{% if panel.spread_usd_mt is not none %}
+<div class="mc" style="margin-bottom:24px;">
+  <div class="mc-label">Rapeseed − soy oil spread</div>
+  <div class="mc-val {{ 'up' if panel.spread_usd_mt > 0 else 'down' }}">{{ c.signed(panel.spread_usd_mt) }}</div>
+  <div class="caption">{% if panel.struck_on %}struck {{ panel.struck_on }}{% if panel.spread_fx_observed_on and panel.spread_fx_observed_on != panel.struck_on %} · FX {{ panel.spread_fx_observed_on }}{% endif %} · {% endif %}{{ panel.spread_note }}</div>
+</div>
+{% elif panel.spread_reason %}
+<div class="mc" style="margin-bottom:24px;">
+  <div class="mc-label">Rapeseed − soy oil spread</div>
+  <div class="mc-val muted">n/a</div>
+  <div class="caption">{{ panel.spread_reason }} · {{ panel.spread_note }}</div>
+</div>
+{% endif %}
+{% endif %}
+{% endfor %}
+
+{# Competing-oil weather (M14 #207): one line per belt beside the four-oil
+   board, because palm and canola price legs render here and nowhere else.
+   A strip — no region cards on the headline. #}
+{% if s.competing_oil_weather %}
+<hr class="divider"><div class="subhdr">Competing-Oil Weather</div>
+{% for b in s.competing_oil_weather.belts %}
+{% set alerting = b.regions | selectattr('alerts') | list %}
+<div class="sig">
+  <span class="badge {{ 'badge-warning' if alerting else 'badge-info' }}">{{ b.belt }}</span>
+  <span class="sig-commodity">{{ b.leg }}</span>
+  <span>
+    {%- for r in b.regions -%}
+    {%- if not loop.first %} · {% endif -%}
+    {{ r.region }} {{ c.num(r.temp_max, 0) }}°C / {{ c.num(r.precip_mm, 1) }} mm
+    {%- for a in r.alerts %} <span class="down">{{ a.alert }}</span>{% endfor -%}
+    {%- if r.season_note %} <span class="kind">off-season</span>{% endif -%}
+    {%- if r.as_of %} <span class="muted">({{ r.as_of }})</span>{% endif -%}
+    {%- endfor -%}
+    {%- if b.missing %}{% if b.regions %} · {% endif %}<span class="muted">no observed rows for {{ b.missing | join(', ') }}</span>{% endif -%}
+    {%- for w in b.withheld %} · <span class="muted">{{ w.label }} not assessed: {{ w.reason }}</span>{% endfor -%}
+  </span>
+</div>
+<div class="caption">{{ b.note }}</div>
+{% endfor %}
+{% endif %}
+
+{% if s.bean_corn %}
+<hr class="divider"><div class="subhdr">Soybean/Corn Ratio (acreage signal)</div>
+<div class="grid grid-2">
+  <div>
+    <div class="mc" style="margin-bottom:16px;">
+      <div class="mc-label">Current</div>
+      <div class="mc-val">{{ '%.2f'|format(s.bean_corn.current) }}</div>
+      {{ c.asof(s.bean_corn.as_of) }}
+    </div>
+    <div class="mc">
+      <div class="mc-label">1Y average</div>
+      <div class="mc-val">{{ '%.2f'|format(s.bean_corn.avg_1y) }}</div>
+      <div class="caption">{{ s.bean_corn.reading }}</div>
+    </div>
+  </div>
+  <div class="chart-box">{{ s.bean_corn.chart_html | safe }}</div>
+</div>
+{% endif %}

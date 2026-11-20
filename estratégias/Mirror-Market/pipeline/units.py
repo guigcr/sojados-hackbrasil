@@ -1,0 +1,261 @@
+"""
+Metric ton conversion utilities for display-layer price conversion.
+
+All commodity futures prices are stored in their native exchange units
+(cents/bushel, cents/lb, $/short ton). This module converts
+them to USD/MT for professional international display.
+
+Key concept: Raw database data stays in native units — conversion
+happens only at the display layer. This avoids double-conversion bugs
+and keeps the internal math (crush spread, technicals) working with
+the same units the exchange uses.
+
+Conversion factors:
+    Soybeans:     1 MT = 36.7437 bushels
+    Soybean Oil:  1 MT = 2204.62 lbs
+    Soybean Meal: 1 short ton = 0.907185 MT
+    Corn:         1 MT = 39.3683 bushels
+    Wheat:        1 MT = 36.7437 bushels
+    Sugar/Cotton/Cattle/Hogs: 1 MT = 2204.62 lbs
+    Palm Oil:     already USD/MT (CME calendar swap — identity)
+"""
+
+import pandas as pd
+
+# ---------------------------------------------------------------------------
+# Conversion factors: native exchange unit → USD/MT
+#
+# Each entry is a tuple: (multiplier, description)
+# To convert: price_native * multiplier = USD/MT
+# ---------------------------------------------------------------------------
+CONVERSION_FACTORS = {
+    # Soybeans: cents/bu → USD/MT
+    # cents/bu × (36.7437 bu/MT) / 100 = USD/MT
+    "Soybeans": 36.7437 / 100,
+
+    # Soybean Oil: cents/lb → USD/MT
+    # cents/lb × (2204.62 lb/MT) / 100 = USD/MT
+    "Soybean Oil": 2204.62 / 100,
+
+    # Soybean Meal: USD/short ton → USD/MT
+    # USD/short ton × (1 / 0.907185) = USD/MT
+    "Soybean Meal": 1 / 0.907185,
+
+    # Corn: cents/bu → USD/MT
+    # cents/bu × (39.3683 bu/MT) / 100 = USD/MT
+    "Corn": 39.3683 / 100,
+
+    # Wheat: cents/bu → USD/MT
+    # cents/bu × (36.7437 bu/MT) / 100 = USD/MT
+    "Wheat": 36.7437 / 100,
+
+    # Sugar: cents/lb → USD/MT
+    "Sugar": 2204.62 / 100,
+
+    # Cotton: cents/lb → USD/MT
+    "Cotton": 2204.62 / 100,
+
+    # Live Cattle: cents/lb → USD/MT
+    "Live Cattle": 2204.62 / 100,
+
+    # Lean Hogs: cents/lb → USD/MT
+    "Lean Hogs": 2204.62 / 100,
+
+    # Palm Oil (CME): USD/MT already — identity conversion
+    "Palm Oil (CME)": 1.0,
+}
+
+
+# ---------------------------------------------------------------------------
+# Unit-named conversions (Layer 30, #352)
+#
+# The factors above are keyed by *commodity*, which is right for an exchange
+# whose unit is fixed by the contract. A physical report is not a contract: AMS
+# 3511 prints soybean oil in cents/lb and meal in dollars per short ton, and
+# says so per row. These are keyed by the unit the row names, so a reader can
+# check each one against the report rather than against a commodity table.
+# They are the same factors — the tests pin that.
+# ---------------------------------------------------------------------------
+POUNDS_PER_MT = 2204.62
+MT_PER_SHORT_TON = 0.907185
+
+
+def cents_per_lb_to_usd_mt(value: float) -> float:
+    """cents/lb → USD/MT."""
+    return value * POUNDS_PER_MT / 100
+
+
+def usd_per_short_ton_to_usd_mt(value: float) -> float:
+    """USD per US short ton (2,000 lb) → USD/MT."""
+    return value / MT_PER_SHORT_TON
+
+
+def points_to_cents_per_lb(value: float) -> float:
+    """Soybean oil basis points → cents/lb. One point is 1/100 of a cent.
+
+    AMS 3511 heads its oil basis column "¢/Lb" and fills it with points:
+    ``-50.00V`` beside a 66.47 ¢/lb price over a 66.97 October close. Read as
+    cents, 94% of the archive's same-contract rows fail to reconcile their own
+    price and basis; read as points, 97% reconcile exactly (measured 2026-10-05).
+    """
+    return value / 100
+
+
+# Customs statistics publish net weight in kilograms (MDIC Comex Stat,
+# Layer 31). A mass conversion, not a price one — kept here so the repo still
+# has exactly one place that turns a stored quantity into metric tons.
+KG_PER_METRIC_TON = 1000.0
+
+
+def kg_to_metric_tons(kg: float) -> float:
+    """Net kilograms → metric tons."""
+    return kg / KG_PER_METRIC_TON
+
+
+def kg_to_million_metric_tons(kg: float) -> float:
+    """Net kilograms → million metric tons, the scale monthly trade flows read in."""
+    return kg_to_metric_tons(kg) / 1_000_000.0
+
+
+# SOPA prints its crop in lakh tonnes (Layer 33): one lakh is 100,000, so a
+# 110.267 lakh t crop is 11.03 million MT.
+MT_PER_LAKH_TONNE = 100_000.0
+
+
+def lakh_tonnes_to_metric_tons(lakh_t: float) -> float:
+    """Lakh tonnes → metric tons."""
+    return lakh_t * MT_PER_LAKH_TONNE
+
+
+def to_metric_tons(value: float, commodity: str) -> float | None:
+    """
+    Convert a single price value from native exchange units to USD/MT.
+
+    Parameters
+    ----------
+    value : float
+        Price in native exchange units (e.g., cents/bu for soybeans).
+    commodity : str
+        Commodity name matching COMMODITY_TICKERS keys in config.py.
+
+    Returns
+    -------
+    float or None
+        Price in USD/MT, or None if conversion not available
+        (unknown commodity).
+    """
+    factor = CONVERSION_FACTORS.get(commodity)
+    if factor is None:
+        return None
+    return value * factor
+
+
+def convert_df_to_mt(df: pd.DataFrame, commodity: str) -> pd.DataFrame:
+    """
+    Convert OHLC price columns in a DataFrame from native units to USD/MT.
+
+    Creates a copy — the original DataFrame is never mutated.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Price DataFrame with Open, High, Low, Close columns.
+    commodity : str
+        Commodity name matching COMMODITY_TICKERS keys.
+
+    Returns
+    -------
+    pd.DataFrame
+        Copy with OHLC columns converted to USD/MT.
+        Returns original copy unchanged if conversion not available.
+    """
+    factor = CONVERSION_FACTORS.get(commodity)
+    if factor is None:
+        return df.copy()
+
+    result = df.copy()
+    for col in ["Open", "High", "Low", "Close"]:
+        if col in result.columns:
+            result[col] = result[col] * factor
+
+    # Also convert technical indicator columns that are in price units
+    price_columns = [
+        "MA_20", "MA_50", "MA_200",
+        "BB_Upper", "BB_Lower", "BB_Middle",
+    ]
+    for col in price_columns:
+        if col in result.columns:
+            result[col] = result[col] * factor
+
+    return result
+
+
+def mt_label(commodity: str) -> str:
+    """
+    Return the display label for a commodity's MT-converted price.
+
+    Parameters
+    ----------
+    commodity : str
+        Commodity name.
+
+    Returns
+    -------
+    str
+        "USD/MT" for all commodities (Palm Oil trades natively in USD/MT
+        on CME), including unknown commodities as default.
+    """
+    return "USD/MT"
+
+
+def native_label(commodity: str) -> str:
+    """
+    Return the native exchange unit label for a commodity.
+
+    Useful for tooltips or when showing both native and MT prices.
+    """
+    labels = {
+        "Soybeans": "cents/bu",
+        "Soybean Oil": "cents/lb",
+        "Soybean Meal": "$/short ton",
+        "Corn": "cents/bu",
+        "Wheat": "cents/bu",
+        "Sugar": "cents/lb",
+        "Cotton": "cents/lb",
+        "Live Cattle": "cents/lb",
+        "Lean Hogs": "cents/lb",
+        "Palm Oil (CME)": "USD/MT",
+    }
+    return labels.get(commodity, "")
+
+
+#: Stored unit keys → the label a page prints. The price-unit labels are the
+#: same strings :func:`native_label` and :func:`mt_label` already print, so a
+#: key and its commodity's native label can never disagree; the non-price keys
+#: are the magnitude units the opportunity engine carries (``pct``, ``sigma``,
+#: ``mt``). One table, so no template prints a raw ``usd_per_mt``.
+UNIT_KEY_LABELS: dict[str, str] = {
+    "usd_per_mt": "USD/MT",
+    "usd_per_bushel": "USD/bu",
+    "usd_per_short_ton": "$/short ton",
+    "cents_per_bushel": "cents/bu",
+    "cents_per_pound": "cents/lb",
+    "mt": "MT",
+    "pct": "%",
+    "sigma": "σ",
+}
+
+
+def unit_key_label(key: str) -> str:
+    """Display label for a stored unit key. Unknown keys raise — never echo a key.
+
+    A raw key on a page ("71.36 usd_per_mt") is a formatting defect a reader
+    sees; an unknown key is a new unit nobody has labelled yet, and printing it
+    verbatim would ship that defect silently.
+    """
+    try:
+        return UNIT_KEY_LABELS[key]
+    except KeyError:
+        raise ValueError(
+            f"no display label for unit key {key!r} — add it to pipeline.units.UNIT_KEY_LABELS"
+        ) from None
