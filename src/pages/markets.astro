@@ -1,0 +1,14 @@
+---
+import MarketWorkspace from '../components/MarketWorkspace.astro';
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content="Independent equity research workspace. Screen companies, explore financial statements, compare stocks and build a watchlist." /><title>Stocks · Eventline Research</title><link rel="icon" href="/favicon.svg" /></head>
+<body>
+<MarketWorkspace section="stocks">
+<form slot="header" id="search-form" role="search"><label for="global-search" class="sr-only">Find a company or ticker</label><span aria-hidden="true">⌕</span><input id="global-search" placeholder="Search companies or symbols…" autocomplete="off" /><kbd>/</kbd><div id="search-results" hidden></div></form>
+<main id="content"><div class="context-bar"><span>MARKETS <span class="muted" id="market-context">/ US EQUITIES</span></span><span id="today"></span></div><div class="feed-bar"><span id="feed-status" role="status">Snapshot mode · auto-refresh every 60s · provider delay may apply</span><button id="quote-refresh" type="button">Refresh prices</button></div><div id="notice" role="status" aria-live="polite"></div><div id="page"></div><footer><strong>Independent research. Transparent data.</strong><p>Company logos: Financial Modeling Prep and official-site icons. Trademarks belong to their respective owners.</p><p>Brazil: B3 COTAHIST covers shares and units traded in the 90 days before the archive cutoff. Quotes may fall back to historical closes. United States: 503 S&P 500 listings, retrieved November 14, 2026, from the DataHub constituent dataset. This is a limited universe, not every listed stock. Quotes and annual financials: Yahoo Finance public endpoints; availability and delays vary. Check each quote timestamp. No exchange real-time guarantee.</p><a href="https://github.com/datasets/s-and-p-500-companies" target="_blank" rel="noopener noreferrer">Directory source ↗</a><span> · </span><a href="https://finance.yahoo.com" target="_blank" rel="noopener noreferrer">Financial data source ↗</a></footer></main>
+</MarketWorkspace>
+<noscript><p>Enable JavaScript to use the research workspace.</p></noscript>
+<script>import '../scripts/markets.js';</script>
+</body></html>

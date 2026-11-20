@@ -1,0 +1,106 @@
+---
+import MarketWorkspace from '../../components/MarketWorkspace.astro';
+
+import python from '../../../public/strategies/pairs/pairs.py?raw';
+import cpp from '../../../public/strategies/pairs/pairs.cpp?raw';
+import java from '../../../public/strategies/pairs/Pairs.java?raw';
+
+const languages = [
+  { id: 'python', name: 'Python', code: python, file: 'pairs.py', command: 'python3 pairs.py < prices.txt' },
+  { id: 'cpp', name: 'C++', code: cpp, file: 'pairs.cpp', command: 'c++ -std=c++17 pairs.cpp -o pairs && ./pairs < prices.txt' },
+  { id: 'java', name: 'Java', code: java, file: 'Pairs.java', command: 'java Pairs.java < prices.txt' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore pairs trading and compare implementations in Python, C++ and Java." />
+  <title>Pairs Trading · Eventline</title>
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body>
+  <MarketWorkspace section="strategies">
+    <main id="content" class="strategy-guide">
+      <div class="context-bar">RESEARCH / TRADING STRATEGIES</div>
+      <div class="heading">
+        <div>
+          <h1>Pairs Trading</h1>
+          <p class="subtitle">Study how two assets move relative to each other and test whether deviations tend to reverse.</p>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <section class="panel guide-panel" aria-labelledby="math-heading">
+          <h2 id="math-heading">Mathematical model</h2>
+          <p>A pairs trade takes opposing positions in two assets. The hypothesis is that when their relative performance diverges, the gap may narrow again.</p>
+          <h3>1. Select and test the pair</h3>
+          <p>Align adjusted daily prices X and Y by trading date. For two I(1) series, run Engle–Granger on the training sample. Its null hypothesis is no cointegration. In Python, <code>statsmodels.tsa.stattools.coint(y_train, x_train, trend="c")</code> returns the test statistic and p-value. Correct for multiple comparisons when screening many pairs.</p>
+          <h3>2. Estimate the spread</h3>
+          <div class="formula">β̂ = Σ (Xᵢ − X̄)(Yᵢ − Ȳ) / Σ (Xᵢ − X̄)²</div>
+          <div class="formula">α̂ = Ȳ − β̂ X̄<br />s<sub>t</sub> = Y<sub>t</sub> − α̂ − β̂ X<sub>t</sub></div>
+          <p>Fit the intercept and slope on the first half of the sample and freeze them for the test period.</p>
+          <h3>3. Turn deviations into positions</h3>
+          <div class="formula">z<sub>t</sub> = (s<sub>t</sub> − μ<sub>t</sub>) / σ<sub>t</sub></div>
+          <p>Compute μ and the sample standard deviation σ from the previous 20 spreads. A flat strategy goes long the spread below −2 and short above +2. Exit when z reaches or crosses zero in the direction of convergence.</p>
+          <h3>4. Measure out-of-sample P&amp;L</h3>
+          <div class="formula">(q<sub>Y,t</sub>, q<sub>X,t</sub>) = (d<sub>t</sub>, −β̂d<sub>t</sub>)<br />ΔΠ<sub>t</sub> = d<sub>t−1</sub>(s<sub>t</sub> − s<sub>t−1</sub>)</div>
+          <p>For β̂ = 1.4, a long spread buys one unit of Y and shorts 1.4 units of X. If the spread rises by 0.80 while held, gross P&amp;L is +0.80 in price currency. This hedge ratio sets share quantities. Dollar exposure also depends on both prices.</p>
+          <p>For a fuller evaluation, repeat the fit and test on successive windows and deduct transaction costs, slippage and borrow fees. The examples assume close-based marks and report gross P&amp;L per time step.</p>
+          <p><a href="https://www.quantt.co.uk/resources/pairs-trading-tutorial">Tutorial reference · Quantt ↗</a></p>
+        </section>
+        <section class="panel guide-panel" aria-labelledby="implementation-heading">
+          <h2 id="implementation-heading">Implementation</h2>
+          <p>Run the same spread backtest in all three languages with <a href="/strategies/pairs/prices.txt" download>synthetic sample prices</a>. Input is one space-separated X Y price pair per line, oldest first, with at least 40 complete rows. Use an already selected pair. The programs start at the spread estimation step.</p>
+          <fieldset class="language-picker">
+            <legend class="sr-only">Programming language</legend>
+            {languages.map(({ id, name }, index) => (
+              <label>
+                <input name="language" type="radio" value={id} checked={index === 0} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </fieldset>
+          {languages.map(({ id, code, file, command }, index) => (
+            <div class="code-panel" data-language={id} hidden={index !== 0}>
+              <a href={'/strategies/pairs/' + file} download>Download {file} ↓</a>
+              <pre class="run-command"><code>{command}</code></pre>
+              <pre class="source-code"><code>{code}</code></pre>
+            </div>
+          ))}
+        </section>
+      </div>
+    </main>
+  </MarketWorkspace>
+  <script>
+    const picker = document.querySelector('.language-picker');
+    const panels = document.querySelectorAll<HTMLElement>('[data-language]');
+    function showLanguage() {
+      const language = picker?.querySelector<HTMLInputElement>('input:checked')?.value;
+      for (const panel of panels) panel.hidden = panel.dataset.language !== language;
+    }
+    picker?.addEventListener('change', showLanguage);
+    showLanguage();
+  </script>
+</body>
+</html>
+
+<style>
+  .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .guide-panel { padding: 20px; }
+  .guide-panel h2 { margin: 0 0 12px; font-size: 17px; }
+  .guide-panel p { line-height: 1.6; }
+  .guide-panel h3 { font-size: 15px; margin-top: 24px; }
+  .formula { padding: 10px 12px; border-left: 3px solid #90ae9d; background: #f2f7f3; font-size: 15px; line-height: 1.7; }
+  pre { max-width: 100%; overflow: auto; font-size: 12px; line-height: 1.6; }
+  .source-code { max-height: 570px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .language-picker { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0 0 12px; }
+  .language-picker label { cursor: pointer; }
+  .language-picker input { position: absolute; opacity: 0; }
+  .language-picker span { display: block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; }
+  .language-picker input:checked + span { background: #e6eee8; color: #14543e; border-color: #90ae9d; }
+  .language-picker input:focus-visible + span { outline: 2px solid #087857; outline-offset: 2px; }
+  .code-panel { background: #f7f9fa; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .code-panel p { margin: 0; }
+  @media (max-width: 820px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

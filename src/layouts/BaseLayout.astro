@@ -1,0 +1,38 @@
+---
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Eventline — Find the logic between markets',
+  description = 'Explore prediction market relationships, inspect resolution rules, and test trading ideas in an interactive research demo.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content="Prediction market research, with the reasoning attached.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  </head>
+  <body class="bg-paper text-ink font-body">
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

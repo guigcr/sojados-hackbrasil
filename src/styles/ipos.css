@@ -1,0 +1,16 @@
+.ipo-tabs { display:flex; gap:10px; overflow:auto; margin-bottom:18px; border-bottom:1px solid var(--line); }
+.ipo-tabs a { white-space:nowrap; border-radius:0; margin-bottom:0; border-bottom:2px solid transparent; }
+.ipo-tabs a[aria-current="page"] { color:var(--green); border-bottom-color:var(--green); font-weight:600; }
+.ipo-controls { display:flex; align-items:end; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+.ipo-controls label { display:grid; gap:5px; font-size:12px; }
+.ipo-controls input { width:min(100%,280px); }
+#ipo-status { font-size:12px; margin-bottom:12px; }
+.ipo-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+.ipo-stat { padding:16px; margin:0; }
+.ipo-stat strong { display:block; font-size:23px; margin-top:8px; }
+.ipo-news { padding:16px 20px; border-bottom:1px solid var(--line); }
+.ipo-news:last-child { border-bottom:0; }
+.ipo-news h2 { margin:0 0 6px; font-size:16px; }
+.ipo-news a:hover { text-decoration:underline; }
+.ipo-news p { font-size:12px; margin:0; }
+.ipo-chart { max-width:150px; width:100%; accent-color:var(--green); }

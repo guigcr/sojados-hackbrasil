@@ -1,0 +1,25 @@
+---
+import MarketWorkspace from '../components/MarketWorkspace.astro';
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Company Fundamentals · Eventline</title></head>
+<body>
+<MarketWorkspace section="brazil">
+<main id="content">
+  <div class="context-bar">MARKETS / BRAZIL / CVM FILINGS</div>
+  <div class="heading"><div><h1>Company Fundamentals</h1><p class="subtitle">Financial statements, reference forms and corporate disclosures from the CVM.</p></div></div>
+  <nav class="workspace-switch" aria-label="Funds and credit sections">
+    <a href="/brazil">Brazil · B3</a>
+    <a href="?view=dfp" data-filing="dfp">Annual Reports (DFP)</a>
+    <a href="?view=itr" data-filing="itr">Quarterly Reports (ITR)</a>
+    <a href="?view=fre" data-filing="fre">Reference Forms (FRE)</a>
+    <a href="?view=events" data-filing="events">Corporate Events</a>
+  </nav>
+  <p id="cvm-status" role="status"></p>
+  <div id="cvm-content"></div>
+</main>
+</MarketWorkspace>
+<script>import '../scripts/fundamentals.js';</script>
+</body>
+</html>

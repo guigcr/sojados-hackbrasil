@@ -1,0 +1,33 @@
+---
+import MarketWorkspace from '../components/MarketWorkspace.astro';
+import '../styles/ipos.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Track US IPO pricings, upcoming offerings, monthly statistics and IPO news." />
+  <link rel="icon" href="/favicon.svg" />
+  <title>IPOs · Eventline Research</title>
+</head>
+<body>
+  <MarketWorkspace section="ipos">
+    <main id="content" class="ipo-workspace">
+      <div class="context-bar"><span>MARKETS <span class="muted">/ US EQUITIES / IPOS</span></span></div>
+      <div class="heading"><div><p class="eyebrow">EVENTLINE RESEARCH</p><h1>Initial public offerings</h1><p class="subtitle">Follow new offerings and the US listing pipeline.</p></div></div>
+      <nav class="ipo-tabs" aria-label="IPO sections">
+        <a href="?view=recent" data-ipo-tab="recent">Recent IPOs</a>
+        <a href="?view=calendar" data-ipo-tab="calendar">IPO Calendar</a>
+        <a href="?view=statistics" data-ipo-tab="statistics">IPO Statistics</a>
+        <a href="?view=news" data-ipo-tab="news">IPO News</a>
+      </nav>
+      <section id="ipo-controls" class="ipo-controls" aria-label="IPO filters"></section>
+      <div id="ipo-status" role="status"></div>
+      <div id="ipo-results"></div>
+      <footer><a href="https://www.nasdaq.com/market-activity/ipos">Nasdaq IPO calendar ↗</a> · <a href="https://www.nasdaq.com/feed/rssoutbound?category=IPOs">Nasdaq IPO news feed ↗</a></footer>
+    </main>
+  </MarketWorkspace>
+  <script>import '../scripts/ipos.js';</script>
+</body>
+</html>

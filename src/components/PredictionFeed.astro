@@ -1,0 +1,27 @@
+<section id="prediction-feed" class="section-shell mx-auto max-w-[1200px] px-6 py-12">
+  <h2>Prediction markets · Polymarket</h2>
+  <p class="subtitle">Active markets ranked by 24-hour volume. Outcome prices come from the public Polymarket feed.</p>
+  <div class="filters">
+    <label>Search markets <input id="prediction-query" type="search" /></label>
+    <button id="prediction-refresh" type="button">Refresh</button>
+    <button id="prediction-csv" type="button" disabled>Download CSV</button>
+  </div>
+  <p id="prediction-status" role="status">Loading markets…</p>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>Market</th><th>Outcome prices</th><th>24h volume</th><th>End date</th></tr></thead>
+      <tbody id="prediction-rows"></tbody>
+    </table>
+  </div>
+</section>
+<script>import '../scripts/predictions.js';</script>
+<style>
+  .filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:16px 0; }
+  label { display:grid; gap:4px; }
+  button,input { border:1px solid #cad5cf; border-radius:6px; padding:8px; }
+  .table-wrap { overflow:auto; max-height:380px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th,.table-wrap :global(td) { padding:10px; border-bottom:1px solid #e4e9ef; text-align:left; }
+  thead { position:sticky; top:0; background:#f7f6f2; }
+  .table-wrap :global(td a) { text-decoration:underline; }
+</style>

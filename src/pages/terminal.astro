@@ -1,0 +1,61 @@
+---
+import MarketWorkspace from '../components/MarketWorkspace.astro';
+import '../styles/terminal.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Eventline crypto paper trading terminal. Practice spot trades with virtual funds, limit orders, and portfolio tracking." />
+  <title>Crypto Terminal · Eventline</title>
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body>
+  <MarketWorkspace section="crypto">
+    <main id="content" class="crypto-workspace">
+      <div class="context-bar"><span>MARKETS <span class="muted">/ CRYPTO</span></span></div>
+      <nav class="workspace-switch" aria-label="Paper trading"><a href="/terminal" aria-current="page">Trading Terminal</a><a href="/strategy-lab">Strategy Lab</a></nav>
+      <div class="heading">
+        <div><p class="eyebrow">EVENTLINE RESEARCH</p><h1>Crypto terminal</h1><p class="subtitle">Practice spot trading and track your positions.</p></div>
+        <span class="badge">Paper trading</span>
+      </div>
+      <div class="panel terminal-controls"><div class="header-actions"><label for="feed-mode">Price source</label><select id="feed-mode"><option value="demo">Simulation</option><option value="live">Coinbase quotes</option></select><button id="export-ledger">Export trades ↓</button></div></div>
+    <div class="account-strip">
+      <div><span>Account equity</span><strong id="equity">$100,000.00</strong></div>
+      <div><span>Available USD</span><strong id="cash">$100,000.00</strong></div>
+      <div><span>Unrealized P&amp;L</span><strong id="unrealized">$0.00</strong></div>
+      <div><span>Realized P&amp;L</span><strong id="realized">$0.00</strong></div>
+      <div><span>Fees paid</span><strong id="fees">$0.00</strong></div>
+      <button id="reset-account" class="quiet">Reset account</button>
+    </div>
+    <div class="terminal-grid">
+      <aside class="panel markets"><div class="panel-title"><h2>Markets</h2><span>USD spot</span></div><div id="markets"></div><div class="market-note"><span class="status-dot"></span><span id="feed-status" role="status">Simulated prices</span></div><p class="side-note">Each price source has its own $100,000 virtual account.</p></aside>
+      <section class="panel chart-panel" aria-label="Market chart">
+        <div class="asset-header"><div><h1 id="asset-name">BTC <span>/ USD</span></h1><span id="asset-description">Bitcoin</span></div><div><strong id="last-price">—</strong><span id="price-change">Session change</span></div></div>
+        <div class="chart-toolbar"><div class="range-group" aria-label="Chart range"><button data-range="15">15m</button><button class="selected" data-range="60">1h</button><button data-range="240">4h</button></div><span id="chart-label">Synthetic price history</span></div>
+        <div class="canvas-wrap"><canvas id="price-chart" role="img" aria-label="Price chart for selected crypto asset"></canvas><div id="chart-tooltip" hidden></div></div>
+        <div class="quote-strip"><span>Best bid <b id="best-bid">—</b></span><span>Spread <b id="spread">—</b></span><span>Best ask <b id="best-ask">—</b></span><span id="quote-time">—</span></div>
+      </section>
+      <section class="panel order-panel"><div class="panel-title"><h2>Place an order</h2><span>Virtual funds</span></div>
+        <form id="order-form">
+          <div class="side-buttons"><button type="button" data-side="buy" class="buy active" aria-pressed="true">Buy</button><button type="button" data-side="sell" class="sell" aria-pressed="false">Sell</button></div>
+          <label>Order type<select id="order-type"><option value="market">Market</option><option value="limit">Limit</option></select></label>
+          <label id="limit-field" hidden>Limit price · USD<input id="limit-price" type="number" min="0.000001" step="any" inputmode="decimal" /></label>
+          <label>Quantity · <span id="quantity-symbol">BTC</span><input id="quantity" type="number" min="0.00000001" step="any" inputmode="decimal" placeholder="0.00" required /></label>
+          <div class="size-buttons"><button type="button" data-size="0.25">25%</button><button type="button" data-size="0.5">50%</button><button type="button" data-size="0.75">75%</button><button type="button" data-size="1">Max</button></div>
+          <div class="order-summary"><div><span>Available</span><b id="order-available">—</b></div><div><span>Estimated value</span><b id="order-value">—</b></div><div><span>Fee · 0.10%</span><b id="order-fee">—</b></div><div><span>Estimated total</span><b id="order-total">—</b></div></div>
+          <button id="submit-order" class="submit buy" type="submit">Buy BTC</button>
+          <p id="order-message" role="status" aria-live="polite"></p>
+          <p class="execution-note">Spot only. Market fills use bid/ask plus 0.02% slippage. Limit orders fill when an observed quote crosses your price. Full fills assumed; depth and queue are not modeled.</p>
+        </form>
+      </section>
+      <section class="panel ledger-panel"><div class="ledger-toolbar"><div class="ledger-tabs" role="group" aria-label="Account views"><button data-ledger="positions" class="selected" aria-pressed="true">Positions</button><button data-ledger="orders" aria-pressed="false">Open orders <span id="order-count">0</span></button><button data-ledger="history" aria-pressed="false">Trade history</button></div><span id="storage-state">Saved on this device</span></div><div class="ledger-scroll" id="ledger"></div></section>
+    </div>
+    <footer class="terminal-footer"><span id="mode-note">Simulation mode · Generated prices, virtual executions.</span><span>Orders are processed while this page is open. USD account.</span></footer>
+  </main>
+  </MarketWorkspace>
+  <dialog class="crypto-workspace" id="reset-dialog"><form method="dialog"><h2>Reset this paper account?</h2><p>This removes its positions, open orders, and trade history and restores $100,000. The other price-source account is kept.</p><div><button value="cancel">Keep account</button><button value="reset" class="danger">Reset virtual account</button></div></form></dialog>
+  <script>import '../scripts/terminal.js';</script>
+</body>
+</html>

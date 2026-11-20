@@ -1,0 +1,96 @@
+<div class="workspace" id="workspace">
+<div class="appbar">
+<span class="app-title">
+<span class="dot">
+</span>Research workspace</span>
+<span class="badge">Illustrative dataset</span>
+</div>
+<div class="app-body">
+<div class="sidebar" role="group" aria-label="Workspace views">
+<button class="active" data-view="relationships" aria-pressed="true">Relationships</button>
+<button data-view="strategy" aria-pressed="false">Strategy builder</button>
+<button data-view="data" aria-pressed="false">Contract data</button>
+<p class="small">BTC research sandbox<br>8 fictional contracts<br>USD · UTC</p>
+</div>
+<div class="app-content">
+<div id="relationships">
+<div class="app-heading">
+<h3>Related markets</h3>
+<div class="filters">
+<label class="small" for="filter">Show</label>
+<select id="filter">
+<option value="all">All relationships</option>
+<option value="flagged">Price discrepancies</option>
+<option value="review">Needs review</option>
+</select>
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Contract pair</th>
+<th scope="col">Relationship</th>
+<th scope="col">Gross gap</th>
+<th scope="col">Evidence</th>
+</tr>
+</thead>
+<tbody id="market-rows">
+</tbody>
+</table>
+</div>
+<div class="evidence" id="evidence" aria-live="polite">
+</div>
+</div>
+<div id="strategy" hidden>
+<div class="app-heading">
+<h3>Test a contract combination</h3>
+</div>
+<p class="notice">Single-snapshot scenario analysis using fictional quotes. Each winning contract pays $1. This demo does not replay historical trades.</p>
+<form id="strategy-form" class="builder">
+<label class="field full">Verified relationship<select id="pair">
+</select>
+</label>
+<label class="field">Maximum budget ($)<input id="budget" type="number" min="1" max="1000000" step="1" value="1000" required>
+</label>
+<label class="field">Fee per purchased contract (¢)<input id="fee" type="number" min="0" max="100" step="0.1" value="1" required>
+</label>
+<label class="field">Minimum net margin per pair (¢)<input id="minimum" type="number" min="0" max="100" step="0.1" value="2" required>
+</label>
+<label class="field">Maximum pairs<input id="limit" type="number" min="1" max="1000000" step="1" value="500" required>
+</label>
+<button class="button full" type="submit">Run scenario <span aria-hidden="true">→</span>
+</button>
+</form>
+<div id="scenario-result" aria-live="polite">
+</div>
+</div>
+<div id="data" hidden>
+<div class="app-heading">
+<h3>Normalized contracts</h3>
+<button class="button light" id="export">Export CSV ↓</button>
+</div>
+<p class="notice">Fictional examples for exploring the product. Prices are static illustrative asks. All observation windows are in UTC.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Contract</th>
+<th scope="col">Observation</th>
+<th scope="col">Source</th>
+<th scope="col">Yes ask</th>
+<th scope="col">No ask</th>
+</tr>
+</thead>
+<tbody id="contract-rows">
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  import '../scripts/workspace.js';
+</script>
