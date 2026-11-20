@@ -1,4 +1,6 @@
 ---
+import AgroMonitor from '../components/AgroMonitor.astro';
+import '../styles/home-desk.css';
 import MarketWorkspace from '../components/MarketWorkspace.astro';
 import FiagroResearch from '../components/FiagroResearch.astro';
 import brazil from '../data/brazil-stocks.json';
@@ -27,6 +29,7 @@ import '../styles/fiagro-terminal.css';
   <section class="ft-panel ft-ledger"><div class="ft-panel-title"><h2>Portfolio & activity</h2><span>Saved on this device</span></div><div class="ft-ledger-tabs" role="group" aria-label="Account activity"><button data-ledger="positions" aria-pressed="true">Positions</button><button data-ledger="orders" aria-pressed="false">Open orders</button><button data-ledger="fills" aria-pressed="false">Trade history</button></div><div class="ft-table-wrap" id="ft-ledger"></div></section>
  </div>
  <p class="ft-muted">Initial virtual balance R$100,000. Replay advances together for all funds. Orders process while this page is open. Returns reflect price moves and execution costs. Distributions, corporate actions, taxes and borrowing are outside this replay model.</p>
+ <div class="ft-live-context"><AgroMonitor /></div>
  <FiagroResearch />
  <dialog id="ft-reset-dialog"><form method="dialog"><h2>Reset the Fiagro account?</h2><p>Restore R$100,000 and restart the historical replay. Saved positions, orders and fills will be removed.</p><div class="ft-buttons"><button value="cancel">Keep account</button><button value="reset">Reset paper account</button></div></form></dialog>
  <script id="ft-directory" type="application/json" set:html={JSON.stringify(brazil.agribusiness).replaceAll('<','\u003c')} />

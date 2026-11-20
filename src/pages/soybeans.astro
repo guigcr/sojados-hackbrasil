@@ -1,9 +1,11 @@
 ---
+import AgroMonitor from '../components/AgroMonitor.astro';
+import '../styles/home-desk.css';
 import MarketWorkspace from '../components/MarketWorkspace.astro';
 import AgriculturalForecasts from '../components/AgriculturalForecasts.astro';
 ---
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Agricultural Forecasts · Eventline</title></head>
-<body><MarketWorkspace section="soybeans"><main id="content"><AgriculturalForecasts /></main></MarketWorkspace></body>
+<body><MarketWorkspace section="soybeans"><main id="content"><AgroMonitor /><AgriculturalForecasts /></main></MarketWorkspace></body>
 </html>

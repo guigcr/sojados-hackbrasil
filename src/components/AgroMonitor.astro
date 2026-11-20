@@ -8,7 +8,14 @@
   <div><span>Empirical P10–P90</span><strong id="pulse-band">—</strong></div>
   <div><span>Model up frequency</span><strong id="pulse-probability">—</strong></div>
  </div>
- <p id="pulse-analysis" class="pulse-analysis" role="status">Loading the daily model…</p>
+ <section class="pulse-outlook" aria-labelledby="pulse-outlook-title">
+  <div class="pulse-outlook-heading"><h3 id="pulse-outlook-title">Short-horizon soybean outlook</h3><strong id="pulse-tendency">Waiting for data</strong></div>
+  <div class="pulse-directions"><div><span>↑ Up</span><strong id="pulse-up">—</strong></div><div><span>↓ Down</span><strong id="pulse-down">—</strong></div><div><span>→ No change</span><strong id="pulse-flat">—</strong></div></div>
+  <div class="pulse-direction-bar" aria-hidden="true"><span id="pulse-up-bar"></span><span id="pulse-down-bar"></span><span id="pulse-flat-bar"></span></div>
+  <p id="pulse-outlook-meta" role="status">Waiting for sufficient one-minute observations.</p>
+  <p class="pulse-outlook-note">Empirical next-minute baseline · Soybean futures context for Fiagro research · Predictive accuracy remains unvalidated.</p>
+ </section>
+ <p id="pulse-analysis"  class="pulse-analysis" role="status">Loading the daily model…</p>
  <div class="pulse-controls"><span id="pulse-check">Refresh every 15 seconds</span><button id="pulse-refresh" type="button">Refresh ↻</button></div>
  <details class="pulse-method"><summary>Model & feed details</summary><p>The daily baseline follows the calculation in the local forecast project. It carries forward the last completed daily close and applies empirical 10th and 90th return percentiles. Up frequency uses Beta(1,1) smoothing. Recalculation uses available completed closes. Future interval coverage is unvalidated. The feed uses one-minute provider observations with 15-second polling. Licensed exchange streaming is required for tick-level delivery.</p><a href="/soybeans">Explore forecasting models ↗</a></details>
 </section>

@@ -5,8 +5,14 @@ let data, timer, busy=false, connectionError=false;
 function freshness(){
  if(!data)return;
  const age=data.quote?Math.max(0,Math.floor((Date.now()-Date.parse(data.quote.time))/1000)):null;
- el('pulse-mode').textContent=connectionError?'Connection unavailable':data.mode==='archive'?'Archived research':age>120?'Delayed / inactive':'Provider snapshot';
- el('pulse-mode').dataset.mode=connectionError||data.mode==='archive'||age>120?'quiet':'snapshot';
+ el('pulse-mode').textContent=connectionError?'Connection unavailable':data.mode==='archive'?'Archived research':data.mode==='last-known'?'Last known quote':age>120?'Delayed / inactive':'Provider snapshot';
+ el('pulse-mode').dataset.mode=connectionError||data.mode!=='snapshot'||age>120?'quiet':'snapshot';
+ if(data.outlook){
+  const labels={up:'Upward bias',down:'Downward bias',flat:'No-change bias',mixed:'Mixed'};
+  const stale=connectionError||data.mode!=='snapshot'||Date.now()-Date.parse(data.outlook.cutoff)>120000;
+  el('pulse-tendency').textContent=(stale?'Past observation · ':'')+labels[data.outlook.tendency];
+  el('pulse-tendency').dataset.direction=stale?'mixed':data.outlook.tendency;
+ }
  el('pulse-age').textContent=age===null?'':age<60?age+'s since quote':Math.floor(age/60)+'m since quote';
 }
 function draw(){
@@ -15,7 +21,11 @@ function draw(){
  canvas.width=width*scale;canvas.height=height*scale;
  const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
  const points=data?.points||[];
- if(!points.length){ctx.font='13px system-ui';ctx.fillStyle='#81988e';ctx.fillText(data?.mode==='archive'?'Intraday chart unavailable · archived analysis below':'Waiting for provider observations…',14,110);return;}
+ if(!points.length){
+  ctx.font='12px system-ui';ctx.fillStyle='#81988e';
+  ctx.fillText('Intraday observations unavailable.',14,100);
+  ctx.fillText('The dated daily analysis is shown below.',14,123);return;
+ }
  const values=points.map(p=>p.close),min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.15||1;
  const x=i=>10+i*(width-75)/Math.max(1,points.length-1);
  const y=value=>12+(max+pad-value)/(max-min+pad*2)*176;
@@ -37,6 +47,8 @@ async function refresh(){
  busy=true;el('pulse-refresh').disabled=true;
  try{
   const response=await fetch('/api/agro/live',{signal:AbortSignal.timeout(12000)});
+  const type=response.headers.get('content-type')||'';
+  if(!type.includes('application/json'))throw new Error('The running server has not loaded the forecast API. Restart it with npm run dev.');
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||'Research unavailable.');
   data=result;connectionError=false;
@@ -47,6 +59,17 @@ async function refresh(){
   el('pulse-central').textContent=number(data.analysis.central);
   el('pulse-band').textContent=number(data.analysis.lower)+' – '+number(data.analysis.upper);
   el('pulse-probability').textContent=number(data.analysis.probabilityUp*100)+'%';
+  const outlook=data.outlook;
+  const percent=value=>(value*100).toFixed(1)+'%';
+  for(const direction of ['up','down','flat']){
+   const probability=outlook?.['probability'+direction[0].toUpperCase()+direction.slice(1)];
+   el('pulse-'+direction).textContent=Number.isFinite(probability)?percent(probability):'—';
+   el('pulse-'+direction+'-bar').style.width=Number.isFinite(probability)?percent(probability):'0%';
+  }
+  if(!outlook){el('pulse-tendency').textContent='Insufficient minute data';el('pulse-tendency').dataset.direction='mixed';}
+  el('pulse-outlook-meta').textContent=outlook
+   ? outlook.horizon+' · '+outlook.observations+' recent comparable returns · Model observation '+stamp(outlook.cutoff)+' · Mean-return projection '+number(outlook.expectedPrice)+' ¢/bu'
+   : 'The feed has insufficient minute observations. Daily-model estimates remain available below.';
   el('pulse-analysis').textContent=(data.warning?data.warning+' ':'')+
    'Daily model cutoff '+data.analysis.cutoff.slice(0,10)+' · '+data.analysis.observations+' closes'+
    (Number.isFinite(data.computationMs)?' · calculation '+data.computationMs.toFixed(2)+' ms':'');

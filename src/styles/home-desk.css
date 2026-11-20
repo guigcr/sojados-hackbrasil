@@ -41,3 +41,20 @@ header .nav{gap:22px}header .nav nav{gap:20px;font-size:12px}
  header .nav>nav{display:flex}
  header .nav>.button{display:inline-flex;padding:9px 13px;font-size:11px}
 }
+
+.pulse-outlook{border:1px solid #dde5d9;background:#f7faf3;border-radius:9px;padding:14px;margin-top:18px}
+.pulse-outlook-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pulse-outlook-heading h3{font-size:11px;font-weight:500;margin:0}
+#pulse-tendency{font-size:10px;color:#6c7d70}
+#pulse-tendency[data-direction=up]{color:#247857}
+#pulse-tendency[data-direction=down]{color:#ac4c45}
+.pulse-directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:15px 0 10px}
+.pulse-directions span{display:block;color:#6c7d70;font-size:10px}
+.pulse-directions strong{font-size:20px;font-variant-numeric:tabular-nums;font-weight:500}
+.pulse-directions>div:first-child strong{color:#247857}
+.pulse-directions>div:nth-child(2) strong{color:#ac4c45}
+.pulse-direction-bar{height:5px;display:flex;background:#e0e7dc;border-radius:4px;overflow:hidden}
+#pulse-up-bar{background:#247857}#pulse-down-bar{background:#b76053}#pulse-flat-bar{background:#a7b1a0}
+#pulse-outlook-meta,.pulse-outlook-note{font-size:10px;color:#738170;line-height:1.7;margin:10px 0 0}
+.ft-live-context{margin-top:26px}
+#content>.agro-monitor{margin-bottom:28px}
