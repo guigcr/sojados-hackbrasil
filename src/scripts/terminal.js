@@ -156,7 +156,7 @@ function renderAccount() {
   $('realized').className = profitClass(account.realized);
   $('fees').textContent = usd(account.fees);
   $('order-count').textContent = account.orders.length;
-  $('storage-state').textContent = storageError ? 'Storage error · trading paused' : 'Saved on this device';
+  $('storage-state').textContent = storageError ? 'Storage error · trading paused' : "Salvo neste dispositivo";
 }
 
 function renderOrder() {
@@ -173,7 +173,7 @@ function renderOrder() {
   $('order-value').textContent = usd(value);
   $('order-fee').textContent = usd(value * FEE);
   $('order-total').textContent = usd(value * (side === 'buy' ? 1 + FEE : 1 - FEE));
-  $('submit-order').textContent = `${side === 'buy' ? 'Buy' : 'Sell'} ${symbol}`;
+  $('submit-order').textContent = `${side === 'buy' ? "Comprar" : "Vender"} ${symbol}`;
   $('submit-order').className = `submit ${side}`;
   $('submit-order').disabled = busy || storageError || !freshQuote(quote) || !navigator.locks;
 }
@@ -188,17 +188,17 @@ function renderLedger() {
     rows = Object.entries(account.positions).filter(([, position]) => position.quantity > 1e-10).map(([asset, position]) => {
       const mark = quotes[asset]?.price;
       const pnl = position.quantity * mark - position.cost;
-      return `<tr><td>${asset} / USD</td><td>${qty(position.quantity)}</td><td>${usd(position.cost / position.quantity)}</td><td>${usd(mark)}</td><td class="${profitClass(pnl)}">${usd(pnl)}</td><td><button data-close="${asset}">Sell available</button></td></tr>`;
+      return `<tr><td>${asset} / USD</td><td>${qty(position.quantity)}</td><td>${usd(position.cost / position.quantity)}</td><td>${usd(mark)}</td><td class="${profitClass(pnl)}">${usd(pnl)}</td><td><button data-close="${asset}">Vender available</button></td></tr>`;
     });
     $('ledger').innerHTML = rows.length ? table(['Asset', 'Quantity', 'Avg. cost incl. fees', 'Last mark', 'Unrealized P&L', 'Action'], rows)
       : '<div class="empty"><strong>Your next idea starts here.</strong>Place a paper buy to open your first crypto position.</div>';
   } else if (ledger === 'orders') {
     rows = account.orders.map(order => `<tr><td>${order.symbol}</td><td class="${order.side === 'buy' ? 'positive' : 'negative'}">${order.side.toUpperCase()}</td><td>${qty(order.quantity)}</td><td>${usd(order.limit)}</td><td>Limit · open</td><td><button data-cancel="${order.id}">Cancel</button></td></tr>`);
-    $('ledger').innerHTML = rows.length ? table(['Asset', 'Side', 'Quantity', 'Limit price', 'Status', 'Action'], rows)
+    $('ledger').innerHTML = rows.length ? table(['Asset', "Lado", 'Quantity', 'Limit price', 'Status', 'Action'], rows)
       : '<div class="empty"><strong>No open orders.</strong>Limit orders reserve funds or crypto until filled or canceled.</div>';
   } else {
     rows = account.fills.slice(0,200).map(fill => `<tr><td>${new Date(fill.filledAt).toLocaleString()}</td><td>${fill.symbol}</td><td class="${fill.side === 'buy' ? 'positive' : 'negative'}">${fill.side.toUpperCase()}</td><td>${qty(fill.quantity)}</td><td>${usd(fill.price)}</td><td>${usd(fill.fee)}</td><td>${fill.side === 'sell' ? usd(fill.realized) : '—'}</td></tr>`);
-    $('ledger').innerHTML = rows.length ? table(['Time', 'Asset', 'Side', 'Quantity', 'Fill price', 'Fee', 'Realized P&L'], rows)
+    $('ledger').innerHTML = rows.length ? table(['Time', 'Asset', "Lado", 'Quantity', 'Fill price', 'Fee', 'Realized P&L'], rows)
       : '<div class="empty"><strong>A clean trading journal.</strong>Your simulated fills will appear here. Export includes all trades.</div>';
   }
 }
@@ -314,7 +314,7 @@ $('order-form').addEventListener('submit', async event => {
     const order = { id: crypto.randomUUID(), symbol, side, type: $('order-type').value,
       quantity: Number($('quantity').value), limit: Number($('limit-price').value), createdAt: Date.now() };
     await mutateAccount(current => placeOrder(current,order,quotes[order.symbol]));
-    message(account.orders.some(item => item.id === order.id) ? 'Limit order placed. Funds are reserved.' : 'Paper order filled. Your account has been updated.');
+    message(account.orders.some(item => item.id === order.id) ? "Limit order placed. Fundos are reserved." : 'Paper order filled. Your account has been updated.');
     $('quantity').value = '';
   } catch (error) { message(error.message,true); }
   finally { busy = false; render(); }
@@ -384,7 +384,7 @@ $('reset-dialog').addEventListener('close', async () => {
       localStorage.setItem(storageKey(),JSON.stringify(next));
       account = next; storageError = false;
     });
-    message('Paper account reset to $100,000.'); render();
+    message("Conta simulada reset to $100,000."); render();
   } catch { message('Unable to reset account. Check browser storage permissions.',true); }
 });
 

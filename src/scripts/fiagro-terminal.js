@@ -37,7 +37,7 @@ function quotes(date, now) {
  }));
 }
 function message(text) { el('ft-message').textContent = text; }
-function pause() { clearInterval(timer); timer = undefined; el('ft-play').textContent = 'Play'; }
+function pause() { clearInterval(timer); timer = undefined; el('ft-play').textContent = "Reproduzir"; }
 
 async function mutate(operation) {
  if (!navigator.locks) throw new Error('Use localhost or HTTPS with a browser supporting Web Locks to save trades.');
@@ -84,14 +84,14 @@ function renderLedger() {
    return [symbol,p.quantity,money(p.cost/p.quantity),money(mark),money(mark*p.quantity-p.cost)];
   });
  } else if (tab === 'orders') {
-  headers = ['Fund','Side','Units','Limit','Placed in replay','Action'];
+  headers = ['Fund',"Lado",'Units','Limit','Placed in replay','Action'];
   rows = account.orders.map(order => {
    const cancel = document.createElement('button'); cancel.textContent = 'Cancel';
    cancel.onclick = () => mutate(current => ({ ...current, account: engine.cancelOrder(current.account, order.id) })).catch(error => message(error.message));
    return [order.symbol,order.side,order.quantity,money(order.limit),formatDate(order.replayDate),cancel];
   });
  } else {
-  headers = ['Fund','Side','Units','Fill','Fee','Replay session'];
+  headers = ['Fund',"Lado",'Units','Fill','Fee','Replay session'];
   rows = account.fills.slice(0,100).map(fill => [fill.symbol,fill.side,fill.quantity,money(fill.price),money(fill.fee),formatDate(fill.fillDate || fill.replayDate)]);
  }
  el('ft-ledger').replaceChildren(table(headers, rows));
@@ -203,7 +203,7 @@ form.onsubmit=async event=>{
 el('ft-next').onclick=()=>advance().catch(error=>{pause();message(error.message);});
 el('ft-play').onclick=()=>{
  if(timer){pause();return;}
- el('ft-play').textContent='Pause';
+ el('ft-play').textContent="Pausar";
  timer=setInterval(()=>advance().catch(error=>{pause();message(error.message);}),1500);
 };
 form.oninput=estimate;form.onchange=estimate;
@@ -217,7 +217,7 @@ document.querySelectorAll('[data-ledger]').forEach(button=>{
 });
 el('ft-export').onclick=()=>{
  if(!session)return;
- downloadCsv('fiagro-paper-trades', [['Replay date','Ticker','Side','Units','Price BRL','Fee BRL','Realized BRL'],...session.account.fills.map(f=>[formatDate(f.fillDate||f.replayDate),f.symbol,f.side,f.quantity,f.price,f.fee,f.realized])]);
+ downloadCsv('fiagro-paper-trades', [['Replay date','Ticker',"Lado",'Units','Price BRL','Fee BRL','Realized BRL'],...session.account.fills.map(f=>[formatDate(f.fillDate||f.replayDate),f.symbol,f.side,f.quantity,f.price,f.fee,f.realized])]);
 };
 el('ft-reset').onclick=()=>{pause();el('ft-reset-dialog').showModal();};
 el('ft-reset-dialog').onclose=async()=>{

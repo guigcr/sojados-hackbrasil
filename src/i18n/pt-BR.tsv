@@ -1,0 +1,583 @@
+eventline|||Sojados
+RESEARCH|||PESQUISA
+Eventline home|||Página inicial do Sojados
+Main navigation|||Navegação principal
+Market workspace|||Área de mercados
+Research navigation|||Navegação de pesquisa
+Brazil research|||Pesquisa do Brasil
+Prediction research|||Pesquisa de previsões
+Strategy tools|||Ferramentas de estratégias
+WORKSPACE|||ÁREA DE TRABALHO
+Skip to content|||Ir para o conteúdo
+Skip to predictions|||Ir para as previsões
+Stocks|||Ações
+Predictions|||Previsões
+Soybeans|||Soja
+Crypto|||Cripto
+Market overview|||Visão geral do mercado
+Trending|||Em alta
+Stock screener|||Filtro de ações
+Brazil · B3|||Brasil · B3
+Sectors & industries|||Setores e indústrias
+Compare stocks|||Comparar ações
+My watchlist|||Minha lista de acompanhamento
+Fiagro Paper Trading|||Simulador de Fiagros
+Trading Strategies|||Estratégias de negociação
+Strategy Lab|||Laboratório de estratégias
+Fixed income|||Renda fixa
+Fixed Income|||Renda fixa
+Futures & options|||Futuros e opções
+Funds & private credit|||Fundos e crédito privado
+Company fundamentals|||Fundamentos das empresas
+Company Fundamentals|||Fundamentos das empresas
+Soybean intelligence|||Inteligência da soja
+Soybean research|||Pesquisa de soja
+Fiagro prediction tape|||Linha do tempo dos Fiagros
+Prediction markets|||Mercados preditivos
+Prediction Markets|||Mercados preditivos
+About Eventline ↗|||Sobre o Sojados
+Market pulse|||Pulso do mercado
+Stock markets|||Mercado de ações
+Trading terminal|||Terminal de negociação
+Trading Terminal|||Terminal de negociação
+Open Fiagro desk|||Abrir mesa de Fiagros
+From market insight|||Da análise de mercado
+to your|||à sua
+next trade.|||próxima operação.
+Follow soybean research, explore Brazilian agribusiness funds and test your decisions with a virtual portfolio.|||Acompanhe pesquisas sobre soja, explore Fiagros e teste suas decisões com uma carteira virtual.
+Open Fiagro Paper Trading ↗|||Abrir simulador de Fiagros
+Follow the market ↓|||Acompanhar o mercado
+Independent research.|||Pesquisa independente.
+Your own trading workspace.|||Sua própria mesa de negociação.
+FIAGRO PAPER TRADING|||SIMULADOR DE FIAGROS
+Your agribusiness|||Sua mesa de
+trading desk.|||negociação agro.
+Practice with 40 funds, daily B3 replay and a R$100,000 virtual balance.|||Pratique com 40 fundos, reprodução diária da B3 e saldo virtual de R$ 100.000.
+Daily replay|||Reprodução diária
+BRL account|||Conta em reais
+Market & limit orders|||Ordens a mercado e limitadas
+Start paper trading →|||Começar a simulação
+Fiagro research ↗|||Pesquisa de Fiagros
+Explore the fund directory|||Explorar o catálogo de fundos
+Strategy Lab ↗|||Laboratório de estratégias
+Replay and inspect your strategy|||Reproduza e analise sua estratégia
+Prediction markets ↗|||Mercados preditivos
+Browse Polymarket contracts|||Explorar contratos do Polymarket
+Stocks & markets ↗|||Ações e mercados
+Screen and compare companies|||Filtre e compare empresas
+Fiagro navigation|||Navegação de Fiagros
+Prediction tape|||Linha do tempo
+Paper account|||Conta simulada
+BRAZIL / FIAGRO / PRICE PREDICTIONS|||BRASIL / FIAGRO / PREVISÕES DE PREÇO
+Watch the prediction.|||Acompanhe a previsão.
+Then watch the outcome.|||Depois, confira o resultado.
+One timeline for short and medium horizons. Actual fund prices, dated predictions and the news around them.|||Uma linha do tempo para horizontes curtos e médios, com preços dos fundos, previsões datadas e notícias de contexto.
+Opening daily history|||Abrindo histórico diário
+Waiting for an observation timestamp|||Aguardando o horário da observação
+Prediction horizon|||Horizonte da previsão
+1 minute|||1 minuto
+5 minutes|||5 minutos
+1 session|||1 pregão
+5 sessions|||5 pregões
+MFT view|||Visão MFT
+Intraday|||Intradiário
+Refresh|||Atualizar
+Pause updates|||Pausar atualizações
+Resume updates|||Retomar atualizações
+Export timeline CSV|||Exportar histórico CSV
+Daily predictions use the selected fund's own prices. Intraday views require completed traded minute bars. Historical data is never presented as a current quote.|||As previsões diárias usam os preços do próprio fundo. A visão intradiária exige barras de minuto concluídas e com negócios. Dados históricos são identificados separadamente das cotações atuais.
+Prediction summary|||Resumo das previsões
+Last observed close · BRL|||Último fechamento observado · R$
+Waiting for fund history|||Aguardando histórico do fundo
+Baseline price projection · BRL|||Projeção de preço do modelo-base · R$
+Empirical P10–P90 band|||Faixa empírica P10–P90
+Historical side frequency|||Frequência histórica da direção
+Uncalibrated · not a forecast hit probability|||Não calibrada · não é probabilidade de acerto
+Displayed directional hit rate|||Assertividade direcional exibida
+Resolved up/down forecasts only|||Somente previsões de alta/baixa já avaliadas
+PRICE / EXPECTATION / OBSERVED OUTCOME|||PREÇO / PROJEÇÃO / RESULTADO OBSERVADO
+KNCA11 · next observed session|||KNCA11 · próximo pregão observado
+Waiting for data|||Aguardando dados
+Observed close|||Fechamento observado
+Baseline forecast at its target|||Projeção do modelo-base no horizonte
+Latest pending projection|||Última projeção pendente
+Selected Fiagro observed closing prices and historical price projections|||Fechamentos observados e projeções históricas do Fiagro selecionado
+Loading dated price observations…|||Carregando observações de preço datadas…
+Hover or focus the timeline rows for exact forecast and outcome values.|||Passe o cursor ou selecione uma linha para conferir os valores exatos da previsão e do resultado.
+Up frequency|||Frequência de alta
+Down frequency|||Frequência de baixa
+No-change frequency|||Frequência sem variação
+Frequencies describe recent matured returns; they are not calibrated predictive probabilities.|||As frequências descrevem retornos recentes já observados; não são probabilidades preditivas calibradas.
+FUND &amp; SECTOR CONTEXT|||CONTEXTO DO FUNDO E DO SETOR
+News wire|||Notícias
+Refresh news|||Atualizar notícias
+Looking for dated publisher headlines…|||Buscando manchetes com fonte e data…
+Headlines will show publication time, publisher and whether the selected fund is mentioned.|||As manchetes mostram horário, veículo e se o fundo selecionado é mencionado.
+News provides context and is not an input to this price-only baseline. A sector story does not establish an effect on a particular fund.|||As notícias oferecem contexto e não entram neste modelo-base de preços. Uma notícia setorial não comprova efeito sobre um fundo específico.
+Open publisher search|||Abrir busca de notícias
+FORECASTS OVER TIME|||PREVISÕES AO LONGO DO TEMPO
+Prediction timeline|||Linha do tempo das previsões
+Waiting for the first observations|||Aguardando as primeiras observações
+Record type|||Tipo de registro
+All records|||Todos os registros
+Captured in this browser|||Capturadas neste navegador
+Historical reconstruction|||Reconstrução histórica
+Visible rows|||Linhas exibidas
+Latest 20|||Últimas 20
+Latest 60|||Últimas 60
+Latest 120|||Últimas 120
+Captures are saved on this device while the page is open. Reconstructed history is labelled separately and does not count as a prediction issued in the past.|||As capturas são salvas neste dispositivo enquanto a página está aberta. A reconstrução histórica é identificada separadamente e não conta como previsão emitida no passado.
+Dated Fiagro predictions and observed outcomes|||Previsões datadas de Fiagros e resultados observados
+One row per forecast. Historical reconstructions and browser-captured forecasts have separate provenance labels. Prices are BRL per fund unit.|||Uma linha por previsão. Reconstruções e capturas do navegador têm identificações distintas. Preços em reais por cota.
+Data cutoff / record|||Corte dos dados / registro
+Predicted direction|||Direção prevista
+Side frequency|||Frequência da direção
+Price projection|||Projeção de preço
+Observed at target|||Observado no horizonte
+Outcome|||Resultado
+Loading the selected fund's price history…|||Carregando histórico de preços do fundo selecionado…
+How the timeline, horizons and results work|||Como funcionam a linha do tempo, os horizontes e os resultados
+A monitoring screen, with explicit data limits|||Uma tela de acompanhamento com limites de dados explícitos
+The intraday view uses completed, traded 1-minute observations and checks the provider every 15 seconds. This HFT-style display does not provide exchange tick data, order-book signals, order execution or HFT latency. The MFT view uses one or five observed daily sessions.|||A visão intradiária usa barras de 1 minuto concluídas e com negócios, consultadas a cada 15 segundos. A tela tem estilo HFT, mas não oferece ticks da bolsa, sinais de livro de ofertas, execução de ordens ou latência HFT. A visão MFT usa um ou cinco pregões diários observados.
+B3 market infrastructure reference|||Referência de infraestrutura da B3
+Every forecast uses only its own past|||Cada previsão usa somente seu próprio passado
+The baseline uses the most recent 60 matured returns matching the selected horizon, requiring at least 40. Price projection uses the mean return. The band is the empirical 10th–90th return percentile. Up, down and no-change frequencies use Dirichlet(1,1,1) smoothing and are uncalibrated. Direction follows the most frequent class; the price projection uses the mean return, so they can differ. Five-bar returns overlap.|||O modelo-base usa os 60 retornos realizados mais recentes do horizonte, com mínimo de 40. A projeção usa o retorno médio e a faixa corresponde aos percentis empíricos 10 e 90. As frequências de alta, baixa e estabilidade usam suavização Dirichlet(1,1,1) e não são calibradas. A direção segue a classe mais frequente; a projeção usa a média, portanto elas podem divergir. Retornos de cinco barras se sobrepõem.
+Observed direction is separate from profitability|||Direção observada e rentabilidade são métricas distintas
+The hit rate shown here scores only resolved up/down predictions. No-change predictions are reported separately and cannot inflate that rate. Gaps or missing minute bars are left unscored. Fund distributions, corporate actions, fees and slippage are not adjusted; these are price forecasts, not simulated trade returns.|||A assertividade avalia apenas previsões de alta ou baixa com resultado observado. Previsões de estabilidade aparecem separadamente e não aumentam essa taxa. Lacunas e minutos ausentes ficam sem avaliação. Rendimentos dos fundos, eventos societários, taxas e slippage não são ajustados: são previsões de preço, não retornos de operações simuladas.
+Captured means captured here|||Capturada significa registrada aqui
+Browser captures are created only when a supported future target remains observable. Their forecast values are frozen. Later observations add outcomes; provider revisions do not rewrite scored captures. Capture stops while paused, hidden or closed. Historical reconstructions are computed causally today and labelled as retrospective.|||As capturas só são criadas quando o horizonte futuro ainda pode ser observado. Os valores previstos ficam congelados. Novas observações acrescentam resultados; revisões do provedor não reescrevem capturas já avaliadas. A captura para quando a página está pausada, oculta ou fechada. As reconstruções são calculadas hoje de forma causal e identificadas como retrospectivas.
+Eventline Research · Fiagro prediction tape|||Sojados Pesquisa · Linha do tempo dos Fiagros
+Open complete research workspace|||Abrir área completa de pesquisa
+Enable JavaScript to load the selected fund's predictions and news. You can still open the research workspace or publisher search.|||Ative o JavaScript para carregar previsões e notícias. A área de pesquisa e a busca de notícias continuam acessíveis.
+BRAZIL / FIAGRO / PAPER TRADING|||BRASIL / FIAGRO / SIMULAÇÃO
+AGRIBUSINESS DESK|||MESA DO AGRONEGÓCIO
+Fiagro terminal|||Terminal de Fiagros
+Explore funds. Practice execution. Follow the agricultural outlook.|||Explore fundos, pratique a execução e acompanhe o cenário agrícola.
+Prediction timeline &amp; news|||Previsões ao longo do tempo e notícias
+Open soybean intelligence|||Abrir inteligência da soja
+Research all Fiagros|||Pesquisar todos os Fiagros
+Historical daily replay|||Reprodução histórica diária
+Loading B3 history…|||Carregando histórico da B3…
+Play|||Reproduzir
+Pause|||Pausar
+Next session →|||Próximo pregão
+Export trades ↓|||Exportar operações
+Reset account|||Reiniciar conta
+Loading the fund directory…|||Carregando catálogo de fundos…
+Funds|||Fundos
+Find a fund|||Buscar fundo
+Ticker or name|||Código ou nome
+Fiagro daily closing prices up to the replay date|||Fechamentos diários do Fiagro até a data da reprodução
+Daily closes · B3 COTAHIST|||Fechamentos diários · B3 COTAHIST
+Order ticket|||Boleta de ordens
+Side|||Lado
+Buy|||Comprar
+Sell|||Vender
+Order type|||Tipo de ordem
+Market at replay close|||A mercado no fechamento reproduzido
+Limit at observed close|||Limitada no fechamento observado
+Limit price · BRL|||Preço limite · R$
+Fund units|||Cotas do fundo
+Estimated notional|||Valor financeiro estimado
+Execution fee|||Taxa de execução
+Market slippage|||Slippage de mercado
+Place paper order|||Enviar ordem simulada
+Whole units. Market orders use the visible replay close plus slippage. Limit orders match against observed closes. Each fill assumes full execution.|||Somente cotas inteiras. Ordens a mercado usam o fechamento exibido mais slippage. Ordens limitadas são comparadas aos fechamentos observados. Cada execução é integral.
+Portfolio & activity|||Carteira e atividade
+Saved on this device|||Salvo neste dispositivo
+Account activity|||Atividade da conta
+Positions|||Posições
+Open orders|||Ordens abertas
+Trade history|||Histórico de operações
+Initial virtual balance R$100,000. Replay advances together for all funds. Orders process while this page is open. Returns reflect price moves and execution costs. Distributions, corporate actions, taxes and borrowing are outside this replay model.|||Saldo virtual inicial de R$ 100.000. A reprodução avança em conjunto para todos os fundos. As ordens são processadas enquanto a página está aberta. Os retornos refletem preços e custos de execução. Rendimentos, eventos societários, impostos e aluguel de ativos não entram neste modelo.
+Reset the Fiagro account?|||Reiniciar a conta de Fiagros?
+Restore R$100,000 and restart the historical replay. Saved positions, orders and fills will be removed.|||Restaurar R$ 100.000 e reiniciar a reprodução histórica. Posições, ordens e execuções salvas serão removidas.
+Keep account|||Manter conta
+Reset paper account|||Reiniciar conta simulada
+Agricultural forecasts & model explorer|||Previsões agrícolas e explorador de modelos
+Forecasts · model comparison · regions · methodology ↓|||Previsões · comparação de modelos · regiões · metodologia
+Prediction market scenario lab|||Laboratório de cenários preditivos
+Explore contract relationships ↓|||Explorar relações entre contratos
+Explore related contracts|||Explorar contratos relacionados
+Independent research. Transparent data.|||Pesquisa independente. Dados transparentes.
+Enable JavaScript to use the research workspace.|||Ative o JavaScript para usar a área de pesquisa.
+Find a company or ticker|||Buscar empresa ou código
+Search companies or symbols…|||Buscar empresas ou códigos…
+MARKETS|||MERCADOS
+/ BRAZIL · B3|||/ BRASIL · B3
+/ US EQUITIES|||/ AÇÕES DOS EUA
+Snapshot mode · auto-refresh every 60s · provider delay may apply|||Cotações por consulta · atualização a cada 60 s · pode haver atraso do provedor
+Refresh prices|||Atualizar preços
+Brazil market sections|||Seções do mercado brasileiro
+Brazilian Stocks|||Ações brasileiras
+Real Estate Funds (FIIs)|||Fundos imobiliários (FIIs)
+Infrastructure Funds (FI-Infra)|||Fundos de infraestrutura (FI-Infra)
+Agribusiness Funds (Fiagro)|||Fundos do agronegócio (Fiagros)
+Derivatives|||Derivativos
+Investment Funds &amp; Credit|||Fundos de investimento e crédito
+MARKETS / BRAZIL / DERIVATIVES|||MERCADOS / BRASIL / DERIVATIVOS
+Brazilian Derivatives|||Derivativos brasileiros
+B3 futures and traded options|||Futuros e opções negociados na B3
+Derivatives sections|||Seções de derivativos
+Futures|||Futuros
+Options|||Opções
+MARKETS / BRAZIL / FIXED INCOME|||MERCADOS / BRASIL / RENDA FIXA
+Brazilian Fixed Income|||Renda fixa brasileira
+Government bonds and the Brazilian yield curve.|||Títulos públicos e curva de juros brasileira.
+Fixed income sections|||Seções de renda fixa
+Treasury Direct|||Tesouro Direto
+Yield Curves (ETTJ)|||Curvas de juros (ETTJ)
+Loading official data…|||Carregando dados oficiais…
+Fixed income data|||Dados de renda fixa
+MARKETS / BRAZIL / CVM FILINGS|||MERCADOS / BRASIL / DOCUMENTOS CVM
+Financial statements, reference forms and corporate disclosures from the CVM.|||Demonstrações financeiras, formulários de referência e comunicados da CVM.
+Funds and credit sections|||Seções de fundos e crédito
+Annual Reports (DFP)|||Demonstrações anuais (DFP)
+Quarterly Reports (ITR)|||Informações trimestrais (ITR)
+Reference Forms (FRE)|||Formulários de referência (FRE)
+Corporate Events|||Eventos societários
+MARKETS / BRAZIL / FUNDS &amp; CREDIT|||MERCADOS / BRASIL / FUNDOS E CRÉDITO
+Investment Funds &amp; Private Credit|||Fundos de investimento e crédito privado
+CVM fund disclosures, debenture registrations and ANBIMA reference prices.|||Informações de fundos da CVM, registros de debêntures e preços de referência da ANBIMA.
+Investment Funds (FIFs)|||Fundos de investimento financeiro (FIFs)
+Credit Funds (FIDCs)|||Fundos de direitos creditórios (FIDCs)
+Private Equity Funds (FIPs)|||Fundos de participações (FIPs)
+Private Credit|||Crédito privado
+/ US EQUITIES / IPOS|||/ AÇÕES DOS EUA / IPOS
+EVENTLINE RESEARCH|||SOJADOS PESQUISA
+Initial public offerings|||Ofertas públicas iniciais
+Follow new offerings and the US listing pipeline.|||Acompanhe novas ofertas e o calendário de listagens dos EUA.
+IPO sections|||Seções de IPOs
+Recent IPOs|||IPOs recentes
+IPO Calendar|||Calendário de IPOs
+IPO Statistics|||Estatísticas de IPOs
+IPO News|||Notícias de IPOs
+IPO filters|||Filtros de IPOs
+Nasdaq IPO calendar ↗|||Calendário de IPOs da Nasdaq
+Nasdaq IPO news feed ↗|||Notícias de IPOs da Nasdaq
+MARKETS / PREDICTIONS|||MERCADOS / PREVISÕES
+Explore Polymarket contracts, inspect pricing and compare outcomes.|||Explore contratos do Polymarket, analise preços e compare resultados.
+Prediction topics|||Temas preditivos
+Overview|||Visão geral
+Politics|||Política
+Search contracts|||Buscar contratos
+Market question…|||Pergunta do mercado…
+Sort by|||Ordenar por
+24h volume|||Volume em 24 h
+Total volume|||Volume total
+24h move|||Variação em 24 h
+Liquidity|||Liquidez
+Download CSV|||Baixar CSV
+Loading Polymarket data…|||Carregando dados do Polymarket…
+Contract analysis|||Análise do contrato
+Select a contract to inspect outcomes and source data.|||Selecione um contrato para analisar resultados e dados da fonte.
+Forecast sandbox · simulated data|||Ambiente de previsões · dados simulados
+Agricultural forecast models · configured provider|||Modelos agrícolas · provedor configurado
+The sandbox below uses generated demonstration prices, forecasts and model metrics. These examples are separate from the measured trading research above and must not be read as validated performance.|||O ambiente abaixo usa preços, previsões e métricas gerados para demonstração. Esses exemplos são separados da pesquisa de estratégias acima e não representam desempenho validado.
+This separate forecast workspace uses the configured agricultural model provider. Its metrics follow that provider’s validation, independently of the trading strategy studies above.|||Esta área usa o provedor agrícola configurado. Suas métricas seguem a validação desse provedor, de forma independente dos estudos de estratégias acima.
+COMMODITIES / AGROFUTURO|||COMMODITIES / SOJADOS
+Agricultural Forecasts|||Previsões agrícolas
+Open Fiagro paper trading ↗|||Abrir simulador de Fiagros
+Paranaguá reference · BRL per 60 kg bag|||Referência de Paranaguá · R$ por saca de 60 kg
+Campinas reference · BRL per 60 kg bag|||Referência de Campinas · R$ por saca de 60 kg
+Forecast sections|||Seções de previsões
+Forecasts|||Previsões
+Models|||Modelos
+Regions|||Regiões
+Methodology|||Metodologia
+Loading data…|||Carregando dados…
+Commodity|||Commodity
+Corn|||Milho
+Model|||Modelo
+Forecast horizon|||Horizonte da previsão
+3 months|||3 meses
+6 months|||6 meses
+12 months|||12 meses
+Download forecast CSV|||Baixar previsões CSV
+Soybean price history, forecast and interval|||Histórico de preços da soja, previsão e intervalo
+Solid line · history. Dashed line · forecast. Shaded area · model interval. Dates follow the source dataset.|||Linha contínua: histórico. Tracejada: previsão. Área sombreada: intervalo do modelo. Datas conforme os dados da fonte.
+Forecast details|||Detalhes da previsão
+Month|||Mês
+Forecast|||Previsão
+Lower|||Inferior
+Upper|||Superior
+Model comparison|||Comparação de modelos
+Direction (%)|||Direção (%)
+Brazilian regions|||Regiões brasileiras
+State|||Estado
+Hub|||Polo
+Production (million tonnes)|||Produção (milhões de toneladas)
+Local price (BRL)|||Preço local (R$)
+Expected change (%)|||Variação esperada (%)
+Historical model comparison|||Comparação histórica dos modelos
+Reference|||Referência
+Forecast drivers|||Fatores da previsão
+Feature|||Variável
+Source|||Fonte
+Relative importance|||Importância relativa
+Models and methodology|||Modelos e metodologia
+All panels use the AgroFuturo data service. In demonstration mode, historical series, forecast intervals, validation metrics and feature importance are generated examples. API mode uses the configured backend outputs. The interval label and historical comparison depend on the model provider’s validation.|||Os painéis usam o serviço de dados do Sojados. No modo demonstrativo, séries, intervalos, métricas e importância das variáveis são exemplos gerados. O modo API usa os resultados do servidor configurado. A interpretação dos intervalos e da comparação histórica depende da validação do provedor.
+Illustrative data · synchronized with AgroFuturo’s simulated dataset. Forecasts and metrics are simulated.|||Dados ilustrativos · previsões e métricas do conjunto demonstrativo do Sojados são simuladas.
+Loading AgroFuturo API data…|||Carregando dados da API do Sojados…
+No forecast available.|||Nenhuma previsão disponível.
+Latest source price|||Último preço da fonte
+AgroFuturo API · latest historical month|||API Sojados · último mês do histórico
+Forecast unavailable.|||Previsão indisponível.
+SOYBEAN RESEARCH FEED|||DADOS DE PESQUISA DA SOJA
+Connecting|||Conectando
+Soybean futures|||Futuros de soja
+Checking market data…|||Consultando dados de mercado…
+US cents / bushel|||Centavos de dólar por bushel
+Recent one-minute soybean futures observations|||Observações recentes de um minuto dos futuros de soja
+Waiting for a provider timestamp|||Aguardando horário do provedor
+Next-close baseline|||Modelo-base do próximo fechamento
+Empirical P10–P90|||Faixa empírica P10–P90
+Model up frequency|||Frequência de alta do modelo
+Short-horizon soybean outlook|||Cenário da soja no curto prazo
+↑ Up|||↑ Alta
+↓ Down|||↓ Baixa
+→ No change|||→ Sem variação
+Waiting for sufficient one-minute observations.|||Aguardando observações de um minuto suficientes.
+Empirical next-minute baseline · Soybean futures context for Fiagro research · Predictive accuracy remains unvalidated.|||Modelo empírico do próximo minuto · Contexto dos futuros de soja para pesquisa de Fiagros · Acurácia preditiva ainda não validada.
+Loading the daily model…|||Carregando modelo diário…
+Refresh every 15 seconds|||Atualização a cada 15 segundos
+Refresh market data|||Atualizar dados de mercado
+Model & feed details|||Detalhes do modelo e dos dados
+The daily baseline follows the calculation in the local forecast project. It carries forward the last completed daily close and applies empirical 10th and 90th return percentiles. Up frequency uses Beta(1,1) smoothing. Recalculation uses available completed closes. Future interval coverage is unvalidated. The feed uses one-minute provider observations with 15-second polling. Licensed exchange streaming is required for tick-level delivery.|||O modelo diário mantém o último fechamento concluído e aplica os percentis empíricos 10 e 90 dos retornos. A frequência de alta usa suavização Beta(1,1). O recálculo usa fechamentos disponíveis. A cobertura futura da faixa não foi validada. O provedor fornece observações de um minuto, consultadas a cada 15 segundos. Dados de ticks exigem um serviço de bolsa licenciado.
+Explore forecasting models ↗|||Explorar modelos de previsão
+AGRICULTURAL RESEARCH|||PESQUISA AGRÍCOLA
+Soybean outlook|||Cenário da soja
+Full forecasting workspace ↗|||Área completa de previsões
+· Target|||· Alvo
+· Data cutoff|||· Corte dos dados
+· Archived research|||· Pesquisa arquivada
+Central price|||Preço central
+observed returns|||retornos observados
+Historical up frequency|||Frequência histórica de alta
+Smoothed frequency · uncalibrated|||Frequência suavizada · não calibrada
+Daily volatility|||Volatilidade diária
+closing prices|||fechamentos
+The central forecast carries forward the last close. The empirical band has unvalidated future coverage. This report describes a soybean futures contract. Fiagro holdings have their own credit, liquidity and interest-rate exposures.|||A previsão central mantém o último fechamento. A cobertura futura da faixa empírica não foi validada. O relatório descreve um contrato futuro de soja. Os Fiagros têm exposições próprias a crédito, liquidez e juros.
+Upside considerations|||Fatores de alta
+Downside considerations|||Fatores de baixa
+Climate observations and report sources|||Observações climáticas e fontes do relatório
+Last climate observation|||Última observação climática
+days behind the report cutoff.|||dias de defasagem em relação ao corte do relatório.
+Report source ↗|||Fonte do relatório
+Archived daily report ·|||Relatório diário arquivado ·
+· Values remain tied to the displayed report cutoff.|||· Os valores correspondem ao corte exibido no relatório.
+No generated soybean report is available in the local forecast directory.|||Nenhum relatório de soja gerado está disponível na pasta local de previsões.
+AGRICULTURAL RESEARCH / SOYBEANS|||PESQUISA AGRÍCOLA / SOJA
+Source evidence|||Evidências das fontes
+Original sources. Traceable evidence. A clearer view of the market.|||Fontes originais, evidências rastreáveis e uma visão mais clara do mercado.
+Research coverage|||Cobertura da pesquisa
+Research archive|||Acervo de pesquisa
+Documents collected|||Documentos coletados
+Source coverage|||Cobertura de fontes
+Research feeds|||Fontes de pesquisa
+Available at cutoff|||Disponíveis no corte
+Eligible indexed documents|||Documentos indexados elegíveis
+Latest capture|||Última coleta
+Actual observation time|||Horário real da observação
+Research topic|||Tema da pesquisa
+US supply &amp; USDA|||Oferta dos EUA e USDA
+US supply & USDA|||Oferta dos EUA e USDA
+Brazil weather|||Clima no Brasil
+Argentina weather|||Clima na Argentina
+China demand|||Demanda da China
+Trade policy|||Política comercial
+BRL &amp; export basis|||Câmbio e prêmio de exportação
+BRL & export basis|||Câmbio e prêmio de exportação
+Biodiesel &amp; crush|||Biodiesel e esmagamento
+Biodiesel & crush|||Biodiesel e esmagamento
+Search the evidence|||Buscar evidências
+Stocks, export demand, weather…|||Estoques, exportações, clima…
+Find evidence|||Buscar evidências
+Historical &amp; replay controls|||Controles históricos e de reprodução
+Point-in-time research|||Pesquisa com corte temporal
+Historical cutoff · UTC|||Corte histórico · UTC
+Use latest|||Usar dados recentes
+Follow replay date|||Acompanhar data da reprodução
+Review only evidence available before your chosen cutoff.|||Consulte apenas evidências disponíveis antes do corte escolhido.
+Opening the research archive…|||Abrindo acervo de pesquisa…
+Export CSV|||Exportar CSV
+Ranked by relevance|||Ordenadas por relevância
+Sources and publication dates will appear here.|||Fontes e datas de publicação aparecerão aqui.
+RESEARCH BRIEF|||RESUMO DA PESQUISA
+Awaiting research|||Aguardando pesquisa
+A generated interpretation will appear when one is available for the selected topic and cutoff.|||Uma interpretação será exibida quando houver uma análise disponível para o tema e o corte selecionados.
+Interpretations are grounded in source evidence. Model confidence is not a calibrated probability.|||As interpretações se apoiam nas fontes. A confiança declarada pelo modelo não é uma probabilidade calibrada.
+The archive is checked every 30 seconds while this page is visible.|||O acervo é consultado a cada 30 segundos enquanto a página está visível.
+Evidence, timing &amp; interpretation|||Evidências, datas e interpretação
+Archived documents and source counts describe the full research bank. Eligible evidence uses a seven-day availability window ending at your cutoff. An old report collected today remains unavailable to earlier decisions. Publication dates, reference periods and capture times are shown separately.|||A contagem de documentos e fontes descreve o acervo completo. As evidências elegíveis usam uma janela de sete dias encerrada no corte. Um relatório antigo coletado hoje não fica disponível para decisões anteriores. Publicação, período de referência e coleta aparecem separadamente.
+Refresh checks stored research; it does not collect new reports or generate AI analyses. Historical reports provide research context. AI confidence is an uncalibrated model judgment, and predictive value remains unvalidated. Soybean fundamentals do not directly determine the price or credit risk of a Fiagro.|||Atualizar consulta pesquisas armazenadas; não coleta relatórios nem gera novas análises de IA. Os relatórios históricos oferecem contexto. A confiança da IA é um julgamento não calibrado, sem valor preditivo validado. Fundamentos da soja não determinam diretamente preço ou risco de crédito de um Fiagro.
+Following replay uses 00:00 UTC at the start of each selected day, before that session’s simulated close. Latest research is independent of the historical paper account.|||A reprodução usa 00:00 UTC no início do dia selecionado, antes do fechamento simulado. A pesquisa recente é independente da conta histórica simulada.
+This research panel needs JavaScript to query the archive.|||Este painel precisa de JavaScript para consultar o acervo.
+EVENTLINE / AGRICULTURAL RESEARCH|||SOJADOS / PESQUISA AGRÍCOLA
+EVENTLINE / AGRICULTURAL MARKETS|||SOJADOS / MERCADOS AGRÍCOLAS
+Research you can inspect.|||Pesquisa que você pode conferir.
+From the current futures contract to the evidence behind a strategy. Every result has a date, a sample and a clear definition.|||Do contrato futuro atual às evidências de cada estratégia. Todo resultado tem data, amostra e definição clara.
+Download evidence pack|||Baixar pacote de evidências
+Reports, results &amp; trade ledger · ZIP|||Relatórios, resultados e operações · ZIP
+Workspace scope|||Escopo da área de pesquisa
+Signal monitor|||Monitor de sinais
+3 daily rules|||3 regras diárias
+Named futures contract · 15s feed checks|||Contrato futuro identificado · consultas a cada 15 s
+Research universe|||Universo de pesquisa
+configurations|||configurações
+daily candidates +|||candidatos diários +
+swing rules|||regras swing
+Research data through|||Dados da pesquisa até
+28 Mar 2024|||28 mar 2024
+Current quotes carry their own timestamps|||Cotações atuais têm horários próprios
+Soybean workspace sections|||Seções da área de soja
+Strategy signals|||Sinais das estratégias
+Research lab|||Laboratório de pesquisa
+Archived daily report|||Relatório diário arquivado
+Fiagro paper account|||Conta simulada de Fiagros
+MARKET CONTEXT|||CONTEXTO DE MERCADO
+Price action &amp; source evidence|||Preços e evidências das fontes
+Provider observations and archived documents, each with its own observation time.|||Observações do provedor e documentos arquivados, cada um com seu horário de observação.
+READ THE EVIDENCE|||ANALISE AS EVIDÊNCIAS
+Three numbers. Three different meanings.|||Três números. Três significados distintos.
+Use the metric that matches the decision you are making.|||Use a métrica adequada à decisão que está tomando.
+DIRECTION|||DIREÇÃO
+Daily hit rate|||Assertividade diária
+Correct directional calls divided by scored active decisions. Entry at t+1 close, outcome at t+2 close. Before costs; flat prices count as misses.|||Acertos de direção divididos pelas decisões ativas avaliadas. Entrada no fechamento t+1 e resultado no fechamento t+2. Antes dos custos; preço sem variação conta como erro.
+ESTIMATE|||ESTIMATIVA
+Historical hit estimate|||Estimativa histórica de acerto
+Beta(1,1) smoothed success frequency for the same rule and side, requiring 30 realized same-side decisions. It is not a calibrated predictive probability.|||Frequência de sucesso suavizada por Beta(1,1), para a mesma regra e direção, exigindo 30 decisões realizadas do mesmo lado. Não é uma probabilidade preditiva calibrada.
+TRADE OUTCOME|||RESULTADO DA OPERAÇÃO
+Profitable closed trades|||Operações encerradas com lucro
+Completed swing trades with positive P&amp;L after entry, exit and roll costs. A high win rate can coexist with large losses; inspect profit factor and net expectancy.|||Operações swing com resultado positivo após custos de entrada, saída e rolagem. Uma taxa alta de vitórias pode coexistir com grandes perdas; confira fator de lucro e expectativa líquida.
+Validation, timing &amp; uncertainty|||Validação, datas e incerteza
+Research choices use 2016–2019. The 2020–March 2024 comparison has been inspected in earlier experiments and is retrospective. Wilson and 21-session block intervals do not correct for all accumulated trials. No model has been promoted from these experiments into a validated live forecast.|||As escolhas usam 2016–2019. A comparação de 2020 a março de 2024 já foi consultada e é retrospectiva. Intervalos de Wilson e em blocos de 21 pregões não corrigem todas as tentativas acumuladas. Nenhum modelo destes experimentos foi promovido a previsão operacional validada.
+Current-contract signal histories are scored chronologically. The trend ensemble needs 256 completed daily bars; carry needs 63 same-date curve observations. Missing history produces an unavailable estimate. Research accuracy is never substituted for current-contract accuracy.|||Os sinais do contrato atual são avaliados cronologicamente. O conjunto de tendência exige 256 barras diárias concluídas; o carry exige 63 observações simultâneas da curva. Histórico insuficiente gera estimativa indisponível. A acurácia da pesquisa não substitui a do contrato atual.
+One-minute provider observations and 15-second checks are not exchange tick streaming. Histories are cached for up to five minutes. Archived or stale observations remain explicitly dated.|||Observações de um minuto e consultas a cada 15 segundos não são transmissão de ticks da bolsa. O histórico fica em cache por até cinco minutos. Dados arquivados ou defasados continuam identificados por data.
+Costs, position sizing &amp; the RL paper|||Custos, dimensionamento e artigo de aprendizado por reforço
+Research uses US$100,000 initial capital, a US$10,000 annual risk budget, fractional futures and a 2× notional entry cap. Costs are 2 bps per side plus US$2.50 per contract side, including rolls and final liquidation. Annual P&amp;L is measured against initial capital without reinvestment. Margin, taxes and collateral interest are outside this simulation.|||A pesquisa usa capital inicial de US$ 100.000, orçamento de risco anual de US$ 10.000, futuros fracionários e limite financeiro de 2× na entrada. Custos: 2 pontos-base por lado mais US$ 2,50 por contrato/lado, incluindo rolagens e liquidação final. O resultado anual é medido sobre o capital inicial, sem reinvestimento. Margem, impostos e juros do colateral não entram na simulação.
+The added reinforcement-learning paper studies optimal execution of an existing order. The directional Q-bandit is a separate experiment, not a reproduction of the paper's DQN. Its Q values are not probabilities.|||O artigo de aprendizado por reforço estuda a execução ótima de uma ordem existente. O Q-bandit direcional é um experimento separado, não uma reprodução do DQN do artigo. Seus valores Q não são probabilidades.
+Soybean futures research and the BRL Fiagro paper account concern different instruments. The paper account uses historical B3 fund prices and does not execute soybean strategy signals.|||A pesquisa de futuros de soja e a conta simulada de Fiagros em reais tratam de instrumentos distintos. A conta usa preços históricos de fundos da B3 e não executa sinais das estratégias de soja.
+Eventline Research · Soybean workspace|||Sojados Pesquisa · Área de soja
+Back to workspace overview|||Voltar à visão geral
+Reference rules|||Regras de referência
+ML & Q-bandit|||Aprendizado de máquina e Q-bandit
+Regimes & memory|||Regimes e memória
+Classical rules|||Regras clássicas
+MEASURED RESULTS / RESEARCH ONLY|||RESULTADOS MEDIDOS / SOMENTE PESQUISA
+Strategy research lab|||Laboratório de estratégias
+Compare the result with its earlier validation. Inspect the sample before trusting the percentage.|||Compare o resultado com a validação anterior. Confira a amostra antes de confiar no percentual.
+60% daily target not confirmed|||Meta diária de 60% não confirmada
+Reference · futures carry|||Referência · carry de futuros
+Daily direction|||Direção diária
+correct calls|||previsões corretas
+Net Sharpe|||Sharpe líquido
+Max. drawdown|||Perda máxima acumulada
+Continuous-futures benchmark · not a current-contract probability|||Benchmark de futuros contínuos · não é probabilidade do contrato atual
+Round 2 selection · memory|||Seleção da rodada 2 · memória
+Coverage|||Cobertura
+Earlier validation|||Validação anterior
+Selected using 2016–2019 · 60% target not met|||Selecionado em 2016–2019 · meta de 60% não atingida
+Carry swing · post-hoc example|||Swing de carry · exemplo retrospectivo
+Closed trades|||Operações encerradas
+trades profitable after costs|||operações lucrativas após custos
+Validation profit factor|||Fator de lucro na validação
+Lost money in validation · not daily accuracy or a live probability|||Perdeu na validação · não é acurácia diária nem probabilidade atual
+Validation|||Validação
+Retrospective comparison|||Comparação retrospectiva
+Jan 2020–Mar 2024|||jan 2020–mar 2024
+Research history has been reused across experiments.|||O histórico foi reutilizado em outros experimentos.
+Research metric|||Métrica de pesquisa
+Closed swing trades|||Operações swing encerradas
+Find a strategy|||Buscar estratégia
+Carry, breakout, memory…|||Carry, rompimento, memória…
+Research family|||Família de pesquisa
+All families|||Todas as famílias
+strategy summaries ·|||resumos de estratégias ·
+threshold/filter candidates in the full download|||combinações de limiares e filtros no arquivo completo
+Download all daily candidates · CSV|||Baixar todos os candidatos diários · CSV
+Daily strategy comparison|||Comparação de estratégias diárias
+Daily directional research. Validation: 2016–2019. Comparison: 2020–March 2024. Returns and Sharpe include costs; directional accuracy is before costs.|||Pesquisa direcional diária. Validação: 2016–2019. Comparação: 2020–março de 2024. Retornos e Sharpe incluem custos; a acurácia direcional é medida antes dos custos.
+Strategy / selection|||Estratégia / seleção
+Validation hit rate|||Assertividade na validação
+Comparison hit rate|||Assertividade na comparação
+Correct / scored|||Acertos / avaliadas
+· threshold|||· limiar
+Round selection|||Seleção da rodada
+Reference rule|||Regra de referência
+Exploratory|||Exploratório
+No strategies match this search. Try a different name or choose all families.|||Nenhuma estratégia encontrada. Tente outro nome ou selecione todas as famílias.
+ML &amp; Q-bandit summaries use a fixed 50% confidence threshold. Regimes &amp; memory summaries use thresholds chosen for each model in earlier validation. Classical rules use their stated filters. “Round selection” identifies the single overall choice in each study, not a new selection from this table. — means no sample or no matching validation statistic.|||Os resumos de aprendizado de máquina e Q-bandit usam limiar fixo de 50%. Regimes e memória usam limiares escolhidos na validação anterior de cada modelo. As regras clássicas usam seus filtros declarados. “Seleção da rodada” indica a escolha geral de cada estudo, não uma seleção posterior desta tabela. — indica ausência de amostra ou de estatística correspondente.
+configurations · none passed earlier validation|||configurações · nenhuma aprovada na validação anterior
+Download swing comparison · CSV|||Baixar comparação swing · CSV
+Different metric: profitable closed trades after costs.|||Métrica distinta: operações encerradas com lucro após custos.
+The 66.5% example had an average win of US$|||O exemplo de 66,5% teve ganho médio de US$
+and an average loss of US$|||e perda média de US$
+. Its 95% block interval is|||. Seu intervalo de 95% em blocos é
+. Every configuration below lost money in the earlier validation.|||. Todas as configurações abaixo perderam dinheiro na validação anterior.
+Swing trade comparison|||Comparação de operações swing
+All eight swing configurations after costs. Validation: 2016–2019. Comparison: 2020–March 2024.|||Oito configurações swing após custos. Validação: 2016–2019. Comparação: 2020–março de 2024.
+Entry · target / stop|||Entrada · alvo / stop
+Validation win rate|||Taxa de vitórias na validação
+Validation Sharpe|||Sharpe na validação
+Comparison win rate|||Taxa de vitórias na comparação
+Profitable / closed|||Lucrativas / encerradas
+Comparison profit factor|||Fator de lucro na comparação
+Net expectancy / trade|||Expectativa líquida por operação
+trend following|||seguimento de tendência
+futures carry|||carry de futuros
+Futures carry|||Carry de futuros
+Trend following|||Seguimento de tendência
+Trend + carry|||Tendência + carry
+Daily close triggers · next-close execution|||Gatilhos no fechamento · execução no fechamento seguinte
+Failed validation|||Reprovada na validação
+No swing rules match this search.|||Nenhuma regra swing corresponde à busca.
+Targets and stops use volatility known at the decision. Triggers are observed at closes and execute at the following close. After 10 sessions, a time-exit signal executes one session later. Costs include entry, exit, rolls and final liquidation. No swing rule was promoted to the signal monitor.|||Alvos e stops usam a volatilidade conhecida na decisão. Gatilhos são observados no fechamento e executados no seguinte. Após dez pregões, a saída por tempo é executada um pregão depois. Custos incluem entrada, saída, rolagens e liquidação final. Nenhuma regra swing foi promovida ao monitor de sinais.
+What the reference rules earned|||Resultados das regras de referência
+Cumulative net P&amp;L / initial capital · same historical dates and risk budget|||Resultado líquido acumulado / capital inicial · mesmas datas e orçamento de risco
+Daily returns · CSV|||Retornos diários · CSV
+Visible benchmark series|||Séries de benchmark visíveis
+Measured net P&amp;L of three reference strategies, 2020–March 2024|||Resultado líquido medido de três estratégias de referência, 2020–março de 2024
+Futures carry, trend following and their combination on US$100,000 initial capital. Costs included; capital is not reinvested. A sample every five sessions connects actual recorded results. Exact daily values are available in the CSV.|||Carry de futuros, seguimento de tendência e combinação, sobre capital inicial de US$ 100.000. Custos incluídos, sem reinvestimento. O gráfico conecta resultados registrados a cada cinco pregões. Valores diários exatos disponíveis no CSV.
+Jan 2020|||jan 2020
+Mar 2024|||mar 2024
+Historical research only. US$100,000 initial capital, US$10,000 annual risk budget; 2 bps per side + US$2.50 per contract side. Chart samples every five sessions; the download contains every recorded day.|||Somente pesquisa histórica. Capital inicial de US$ 100.000, risco anual de US$ 10.000; 2 pontos-base por lado mais US$ 2,50 por contrato/lado. Gráfico a cada cinco pregões; o arquivo contém todos os dias registrados.
+Round 1 · ML, ensembles &amp; the execution paper|||Rodada 1 · aprendizado de máquina, conjuntos e artigo de execução
+Six model families × seven thresholds, 42 candidates. The earlier validation selected the contextual Q-bandit, which scored 51.7% across 892 decisions in the retrospective comparison. The original paper addresses optimal execution of an existing order; this directional Q-bandit is a separate experiment.|||Seis famílias de modelos e sete limiares: 42 candidatos. A validação anterior selecionou o Q-bandit contextual, com 51,7% em 892 decisões na comparação retrospectiva. O artigo original aborda execução ótima de uma ordem existente; o Q-bandit direcional é um experimento separado.
+Download round 1 report|||Baixar relatório da rodada 1
+Round 2 · regimes, recurrent memory &amp; meta-labeling|||Rodada 2 · regimes, memória recorrente e meta-rotulagem
+Multi-window boosting, three soft regime experts, 64 recurrent memory states, temporal stacking, a meta-label filter and unanimous expert agreement. Another 42 candidates. The earlier validation selected recurrent memory: 54.3% across 989 decisions, 94.0% coverage. It did not confirm 60%.|||Boosting em múltiplas janelas, três especialistas de regimes, 64 estados recorrentes, combinação temporal, meta-rotulagem e concordância unânime. Mais 42 candidatos. A validação selecionou memória recorrente: 54,3% em 989 decisões, cobertura de 94,0%. A meta de 60% não foi confirmada.
+Download round 2 report|||Baixar relatório da rodada 2
+Round 3 · 21 daily rules &amp; 8 swing configurations|||Rodada 3 · 21 regras diárias e 8 configurações swing
+Seasonality, Donchian breakouts, pullbacks and carry/trend agreement. The earlier validation selected the 120-session breakout: 52.9% across 714 decisions. The separate swing study found 66.5% profitable closed trades in a carry example, but this same rule lost money in earlier validation (59.6%, profit factor 0.78, net Sharpe −0.64). The example was highlighted after reviewing the results, not selected by validation.|||Sazonalidade, rompimentos de Donchian, recuos e concordância carry/tendência. A validação selecionou o rompimento de 120 pregões: 52,9% em 714 decisões. O estudo swing encontrou 66,5% de operações lucrativas em um exemplo de carry, mas a regra perdeu na validação anterior (59,6%, fator de lucro 0,78, Sharpe líquido −0,64). O exemplo foi destacado após examinar os resultados, não selecionado pela validação.
+Download round 3 report|||Baixar relatório da rodada 3
+Inspect all 191 carry trades · CSV|||Conferir as 191 operações de carry · CSV
+Original benchmark report|||Relatório original do benchmark
+Research data · JSON|||Dados da pesquisa · JSON
+Complete evidence pack · ZIP|||Pacote completo de evidências · ZIP
+All results are shown under their metric heading. Enable JavaScript to filter and switch views.|||Os resultados aparecem sob suas respectivas métricas. Ative o JavaScript para filtrar e alternar visões.
+CURRENT CONTRACT / DAILY DECISIONS|||CONTRATO ATUAL / DECISÕES DIÁRIAS
+Follow direction, measured hit rates and the history behind each estimate.|||Acompanhe a direção, a assertividade medida e o histórico de cada estimativa.
+Refresh signals|||Atualizar sinais
+Export signals CSV|||Exportar sinais CSV
+Observed contract|||Contrato observado
+Verifying both futures maturities…|||Verificando os dois vencimentos…
+Provider quote · ¢/bu|||Cotação do provedor · ¢/bu
+Waiting for a quote timestamp|||Aguardando horário da cotação
+Daily signal cutoff|||Corte do sinal diário
+Completed daily bars only|||Somente barras diárias concluídas
+Checking current contract history. Historical research is available below while the feed connects.|||Consultando o histórico do contrato atual. A pesquisa histórica abaixo permanece disponível durante a conexão.
+Waiting for feed|||Aguardando dados
+Checking completed observations and realized outcomes…|||Verificando observações concluídas e resultados realizados…
+What counts as a hit?|||O que conta como acerto?
+The signal predicts the move from the entry close to the following close. Entry waits one session after the decision. Flat signals are excluded; unchanged prices count as misses. Directional hit rates are measured before costs.|||O sinal prevê a variação entre o fechamento de entrada e o fechamento seguinte. A entrada ocorre um pregão após a decisão. Sinais neutros são excluídos; preço sem variação conta como erro. A assertividade direcional é medida antes dos custos.
+Reference benchmark · separate from the current contract|||Benchmark de referência · separado do contrato atual
+Archived continuous-futures research. Returns include costs and do not establish the probability of today's signal.|||Pesquisa arquivada de futuros contínuos. Os retornos incluem custos e não determinam a probabilidade do sinal de hoje.
+Reference benchmark|||Benchmark de referência
+Historical soybean strategy benchmark|||Benchmark histórico de estratégias de soja
+Directional hit rate|||Assertividade direcional
+Hits / decisions|||Acertos / decisões
+Annual P&amp;L / initial capital|||Resultado anual / capital inicial
+Checks every 15 seconds while this page is visible. Signals update with completed daily bars.|||Consultas a cada 15 segundos enquanto a página está visível. Os sinais usam barras diárias concluídas.
+Understand probability and sample size|||Entenda probabilidade e tamanho da amostra
+Enable JavaScript for current market data. The measured research below remains available.|||Ative o JavaScript para dados atuais. A pesquisa medida abaixo permanece disponível.

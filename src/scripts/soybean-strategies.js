@@ -23,7 +23,7 @@ function cards(data) {
    <p class="soy-strategy-formula">${esc(rules[row.id] || '')}</p>
    <span class="soy-strategy-metric-label">${archive ? 'Archived' : 'Historical'} hit estimate</span><strong class="soy-strategy-probability">${pct(p?.value)}</strong>
    <p class="soy-strategy-probability-note">${esc(estimateNote)}<br/>Not a calibrated forecast probability</p>
-   <div class="soy-strategy-accuracy"><span class="soy-strategy-metric-label">Directional hit rate</span><strong>${pct(accuracy.rate)}</strong></div>
+   <div class="soy-strategy-accuracy"><span class="soy-strategy-metric-label">Assertividade direcional</span><strong>${pct(accuracy.rate)}</strong></div>
    <p class="soy-strategy-sample">${accuracy.wins} hits / ${accuracy.n} scored sessions<br/>95% interval ${interval(accuracy.interval95)}</p>
    <p class="soy-strategy-period">${accuracy.firstOutcome ? esc(accuracy.firstOutcome + ' to ' + accuracy.lastOutcome) : 'No realized outcomes yet'}</p>
    ${row.reason ? `<p class="soy-strategy-reason">${esc(row.reason)}</p>` : ''}
@@ -66,7 +66,7 @@ async function refresh() {
   el('soy-strategy-notice').dataset.caution = 'true';
   el('soy-strategy-export').disabled = true;
   if (last) for (const badge of root.querySelectorAll('.soy-strategy-signal')) badge.textContent = 'Last received · ' + (['archive', 'stale'].includes(last.mode) ? 'Archived · ' : '') + ({ long: 'Long', short: 'Short', flat: 'No position', unavailable: 'Unavailable' }[badge.dataset.signal] || 'Unavailable');
-  else el('soy-strategy-cards').innerHTML = ['Trend following', 'Futures carry', 'Trend + carry'].map(label => `<article class="soy-strategy-card"><h3>${label}</h3><p class="soy-strategy-reason">Current signal unavailable.</p><p class="soy-strategy-muted">The dated benchmark and historical hit rates remain visible below.</p></article>`).join('');
+  else el('soy-strategy-cards').innerHTML = ["Seguimento de tendência", "Carry de futuros", "Tendência + carry"].map(label => `<article class="soy-strategy-card"><h3>${label}</h3><p class="soy-strategy-reason">Current signal unavailable.</p><p class="soy-strategy-muted">The dated benchmark and historical hit rates remain visible below.</p></article>`).join('');
   el('soy-strategy-cards').setAttribute('aria-busy', 'false');
  } finally { busy = false; el('soy-strategy-refresh').disabled = false; }
 }

@@ -33,7 +33,7 @@ function renderFilings(filings) {
 }
 function renderEvents(events) {
  if (!events.length)return '<p class="note">No matching IPE disclosures in this archive.</p>';
- return table(['Filed','Reference date','Topic','Document','Subject','Source'],events.map(
+ return table(['Filed',"Referência date",'Topic','Document','Subject',"Fonte"],events.map(
   ([filed,date,tags,category,type,species,subject,url])=>[text(filed),text(date),text(tags.join(' / ')),text([category,type,species].filter(Boolean).join(' · ')),text(subject||'—'),official(url)]
  ));
 }

@@ -3,24 +3,24 @@ import MarketWorkspace from '../components/MarketWorkspace.astro';
 import '../styles/strategy-lab.css';
 ---
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Strategy Lab · Eventline</title></head>
+<html lang="pt-BR">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Laboratório de estratégias · Sojados</title></head>
 <body>
 <MarketWorkspace section="strategy">
  <main id="content" class="strategy-lab">
   <div class="context-bar">PAPER TRADING / STRATEGY LAB</div>
   <div class="lab-heading">
-   <div><h1>Strategy Lab</h1><p>Replay the market and watch your strategy trade.</p></div>
-   <a class="badge" href="/terminal">Trading Terminal ↗</a>
+   <div><h1>Laboratório de estratégias</h1><p>Replay the market and watch your strategy trade.</p></div>
+   <a class="badge" href="/terminal">Terminal de negociação ↗</a>
   </div>
   <div class="lab-grid">
    <section class="panel lab-chart" aria-label="Market and replay">
-    <div class="lab-chart-top"><div><strong id="lab-symbol">BTC-USD</strong><span id="lab-feed">Connecting to Coinbase…</span></div><strong id="lab-quote">—</strong></div>
+    <div class="lab-chart-top"><div><strong id="lab-symbol">BTC-USD</strong><span id="lab-feed">Conectando to Coinbase…</span></div><strong id="lab-quote">—</strong></div>
     <div class="lab-chart-meta"><span id="lab-source">Loading historical candles…</span><span id="lab-candle"></span></div>
     <div class="lab-canvas"><canvas id="lab-price" role="img" aria-label="Price candles with buy and sell markers"></canvas></div>
-    <div class="lab-legend"><span class="lab-buy">▲ Buy</span><span class="lab-sell">▼ Sell</span><span id="lab-mode">Historical price chart</span></div>
+    <div class="lab-legend"><span class="lab-buy">▲ Comprar</span><span class="lab-sell">▼ Vender</span><span id="lab-mode">Historical price chart</span></div>
     <div class="lab-controls">
-     <button id="lab-play" type="button" disabled>Play</button><button id="lab-step" type="button" disabled>Step</button>
+     <button id="lab-play" type="button" disabled>Reproduzir</button><button id="lab-step" type="button" disabled>Step</button>
      <input id="lab-seek" type="range" min="0" max="0" value="0" aria-label="Replay candle" disabled />
      <label>Speed <select id="lab-speed"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select></label>
      <button id="lab-live-chart" type="button" aria-pressed="false">Live BTC</button>
@@ -49,7 +49,7 @@ STRATEGY_LAB_ENABLED=1 npm run dev</pre>
     <div class="lab-metrics" id="lab-metrics"></div>
     <div class="lab-equity"><h2>Portfolio equity</h2><canvas id="lab-equity" role="img" aria-label="Portfolio value over the replay"></canvas></div>
     <div class="lab-actions"><h2>Simulated fills</h2><button id="equity-export" type="button">Equity CSV ↓</button><button id="fills-export" type="button">Fills CSV ↓</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Side</th><th>Price</th><th>Quantity</th><th>Fee</th></tr></thead><tbody id="lab-fills"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Lado</th><th>Price</th><th>Quantity</th><th>Fee</th></tr></thead><tbody id="lab-fills"></tbody></table></div>
    </section>
   </div>
   <p class="lab-method">Replay uses closed candles and executes at the next open with a 0.10% fee. Live BTC tracks Coinbase trades as they arrive.</p>

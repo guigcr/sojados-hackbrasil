@@ -45,7 +45,7 @@ async function load(){
 input.oninput=draw;
 refresh.onclick=load;
 csv.onclick=()=>downloadCsv('eventline-polymarket',[
- ['Question','Outcome','Price','24h volume','End date','Source updated','Retrieved','URL'],
+ ['Question',"Resultado",'Price',"Volume em 24 h",'End date',"Fonte updated",'Retrieved','URL'],
  ...filtered().flatMap(row=>row.outcomes.map((label,i)=>[row.question,label,row.prices[i],row.volume24h,row.endDate,row.updatedAt,fetchedAt,row.url])),
 ]);
 synchronizeMarketRefresh(load);

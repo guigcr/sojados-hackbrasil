@@ -26,7 +26,7 @@ function cellValue(cell, header) {
   else node.remove();
  });
  const value=copy.textContent.trim().replace(/\s+/g,' ').replace(/\s+↕$/,'');
- if (header==='Source' && copy.querySelector('a[href]')) return copy.querySelector('a[href]').href;
+ if (header==="Fonte" && copy.querySelector('a[href]')) return copy.querySelector('a[href]').href;
  if (value==='—') return '';
  // Only normalize numeric columns. Identifiers such as CNPJ stay strings.
  if (/^(open|high|low|close)$|price|rate|yield|volume|return|change|amount|net assets|allocation|market value|subscriptions|redemptions|NAV|strike|settlement|delta|gamma|vega|theta|rho|\bPU\b|open interest|trades|\bIV\b/i.test(header)) {

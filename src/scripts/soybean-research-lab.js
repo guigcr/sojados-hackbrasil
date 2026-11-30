@@ -21,8 +21,8 @@ export function initResearchLab(root) {
    row.hidden = !matchesResearchRow({search: row.dataset.search}, search.value);
    if (!row.hidden) swingCount++;
   }
-  get('soy-lab-count').textContent = `${dailyCount} of ${daily.length} strategy summaries · all 105 candidates available in the CSV`;
-  get('soy-lab-swing-count').textContent = `${swingCount} of ${swing.length} configurations · none passed earlier validation`;
+  get('soy-lab-count').textContent = `${dailyCount} of ${daily.length} resumos de estratégias · all 105 candidates available in the CSV`;
+  get('soy-lab-swing-count').textContent = `${swingCount} of ${swing.length} configurações · nenhuma aprovada na validação anterior`;
   get('soy-lab-daily-empty').hidden = dailyCount !== 0;
   get('soy-lab-swing-empty').hidden = swingCount !== 0;
  }

@@ -7,34 +7,34 @@ import '../styles/markets.css';
 interface Props { section: 'stocks' | 'fiagro' | 'soybeans' | 'strategies' | 'strategy' | 'crypto' | 'ipos' | 'brazil' | 'predictions' }
 const { section } = Astro.props;
 const brazilSections = [
-  ['/fixed-income', 'Fixed income'],
-  ['/derivatives', 'Futures & options'],
-  ['/funds', 'Funds & private credit'],
-  ['/fundamentals', 'Company fundamentals'],
+  ['/fixed-income', "Renda fixa"],
+  ['/derivatives', "Futuros e opções"],
+  ['/funds', "Fundos e crédito privado"],
+  ['/fundamentals', "Fundamentos das empresas"],
 ];
 ---
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content">Ir para o conteúdo</a>
 <header class="workspace-header">
-  <a class="brand" href="/">eventline<span>RESEARCH</span></a>
+  <a class="brand" href="/">Sojados<span>PESQUISA</span></a>
   <slot name="header" />
-  <nav class="workspace-switch" aria-label="Market workspace">
-    <a href="/markets" aria-current={section === 'stocks' ? 'page' : undefined}>Stocks</a>
-    <a href="/predictions" aria-current={section === 'predictions' ? 'page' : undefined}>Predictions</a>
-    <a href="/soybeans" aria-current={section === 'soybeans' ? 'page' : undefined}>Soybeans</a>
+  <nav class="workspace-switch" aria-label="Área de mercados">
+    <a href="/markets" aria-current={section === 'stocks' ? 'page' : undefined}>Ações</a>
+    <a href="/predictions" aria-current={section === 'predictions' ? 'page' : undefined}>Previsões</a>
+    <a href="/soybeans" aria-current={section === 'soybeans' ? 'page' : undefined}>Soja</a>
     <a href="/ipos" aria-current={section === 'ipos' ? 'page' : undefined}>IPOs</a>
-    <a href="/terminal" aria-current={section === 'crypto' ? 'page' : undefined}>Crypto</a>
+    <a href="/terminal" aria-current={section === 'crypto' ? 'page' : undefined}>Cripto</a>
   </nav>
 </header>
 <div class="app-shell">
   <aside class="sidebar">
-    <p class="nav-label">WORKSPACE</p>
-    <nav aria-label="Research navigation"><a href="/markets?view=overview" data-view="overview"><span>◫</span> Market overview</a><a href="/markets?view=trending" data-view="trending"><span>↗</span> Trending</a><a href="/markets?view=screener" data-view="screener"><span>≡</span> Stock screener</a><a href="/brazil" aria-current={section === "brazil" ? "page" : undefined} class:list={[{active: section === "brazil"}]}><span>◉</span> Brazil · B3</a><a href="/markets?view=sectors" data-view="sectors"><span>▦</span> Sectors & industries</a><a href="/markets?view=compare" data-view="compare"><span>⇄</span> Compare stocks</a><a href="/markets?view=watchlist" data-view="watchlist"><span>☆</span> My watchlist {(section === "stocks" || section === "brazil") && <b id="watch-count">0</b>}</a><a href="/ipos" class:list={[{active: section === "ipos"}]} aria-current={section === "ipos" ? "page" : undefined}><span>↥</span> IPOs</a><a href="/terminal" class:list={[{active: section === "crypto"}]} aria-current={section === "crypto" ? "page" : undefined}><span>◇</span> Crypto terminal</a></nav>
-    <nav aria-label="Brazil research">
+    <p class="nav-label">ÁREA DE TRABALHO</p>
+    <nav aria-label="Navegação de pesquisa"><a href="/markets?view=overview" data-view="overview"><span>◫</span> Visão geral do mercado</a><a href="/markets?view=trending" data-view="trending"><span>↗</span> Em alta</a><a href="/markets?view=screener" data-view="screener"><span>≡</span> Filtro de ações</a><a href="/brazil" aria-current={section === "brazil" ? "page" : undefined} class:list={[{active: section === "brazil"}]}><span>◉</span> Brasil · B3</a><a href="/markets?view=sectors" data-view="sectors"><span>▦</span> Setores e indústrias</a><a href="/markets?view=compare" data-view="compare"><span>⇄</span> Comparar ações</a><a href="/markets?view=watchlist" data-view="watchlist"><span>☆</span> Minha lista de acompanhamento {(section === "stocks" || section === "brazil") && <b id="watch-count">0</b>}</a><a href="/ipos" class:list={[{active: section === "ipos"}]} aria-current={section === "ipos" ? "page" : undefined}><span>↥</span> IPOs</a><a href="/terminal" class:list={[{active: section === "crypto"}]} aria-current={section === "crypto" ? "page" : undefined}><span>◇</span> Cripto terminal</a></nav>
+    <nav aria-label="Pesquisa do Brasil">
       {brazilSections.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.replace(/\/$/, '') === href ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <nav aria-label="Prediction research"><a href="/soybeans" aria-current={section === 'soybeans' ? 'page' : undefined}>Soybean intelligence</a><a href="/fiagro-signals">Fiagro prediction tape</a><a href="/predictions" aria-current={section === 'predictions' ? 'page' : undefined}>Prediction markets</a></nav>
-    <nav aria-label="Strategy tools"><a href="/fiagro-terminal" aria-current={section === 'fiagro' ? 'page' : undefined}><span>↗</span> Fiagro Paper Trading</a><a href="/strategies/pairs-trading" aria-current={section === 'strategies' ? 'page' : undefined}><span>⇄</span> Trading Strategies</a><a href="/strategy-lab" class:list={[{active: section === 'strategy'}]} aria-current={section === 'strategy' ? 'page' : undefined}><span>↗</span> Strategy Lab</a></nav>
-    <div class="sidebar-note"><a href="/">About Eventline ↗</a></div>
+    <nav aria-label="Pesquisa de previsões"><a href="/soybeans" aria-current={section === 'soybeans' ? 'page' : undefined}>Inteligência da soja</a><a href="/fiagro-signals">Linha do tempo dos Fiagros</a><a href="/predictions" aria-current={section === 'predictions' ? 'page' : undefined}>Mercados preditivos</a></nav>
+    <nav aria-label="Ferramentas de estratégias"><a href="/fiagro-terminal" aria-current={section === 'fiagro' ? 'page' : undefined}><span>↗</span> Simulador de Fiagros</a><a href="/strategies/pairs-trading" aria-current={section === 'strategies' ? 'page' : undefined}><span>⇄</span> Estratégias de negociação</a><a href="/strategy-lab" class:list={[{active: section === 'strategy'}]} aria-current={section === 'strategy' ? 'page' : undefined}><span>↗</span> Laboratório de estratégias</a></nav>
+    <div class="sidebar-note"><a href="/">Sobre o Sojados</a></div>
   </aside>
   <slot />
 </div>

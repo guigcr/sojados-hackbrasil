@@ -55,7 +55,7 @@ function draw(canvas, points, candles=false, fills=[], currency=snapshot?.curren
    ctx.fillRect(center-size/2,Math.min(y(bar.open),y(bar.close)),size,Math.max(1,Math.abs(y(bar.open)-y(bar.close))));
    const fill=byDate.get(bar.date);
    if(fill){
-    const buy=fill.side==='Buy', marker=y(fill.price)+(buy?10:-8);
+    const buy=fill.side==="Comprar", marker=y(fill.price)+(buy?10:-8);
     ctx.fillStyle=buy?'#046649':'#a73137';
     ctx.beginPath();ctx.moveTo(center,marker+(buy?-5:5));ctx.lineTo(center-5,marker+(buy?4:-4));ctx.lineTo(center+5,marker+(buy?4:-4));ctx.closePath();ctx.fill();
    }
@@ -104,7 +104,7 @@ function update(){
 }
 
 function pause(){
- clearTimeout(timer);timer=undefined;play.textContent='Play';
+ clearTimeout(timer);timer=undefined;play.textContent="Reproduzir";
 }
 function showLive(active){
  pause();
@@ -134,7 +134,7 @@ function move(to){
 function toggle(){
  if(timer){pause();return;}
  if(index===snapshot.bars.length-1)move(0);
- play.textContent='Pause';
+ play.textContent="Pausar";
  const tick=()=>{
   move(index+1);
   if(index===snapshot.bars.length-1){pause();return;}
@@ -158,7 +158,7 @@ function liveStatus(text,live=false){
 function connect(){
  disconnect();
  if(market.value!=='BTC-USD')return;
- liveStatus('Connecting to Coinbase…');
+ liveStatus("Conectando to Coinbase…");
  const ws=new WebSocket('wss://ws-feed.exchange.coinbase.com');
  socket=ws;
  const deadline=setTimeout(()=>ws.close(),10000);
@@ -234,7 +234,7 @@ async function preview(){
 }
 
 el('equity-export').onclick=()=>downloadCsv(report.symbol+'-equity',[['Time','Equity', 'Currency'],...report.equity.map(p=>[p.date,p.value,report.currency])]);
-el('fills-export').onclick=()=>downloadCsv(report.symbol+'-fills',[['Time','Side','Price','Quantity','Fee','Currency'],...report.trades.map(t=>[t.date,t.side,t.price,t.quantity,t.fee,report.currency])]);
+el('fills-export').onclick=()=>downloadCsv(report.symbol+'-fills',[['Time',"Lado",'Price','Quantity','Fee','Currency'],...report.trades.map(t=>[t.date,t.side,t.price,t.quantity,t.fee,report.currency])]);
 form.onsubmit=async event=>{
  event.preventDefault();
  if(run.disabled)return;

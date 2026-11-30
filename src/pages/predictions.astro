@@ -2,25 +2,25 @@
 import MarketWorkspace from '../components/MarketWorkspace.astro';
 ---
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Prediction Markets · Eventline</title></head>
+<html lang="pt-BR">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Mercados preditivos · Sojados</title></head>
 <body>
 <MarketWorkspace section="predictions">
 <main id="content">
-  <div class="context-bar">MARKETS / PREDICTIONS</div>
-  <div class="heading"><div><h1>Prediction Markets</h1><p class="subtitle">Explore Polymarket contracts, inspect pricing and compare outcomes.</p></div></div>
-  <nav class="workspace-switch prediction-tabs" aria-label="Prediction topics">
-    <a href="?topic=all">Overview</a><a href="?topic=bitcoin">Bitcoin</a><a href="?topic=politics">Politics</a><a href="?topic=commodities">Commodities</a><a href="?topic=soybeans">Soybeans</a>
+  <div class="context-bar">MERCADOS / PREVISÕES</div>
+  <div class="heading"><div><h1>Mercados preditivos</h1><p class="subtitle">Explore contratos do Polymarket, analise preços e compare resultados.</p></div></div>
+  <nav class="workspace-switch prediction-tabs" aria-label="Temas preditivos">
+    <a href="?topic=all">Visão geral</a><a href="?topic=bitcoin">Bitcoin</a><a href="?topic=politics">Política</a><a href="?topic=commodities">Commodities</a><a href="?topic=soybeans">Soja</a>
   </nav>
   <section class="panel">
-    <div class="filters"><label>Search contracts<input type="search" id="pm-search" placeholder="Market question…"></label>
-      <label>Sort by<select id="pm-order"><option value="volume24h">24h volume</option><option value="volumeTotal">Total volume</option><option value="change24h">24h move</option><option value="liquidity">Liquidity</option></select></label>
-      <button id="pm-refresh" type="button">Refresh</button><button id="pm-export" type="button" disabled>Download CSV</button>
+    <div class="filters"><label>Buscar contratos<input type="search" id="pm-search" placeholder="Pergunta do mercado…"></label>
+      <label>Ordenar por<select id="pm-order"><option value="volume24h">Volume em 24 h</option><option value="volumeTotal">Volume total</option><option value="change24h">Variação em 24 h</option><option value="liquidity">Liquidez</option></select></label>
+      <button id="pm-refresh" type="button">Atualizar</button><button id="pm-export" type="button" disabled>Baixar CSV</button>
     </div>
-    <p class="note" id="pm-status" role="status">Loading Polymarket data…</p>
+    <p class="note" id="pm-status" role="status">Carregando dados do Polymarket…</p>
     <div id="pm-results"></div>
   </section>
-  <section class="panel" id="pm-detail" aria-label="Contract analysis"><p class="note">Select a contract to inspect outcomes and source data.</p></section>
+  <section class="panel" id="pm-detail" aria-label="Análise do contrato"><p class="note">Selecione um contrato para analisar resultados e dados da fonte.</p></section>
 </main>
 </MarketWorkspace>
 <script>import '../scripts/prediction-research.js';</script>

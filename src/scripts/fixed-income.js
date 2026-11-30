@@ -13,14 +13,14 @@ function table(headers,rows) {
 }
 
 function renderTreasury({asOf,rows}) {
- message.textContent='Source date: '+asOf+' · Daily morning reference · Tesouro Transparente';
- content.innerHTML='<section class="panel"><div class="panel-top"><h2>Treasury Direct</h2><label>Bond type <select id="bond-family"><option value="">All types</option></select></label></div><div id="bond-table"></div></section><p class="muted">Selic rates show the spread above Selic. IPCA+ rates show the real yield above inflation. Unit prices are in BRL.</p><p><a class="up" href="https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto">Official Treasury dataset ↗</a></p>';
+ message.textContent="Fonte date: "+asOf+' · Daily morning reference · Tesouro Transparente';
+ content.innerHTML="<section class=\"panel\"><div class=\"panel-top\"><h2>Tesouro Direto</h2><label>Bond type <select id=\"bond-family\"><option value=\"\">All types</option></select></label></div><div id=\"bond-table\"></div></section><p class=\"muted\">Selic rates show the spread above Selic. IPCA+ rates show the real yield above inflation. Unit prices are in BRL.</p><p><a class=\"up\" href=\"https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto\">Official Treasury dataset ↗</a></p>";
  const filter = document.querySelector('#bond-family');
  for (const code of new Set(rows.map(row=>row.code))) filter.add(new Option(code,code));
  const draw = ()=>{
   const money = value => Number.isFinite(value) ? brl.format(value) : '—';
   document.querySelector('#bond-table').innerHTML=table(
-   ['Bond','Code','Maturity','Buy rate','Sell rate','Buy PU','Sell PU'],
+   ['Bond','Code','Maturity',"Comprar rate","Vender rate","Comprar PU","Vender PU"],
    rows.filter(row=>!filter.value||row.code===filter.value).map(row=>[row.name,row.code,row.maturity,rate(row.buyRate),rate(row.sellRate),money(row.buyPrice),money(row.sellPrice)])
   );
  };
@@ -57,7 +57,7 @@ async function load() {
   data=await response.json();
  } catch {
   const response=await fetch('/fixed-income/'+view+'.json');
-  if(!response.ok) throw new Error('Reference snapshot unavailable');
+  if(!response.ok) throw new Error("Referência snapshot unavailable");
   data=await response.json();
  }
  const snapshot = JSON.stringify(data);
@@ -78,7 +78,7 @@ async function refresh() {
   await load();
   check.textContent='Last check: '+new Date().toLocaleTimeString()+' · Publication dates are shown above.';
  } catch {
-  check.textContent='Reference data unavailable. Retrying on the next refresh.';
+  check.textContent="Referência data unavailable. Retrying on the next refresh.";
  } finally { refreshing=false; }
 }
 synchronizeMarketRefresh(refresh);

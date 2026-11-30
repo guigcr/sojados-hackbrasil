@@ -12,7 +12,7 @@ function table(headers,rows) {
  return '<div class="table-wrap"><table><thead>'+row(headers,'th')+'</thead><tbody>'+rows.map(cells=>row(cells,'td')).join('')+'</tbody></table></div>';
 }
 
-const products = {DI1:'One-day interbank rate',IND:'Ibovespa',WIN:'Mini Ibovespa',DOL:'US dollar',WDO:'Mini US dollar',BGI:'Live cattle',CCM:'Corn',ICF:'Arabica coffee'};
+const products = {DI1:'One-day interbank rate',IND:'Ibovespa',WIN:'Mini Ibovespa',DOL:'US dollar',WDO:'Mini US dollar',BGI:'Live cattle',CCM:"Milho",ICF:'Arabica coffee'};
 function numeric(value) {
  let text=String(value??'').trim();
  if (!text) return null;
@@ -39,9 +39,9 @@ function parseFutures(text) {
  });
 }
 function futures() {
- content.innerHTML=`<div class="panel-top"><h2>Futures settlement</h2><label>Product <select id="future-product"><option value="">All products</option>${Object.entries(products).map(([code,name])=>`<option value="${code}">${code} · ${name}</option>`).join('')}</select></label></div>
+ content.innerHTML=`<div class="panel-top"><h2>Futuros settlement</h2><label>Product <select id="future-product"><option value="">All products</option>${Object.entries(products).map(([code,name])=>`<option value="${code}">${code} · ${name}</option>`).join('')}</select></label></div>
  <div class="filters"><label>B3 daily bulletin <input type="file" id="future-file" accept=".csv,text/csv"></label></div>
- <p class="note">Download the BVBG.187 Simplified Derivatives Price Report from <a class="up" href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/boletins-diarios/pesquisa-por-pregao/pesquisa-por-pregao/" target="_blank" rel="noopener noreferrer">B3 ↗</a>, extract its CSV and select it here. The file stays in your browser.</p><div id="future-data"></div>`;
+ <p class="note">Download the BVBG.187 Simplified Derivativos Price Report from <a class="up" href="https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/boletins-diarios/pesquisa-por-pregao/pesquisa-por-pregao/" target="_blank" rel="noopener noreferrer">B3 ↗</a>, extract its CSV and select it here. The file stays in your browser.</p><div id="future-data"></div>`;
  const picker=document.querySelector('#future-file');
  const select=document.querySelector('#future-product');
  const output=document.querySelector('#future-data');
@@ -131,13 +131,7 @@ async function options() {
  if(!response.ok)throw new Error('B3 options snapshot unavailable.');
  const {date,rows}=await response.json();
  pageStatus.textContent='B3 COTAHIST · Session '+iso(date)+' · Last traded premiums';
- content.innerHTML=`<div class="panel-top"><h2>Options chain</h2></div>
- <div class="filters"><label>Underlying or option <input type="search" id="option-search" value="PETR4"></label>
- <label>Type <select id="option-side"><option value="">Calls & puts</option><option>Call</option><option>Put</option></select></label>
- <label>Expiry <select id="option-expiry"><option value="">All expiries</option></select></label>
- <label>Annual model rate (%) <input id="option-rate" type="number" step="0.1" placeholder="Enter rate"></label></div>
- <p class="note">Black–Scholes estimates use same-session spot closes, calendar days / 365, continuous compounding and zero dividends. American exercise and dividend effects are omitted. Vega and rho are per percentage point. Theta is per calendar day. A dash indicates missing inputs or a premium outside model bounds.</p>
- <div id="option-data"></div><div class="table-foot"><span id="option-count"></span><button id="option-export">Download all filtered CSV</button><button id="option-prev">Previous</button><button id="option-next">Next</button></div>`;
+ content.innerHTML="<div class=\"panel-top\"><h2>Opções chain</h2></div>\n <div class=\"filters\"><label>Underlying or option <input type=\"search\" id=\"option-search\" value=\"PETR4\"></label>\n <label>Type <select id=\"option-side\"><option value=\"\">Calls & puts</option><option>Call</option><option>Put</option></select></label>\n <label>Expiry <select id=\"option-expiry\"><option value=\"\">All expiries</option></select></label>\n <label>Annual model rate (%) <input id=\"option-rate\" type=\"number\" step=\"0.1\" placeholder=\"Enter rate\"></label></div>\n <p class=\"note\">Black–Scholes estimates use same-session spot closes, calendar days / 365, continuous compounding and zero dividends. American exercise and dividend effects are omitted. Vega and rho are per percentage point. Theta is per calendar day. A dash indicates missing inputs or a premium outside model bounds.</p>\n <div id=\"option-data\"></div><div class=\"table-foot\"><span id=\"option-count\"></span><button id=\"option-export\">Download all filtered CSV</button><button id=\"option-prev\">Previous</button><button id=\"option-next\">Next</button></div>";
  const search=document.querySelector('#option-search'), side=document.querySelector('#option-side');
  const expiry=document.querySelector('#option-expiry'), annualRate=document.querySelector('#option-rate');
  const previous=document.querySelector('#option-prev'), next=document.querySelector('#option-next');
@@ -164,7 +158,7 @@ async function options() {
   const exporter=document.querySelector('#option-export');
   exporter.disabled=!filtered.length;
   exporter.onclick=()=>downloadCsv('eventline-b3-options-'+iso(date),[
-   ['Session',...headers,'Model rate (%)'],...filtered.map(row=>[iso(date),...values(row),Number.isFinite(r)?r*100:null]),
+   ['Session',...headers,"Modelo rate (%)"],...filtered.map(row=>[iso(date),...values(row),Number.isFinite(r)?r*100:null]),
   ]);
   document.querySelector('#option-count').textContent=filtered.length?offset+1+'–'+(offset+shown.length)+' of '+filtered.length:'0 options';
   previous.disabled=!offset;next.disabled=offset+40>=filtered.length;

@@ -23,7 +23,7 @@ function draw(){
  const points=data?.points||[];
  if(!points.length){
   ctx.font='12px system-ui';ctx.fillStyle='#81988e';
-  ctx.fillText('Intraday observations unavailable.',14,100);
+  ctx.fillText("Intradiário observations unavailable.",14,100);
   ctx.fillText('The dated daily analysis is shown below.',14,123);return;
  }
  const values=points.map(p=>p.close),min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.15||1;
@@ -68,7 +68,7 @@ async function refresh(){
   }
   if(!outlook){el('pulse-tendency').textContent='Insufficient minute data';el('pulse-tendency').dataset.direction='mixed';}
   el('pulse-outlook-meta').textContent=outlook
-   ? outlook.horizon+' · '+outlook.observations+' recent comparable returns · Model observation '+stamp(outlook.cutoff)+' · Mean-return projection '+number(outlook.expectedPrice)+' ¢/bu'
+   ? outlook.horizon+' · '+outlook.observations+" recent comparable returns · Modelo observation "+stamp(outlook.cutoff)+' · Mean-return projection '+number(outlook.expectedPrice)+' ¢/bu'
    : 'The feed has insufficient minute observations. Daily-model estimates remain available below.';
   el('pulse-analysis').textContent=(data.warning?data.warning+' ':'')+
    'Daily model cutoff '+data.analysis.cutoff.slice(0,10)+' · '+data.analysis.observations+' closes'+

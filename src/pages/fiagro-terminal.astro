@@ -7,32 +7,32 @@ import brazil from '../data/brazil-stocks.json';
 import '../styles/fiagro-terminal.css';
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Fiagro Paper Trading · Eventline</title><meta name="description" content="Practice trading Brazilian agribusiness funds with daily historical replay, a BRL paper account and agricultural research." /><link rel="icon" href="/favicon.svg" /></head>
+<html lang="pt-BR"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Simulador de Fiagros · Sojados</title><meta name="description" content="Practice trading Brazilian agribusiness funds with daily historical replay, a BRL paper account and agricultural research." /><link rel="icon" href="/favicon.svg" /></head>
 <body><MarketWorkspace section="fiagro">
 <main id="content" class="fiagro-terminal">
  <section id="fiagro-paper" aria-labelledby="fiagro-title">
- <div class="context-bar">BRAZIL / FIAGRO / PAPER TRADING</div>
- <div class="ft-heading"><div><p class="ft-eyebrow">AGRIBUSINESS DESK</p><h1 id="fiagro-title">Fiagro terminal</h1><p class="ft-muted">Explore funds. Practice execution. Follow the agricultural outlook.</p></div><div class="ft-heading-links"><a href="/fiagro-signals">Prediction timeline &amp; news</a><a href="#soybean-intelligence">Open soybean intelligence</a><a href="/brazil?asset=fiagro">Research all Fiagros</a></div></div>
- <div class="ft-replay"><div><strong>Historical daily replay</strong><span id="ft-date">Loading B3 history…</span></div><div class="ft-buttons"><button id="ft-play" disabled>Play</button><button id="ft-next" disabled>Next session →</button><button id="ft-export" disabled>Export trades ↓</button><button id="ft-reset" disabled>Reset account</button></div></div>
- <p class="ft-muted" id="ft-status" role="status">Loading the fund directory…</p>
+ <div class="context-bar">BRASIL / FIAGRO / SIMULAÇÃO</div>
+ <div class="ft-heading"><div><p class="ft-eyebrow">MESA DO AGRONEGÓCIO</p><h1 id="fiagro-title">Terminal de Fiagros</h1><p class="ft-muted">Explore fundos, pratique a execução e acompanhe o cenário agrícola.</p></div><div class="ft-heading-links"><a href="/fiagro-signals">Previsões ao longo do tempo e notícias</a><a href="#soybean-intelligence">Abrir inteligência da soja</a><a href="/brazil?asset=fiagro">Pesquisar todos os Fiagros</a></div></div>
+ <div class="ft-replay"><div><strong>Reprodução histórica diária</strong><span id="ft-date">Carregando histórico da B3…</span></div><div class="ft-buttons"><button id="ft-play" disabled>Reproduzir</button><button id="ft-next" disabled>Próximo pregão</button><button id="ft-export" disabled>Exportar operações</button><button id="ft-reset" disabled>Reiniciar conta</button></div></div>
+ <p class="ft-muted" id="ft-status" role="status">Carregando catálogo de fundos…</p>
  <div class="ft-account" id="ft-account"></div>
  <div class="ft-grid">
-  <aside class="ft-panel ft-universe"><div class="ft-panel-title"><h2>Funds</h2><span id="ft-count"></span></div><label class="ft-search">Find a fund<input id="ft-search" type="search" placeholder="Ticker or name" /></label><div id="ft-funds" class="ft-funds"></div></aside>
-  <section class="ft-panel ft-market"><div class="ft-asset"><div><h2 id="ft-symbol">Fiagro</h2><p id="ft-name" class="ft-muted"></p></div><strong id="ft-price">—</strong></div><div class="ft-chart"><canvas id="ft-chart" role="img" aria-label="Fiagro daily closing prices up to the replay date"></canvas></div><div class="ft-chart-caption"><span>Daily closes · B3 COTAHIST</span><span id="ft-chart-date"></span></div></section>
-  <section class="ft-panel ft-ticket"><div class="ft-panel-title"><h2>Order ticket</h2><span>BRL</span></div><form id="ft-order">
-   <label>Side<select name="side"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
-   <label>Order type<select name="type"><option value="market">Market at replay close</option><option value="limit">Limit at observed close</option></select></label>
-   <label id="ft-limit-label" hidden>Limit price · BRL<input name="limit" type="number" min="0.01" step="0.01" /></label>
-   <label>Fund units<input name="quantity" type="number" min="1" step="1" required placeholder="10" /></label>
-   <div class="ft-order-estimate"><span>Estimated notional <strong id="ft-notional">—</strong></span><span>Execution fee <strong>0.10%</strong></span><span>Market slippage <strong>0.02%</strong></span></div>
-   <button id="ft-submit" class="ft-primary" disabled>Place paper order</button><p id="ft-message" role="status"></p>
-  </form><p class="ft-muted">Whole units. Market orders use the visible replay close plus slippage. Limit orders match against observed closes. Each fill assumes full execution.</p></section>
-  <section class="ft-panel ft-ledger"><div class="ft-panel-title"><h2>Portfolio & activity</h2><span>Saved on this device</span></div><div class="ft-ledger-tabs" role="group" aria-label="Account activity"><button data-ledger="positions" aria-pressed="true">Positions</button><button data-ledger="orders" aria-pressed="false">Open orders</button><button data-ledger="fills" aria-pressed="false">Trade history</button></div><div class="ft-table-wrap" id="ft-ledger"></div></section>
+  <aside class="ft-panel ft-universe"><div class="ft-panel-title"><h2>Fundos</h2><span id="ft-count"></span></div><label class="ft-search">Buscar fundo<input id="ft-search" type="search" placeholder="Código ou nome" /></label><div id="ft-funds" class="ft-funds"></div></aside>
+  <section class="ft-panel ft-market"><div class="ft-asset"><div><h2 id="ft-symbol">Fiagro</h2><p id="ft-name" class="ft-muted"></p></div><strong id="ft-price">—</strong></div><div class="ft-chart"><canvas id="ft-chart" role="img" aria-label="Fechamentos diários do Fiagro até a data da reprodução"></canvas></div><div class="ft-chart-caption"><span>Fechamentos diários · B3 COTAHIST</span><span id="ft-chart-date"></span></div></section>
+  <section class="ft-panel ft-ticket"><div class="ft-panel-title"><h2>Boleta de ordens</h2><span>BRL</span></div><form id="ft-order">
+   <label>Lado<select name="side"><option value="buy">Comprar</option><option value="sell">Vender</option></select></label>
+   <label>Tipo de ordem<select name="type"><option value="market">A mercado no fechamento reproduzido</option><option value="limit">Limitada no fechamento observado</option></select></label>
+   <label id="ft-limit-label" hidden>Preço limite · R$<input name="limit" type="number" min="0.01" step="0.01" /></label>
+   <label>Cotas do fundo<input name="quantity" type="number" min="1" step="1" required placeholder="10" /></label>
+   <div class="ft-order-estimate"><span>Valor financeiro estimado <strong id="ft-notional">—</strong></span><span>Taxa de execução <strong>0.10%</strong></span><span>Slippage de mercado <strong>0.02%</strong></span></div>
+   <button id="ft-submit" class="ft-primary" disabled>Enviar ordem simulada</button><p id="ft-message" role="status"></p>
+  </form><p class="ft-muted">Somente cotas inteiras. Ordens a mercado usam o fechamento exibido mais slippage. Ordens limitadas são comparadas aos fechamentos observados. Cada execução é integral.</p></section>
+  <section class="ft-panel ft-ledger"><div class="ft-panel-title"><h2>Carteira e atividade</h2><span>Salvo neste dispositivo</span></div><div class="ft-ledger-tabs" role="group" aria-label="Atividade da conta"><button data-ledger="positions" aria-pressed="true">Posições</button><button data-ledger="orders" aria-pressed="false">Ordens abertas</button><button data-ledger="fills" aria-pressed="false">Histórico de operações</button></div><div class="ft-table-wrap" id="ft-ledger"></div></section>
  </div>
- <p class="ft-muted">Initial virtual balance R$100,000. Replay advances together for all funds. Orders process while this page is open. Returns reflect price moves and execution costs. Distributions, corporate actions, taxes and borrowing are outside this replay model.</p>
+ <p class="ft-muted">Saldo virtual inicial de R$ 100.000. A reprodução avança em conjunto para todos os fundos. As ordens são processadas enquanto a página está aberta. Os retornos refletem preços e custos de execução. Rendimentos, eventos societários, impostos e aluguel de ativos não entram neste modelo.</p>
  </section>
  <SoybeanDesk replay><FiagroResearch /></SoybeanDesk>
- <dialog id="ft-reset-dialog"><form method="dialog"><h2>Reset the Fiagro account?</h2><p>Restore R$100,000 and restart the historical replay. Saved positions, orders and fills will be removed.</p><div class="ft-buttons"><button value="cancel">Keep account</button><button value="reset">Reset paper account</button></div></form></dialog>
+ <dialog id="ft-reset-dialog"><form method="dialog"><h2>Reiniciar a conta de Fiagros?</h2><p>Restaurar R$ 100.000 e reiniciar a reprodução histórica. Posições, ordens e execuções salvas serão removidas.</p><div class="ft-buttons"><button value="cancel">Manter conta</button><button value="reset">Reiniciar conta simulada</button></div></form></dialog>
  <script id="ft-directory" type="application/json" set:html={JSON.stringify(brazil.agribusiness).replaceAll('<','\u003c')} />
 </main>
 </MarketWorkspace><script>import '../scripts/fiagro-terminal.js';</script></body></html>

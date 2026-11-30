@@ -18,7 +18,7 @@ function monthAt(offset) {
 }
 async function request(path) {
   const response = await fetch('/api/ipos/' + path);
-  if (response.status === 404) throw new Error('The local IPO API is missing. Restart the Eventline server.');
+  if (response.status === 404) throw new Error("The local IPO API is missing. Restart the Sojados server.");
   if (!response.ok) throw new Error('Could not load Nasdaq data.');
   return response.json();
 }
@@ -39,7 +39,7 @@ function proceeds(rows) {
 }
 
 if (view === 'calendar' || view === 'statistics') {
-  controls.innerHTML = `<label>${view === 'statistics' ? 'Period ending' : 'Month'}<input id="ipo-month" type="month" value="${month}" min="2000-01" max="2099-12"></label>`;
+  controls.innerHTML = `<label>${view === 'statistics' ? 'Period ending' : "Mês"}<input id="ipo-month" type="month" value="${month}" min="2000-01" max="2099-12"></label>`;
   controls.querySelector('input').onchange = event => {
     if (event.target.value && event.target.validity.valid) updateParam('month',event.target.value);
   };
@@ -51,7 +51,7 @@ if (view === 'calendar') {
 if (view !== 'statistics') controls.insertAdjacentHTML('beforeend','<label>Search<input id="ipo-search" type="search" placeholder="Filter results…"></label>');
 
 const refreshButton = document.createElement('button');
-refreshButton.textContent = 'Refresh data';
+refreshButton.textContent = "Atualizar data";
 controls.append(refreshButton);
 
 function freshness(entries) {
@@ -135,7 +135,7 @@ async function load() {
       const priced = data.flatMap(item => item.priced);
       const max = Math.max(1,...data.map(item=>item.priced.length));
       results.innerHTML = `<div class="ipo-stats"><div class="panel ipo-stat">Priced deals<strong>${priced.length}</strong></div><div class="panel ipo-stat">Reported offer amount<strong>${proceeds(priced)}</strong></div><div class="panel ipo-stat">Months covered<strong>${data.length} / 6</strong></div></div>` +
-        table(['Month','Priced','Activity','Reported offer amount'],months.map(key=>{
+        table(["Mês",'Priced','Activity','Reported offer amount'],months.map(key=>{
           const item = data.find(record=>record.key===key);
           if (!item) return '<tr>'+cell(key)+cell('Unavailable')+cell('—')+cell('—')+'</tr>';
           return '<tr>'+cell(key)+cell(String(item.priced.length))+`<td><progress class="ipo-chart" aria-label="Priced deals in ${key}" value="${item.priced.length}" max="${max}"></progress></td>`+cell(proceeds(item.priced))+'</tr>';

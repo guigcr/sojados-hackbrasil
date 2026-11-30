@@ -47,7 +47,7 @@ async function funds() {
   message.textContent=category+' · '+cnpj(id)+' · '+state;
   const detail=await read('/cvm-funds/'+key.slice(0,2)+'.json').then(data=>data[key]).catch(()=>null);
   content.innerHTML=`<p><a class="up" href="?view=${view}">← Fund directory</a></p><h2>${esc(name)}</h2>
-  <p>Net assets: ${brl(latest?latest[2]:nav)} · Reference date: ${esc(latest?latest[0]:navDate)}</p>
+  <p>Net assets: ${brl(latest?latest[2]:nav)} · Referência date: ${esc(latest?latest[0]:navDate)}</p>
   <section class="panel"><div class="panel-top"><h2>Daily reports</h2></div>${detail?.daily.length
    ? table(['Date','NAV per share (BRL)','Net assets','Subscriptions','Redemptions'],[...detail.daily].reverse().map(row=>[row[0],unit(row[1]),...row.slice(2).map(brl)]))
    : '<p class="note">No class-level daily observations in the imported month. Registry net assets are shown when available.</p>'}</section>
@@ -66,7 +66,7 @@ async function funds() {
   const text=fold(search.value.trim()), digits=text.replace(/\D/g,'');
   const filtered=rows.filter(row=>(!category?.value||category.value===row[2])&&
    (!text||fold(row[1]).includes(text)||row[0].includes(text)||(digits&&/^[\d.\/-]+$/.test(text)&&row[0].includes(digits))));
-  const headers=['CNPJ','Fund class','Category','Net assets (BRL)','Reference date','NAV per share (BRL)','Subscriptions (BRL)','Redemptions (BRL)'];
+  const headers=['CNPJ','Fund class','Category','Net assets (BRL)',"Referência date",'NAV per share (BRL)','Subscriptions (BRL)','Redemptions (BRL)'];
   const values=([id,name,type,,nav,date,daily])=>[id,name,type,daily?daily[2]:nav,daily?daily[0]:date,daily?.[1],daily?.[3],daily?.[4]];
   pager(filtered, visible=>{
    document.querySelector('#fund-table').innerHTML=table(headers,visible.map(record=>{
@@ -92,16 +92,7 @@ async function credit() {
  message.textContent='Loading SND debenture registry…';
  const snd=await read('/credit/snd.json');
  message.textContent='SND registry export · '+snd.date;
- content.innerHTML=`<section class="panel">
- <div class="panel-top"><h2>Private Credit</h2></div>
- <div class="filters"><label>Instrument<select id="credit-type"><option>Debentures</option><option>CRI</option><option>CRA</option></select></label>
- <label>Issuer, code or ISIN<input type="search" id="credit-search"></label>
- <label><input type="checkbox" id="credit-incentive"> Incentivized debentures only</label></div>
- <div class="filters"><label>ANBIMA secondary-market JSON <input type="file" id="credit-file" accept=".json,application/json"></label><span id="credit-import-status" role="status">Import an authorized ANBIMA export to add reference prices.</span></div>
- <div id="credit-table"></div><div class="table-foot" id="credit-pages"></div>
- <p class="note"><a href="https://debentures.prd.anbima.com.br/exploreosnd/exploreosnd.asp">SND issuance registry ↗</a> ·
- <a href="https://data.anbima.com.br/busca/debentures?view=precos">Debenture pricing ↗</a> ·
- <a href="https://data.anbima.com.br/busca/certificado-de-recebiveis?view=precos">CRI / CRA pricing ↗</a></p></section>`;
+ content.innerHTML="<section class=\"panel\">\n <div class=\"panel-top\"><h2>Crédito privado</h2></div>\n <div class=\"filters\"><label>Instrument<select id=\"credit-type\"><option>Debentures</option><option>CRI</option><option>CRA</option></select></label>\n <label>Issuer, code or ISIN<input type=\"search\" id=\"credit-search\"></label>\n <label><input type=\"checkbox\" id=\"credit-incentive\"> Incentivized debentures only</label></div>\n <div class=\"filters\"><label>ANBIMA secondary-market JSON <input type=\"file\" id=\"credit-file\" accept=\".json,application/json\"></label><span id=\"credit-import-status\" role=\"status\">Import an authorized ANBIMA export to add reference prices.</span></div>\n <div id=\"credit-table\"></div><div class=\"table-foot\" id=\"credit-pages\"></div>\n <p class=\"note\"><a href=\"https://debentures.prd.anbima.com.br/exploreosnd/exploreosnd.asp\">SND issuance registry ↗</a> ·\n <a href=\"https://data.anbima.com.br/busca/debentures?view=precos\">Debenture pricing ↗</a> ·\n <a href=\"https://data.anbima.com.br/busca/certificado-de-recebiveis?view=precos\">CRI / CRA pricing ↗</a></p></section>";
  const type=document.querySelector('#credit-type'), search=document.querySelector('#credit-search');
  const incentive=document.querySelector('#credit-incentive'), picker=document.querySelector('#credit-file');
  const feedback=document.querySelector('#credit-import-status');
@@ -150,7 +141,7 @@ async function credit() {
    return;
   }
   const headers=deb?['Code','Issuer','ISIN','Maturity','Indexer','Status','Incentivized']:['Code','Issuer','Credit originator','Maturity','Indexer'];
-  headers.push('Price date','Buy rate','Sell rate','Indicative rate','Indicative PU (BRL)');
+  headers.push('Price date',"Comprar rate","Vender rate",'Indicative rate','Indicative PU (BRL)');
   const values=row=>{
    const quote=deb?latest.get('DEBENTURES:'+row[0]):row;
    const fields=deb?[...row.slice(0,6),row[6]==='S'?'Yes':row[6]==='N'?'No':null]:

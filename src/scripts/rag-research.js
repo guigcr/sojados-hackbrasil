@@ -32,10 +32,10 @@ if(root) {
   el('direction').textContent={up:'Upward interpretation',down:'Downward interpretation',neutral:'Neutral interpretation'}[signal.direction]||'Interpretation';
   el('direction').dataset.direction=signal.direction;
   el('signal').append(element('p',signal.summary));
-  el('signal').append(element('p','Model-declared confidence '+(signal.confidence*100).toFixed(0)+'% · Uncalibrated judgment','rag-model-meta'));
+  el('signal').append(element('p',"Modelo-declared confidence "+(signal.confidence*100).toFixed(0)+'% · Uncalibrated judgment','rag-model-meta'));
   el('signal').append(element('p',signal.model+' · '+stamp(signal.asOf)+(signal.anonymous?' · Anonymized evidence':''),'rag-model-meta'));
   for(const evidence of signal.evidence){
-   const block=element('blockquote',evidence.quote);block.append(sourceLink(evidence.url,'Source · '+evidence.source));el('signal').append(block);
+   const block=element('blockquote',evidence.quote);block.append(sourceLink(evidence.url,"Fonte · "+evidence.source));el('signal').append(block);
   }
  }
  function render(result){
@@ -59,7 +59,7 @@ if(root) {
    timing.append(element('summary','Publication & availability'));
    const dates=element('dl');
    const pairs=[['Published',stamp(item.publishedAt)],['First captured',stamp(item.firstSeenAt)],['Eligible from',stamp(item.availableAt)]];
-   if(item.referencePeriod)pairs.push(['Reference period',item.referencePeriod]);
+   if(item.referencePeriod)pairs.push(["Referência period",item.referencePeriod]);
    for(const [label,value] of pairs)dates.append(element('dt',label),element('dd',value));
    timing.append(dates);card.append(top,title,excerpt);
    if(text.length>280){
@@ -76,7 +76,7 @@ if(root) {
   const old=result.corpus.latestObservationAt && Date.now()-Date.parse(result.corpus.latestObservationAt)>86400000;
   state(result.mode==='historical'?'Historical cutoff':old?'Archive needs updating':'Research connected',old?'quiet':'ready');
   el('status').textContent=(result.mode==='historical'?'Historical research':'Latest available research')+' · '+stamp(result.asOf)+' · '+(result.backend==='lexical'?'Text relevance':'Hybrid relevance')+(followingReplay?' · Following replay day start':'');
-  el('check').textContent='Last research query '+stamp(result.generatedAt)+' · Archive checked every 30 seconds · '+(old?'Collection is more than 24 hours old.':'Source dates are shown on each document.');
+  el('check').textContent='Last research query '+stamp(result.generatedAt)+' · Archive checked every 30 seconds · '+(old?'Collection is more than 24 hours old.':"Fonte dates are shown on each document.");
   el('csv').disabled=result.items.length===0;
  }
  async function refresh(manual=false){
@@ -99,8 +99,8 @@ if(root) {
    if(request!==generation)return;
    state('Research unavailable','error');
    el('status').textContent=error.name==='AbortError'?'Research took too long. Retry shortly.':error.message;
-   if(data)el('check').textContent='Previous results retained · Query cutoff '+stamp(data.asOf)+' · Refresh failed';
-   else {el('results').replaceChildren(element('p','The research archive could not be opened. No generated evidence or forecasts have been substituted.','rag-empty'));el('direction').textContent='Unavailable';el('signal').replaceChildren(element('p','Source retrieval must be available before an interpretation can be displayed.'));}
+   if(data)el('check').textContent='Previous results retained · Query cutoff '+stamp(data.asOf)+" · Atualizar failed";
+   else {el('results').replaceChildren(element('p','The research archive could not be opened. No generated evidence or forecasts have been substituted.','rag-empty'));el('direction').textContent='Unavailable';el('signal').replaceChildren(element('p',"Fonte retrieval must be available before an interpretation can be displayed."));}
   }finally{
    clearTimeout(timeout);
    if(request===generation){busy=false;root.removeAttribute('aria-busy');el('refresh').disabled=false;}

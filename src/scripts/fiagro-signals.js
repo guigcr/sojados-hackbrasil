@@ -52,7 +52,7 @@ function renderTimeline() {
   row.addEventListener('mouseenter',()=>el('chart-caption').textContent=describeRecord(record));
   row.addEventListener('focus',()=>el('chart-caption').textContent=describeRecord(record));
   const cutoff=node('td');cutoff.append(node('strong',timestamp(record.baseTime,daily)));
-  const source=node('span',record.origin==='captured'?'Captured here':'Historical reconstruction','signal-record');source.dataset.origin=record.origin;cutoff.append(source);
+  const source=node('span',record.origin==='captured'?'Captured here':"Reconstrução histórica",'signal-record');source.dataset.origin=record.origin;cutoff.append(source);
   if (record.capturedAt) cutoff.append(node('small','Captured '+timestamp(record.capturedAt)));
   const side=node('td'),badge=node('span',sideLabel[record.direction] || 'Unavailable','signal-side');badge.dataset.side=record.direction;side.append(badge);
   const probability=node('td',percent(record.probabilities[record.direction]));probability.append(node('small','Uncalibrated frequency'));
@@ -116,22 +116,22 @@ function drawChart() {
 
 function render() {
  const latest=data.latest,last=data.points.at(-1),daily=HORIZONS[horizon].interval==='daily';
- const modes={snapshot:'Provider snapshot',delayed:'Delayed / inactive','last-known':'Last received observations',archive:'Archived daily history',unavailable:'Intraday data unavailable'};
+ const modes={snapshot:'Provider snapshot',delayed:'Delayed / inactive','last-known':'Last received observations',archive:'Archived daily history',unavailable:"Intradiário data unavailable"};
  el('state').textContent=paused?'Updates paused':modes[data.mode] || 'Unavailable';el('state').dataset.mode=data.mode;
  el('check').textContent='Checked '+timestamp(data.checkedAt)+' · '+data.symbol;
  el('chart-title').textContent=data.symbol+' · '+HORIZONS[horizon].label.toLowerCase();
- el('price-label').textContent=data.quote?'Provider quote · BRL':'Last observed close · BRL';
+ el('price-label').textContent=data.quote?'Provider quote · BRL':"Último fechamento observado · R$";
  el('price').textContent=currency(data.quote?.price??last?.close);
  el('price-time').textContent=(data.quote?'Quote ':'Data date ')+timestamp(data.quote?.time??last?.time,!data.quote&&daily);
  el('forecast').textContent=currency(latest?.expectedPrice);
  el('band').textContent=latest?`P10–P90 ${currency(latest.lower)} – ${currency(latest.upper)}`:'At least 40 matured samples required';
  el('direction').textContent=latest?(sideLabel[latest.direction]+' · '+(data.mode!=='snapshot'?'dated baseline':'frequency leader')):'No forecast available';
  el('direction').dataset.direction=latest?.direction||'mixed';
- el('estimate-label').textContent=latest&&latest.direction!=='mixed'?sideLabel[latest.direction]+' · historical frequency':'Historical side frequency';
+ el('estimate-label').textContent=latest&&latest.direction!=='mixed'?sideLabel[latest.direction]+' · historical frequency':"Frequência histórica da direção";
  el('estimate').textContent=percent(latest?.probabilities[latest.direction]);
  for (const side of ['up','down','flat']) el(side).textContent=percent(latest?.probabilities[side]);
  el('sample').textContent=latest?`${latest.trainingSamples} matured ${horizon} returns · cutoff ${timestamp(latest.baseTime,daily)} · uncalibrated frequencies · price moves only`:'No frequency estimates without sufficient comparable observations.';
- el('notice').replaceChildren(node('span',data.warning || (daily?'MFT view · one or five observed daily sessions. Provider snapshots may be delayed. Price forecasts exclude fund distributions and trading costs.':'Intraday monitoring · completed, traded minute bars with 15-second checks. This is a HFT-style display, not exchange tick streaming or HFT execution.')));
+ el('notice').replaceChildren(node('span',data.warning || (daily?"Visão MFT · one or five observed daily sessions. Provider snapshots may be delayed. Price forecasts exclude fund distributions and trading costs.":"Intradiário monitoring · completed, traded minute bars with 15-second checks. This is a HFT-style display, not exchange tick streaming or HFT execution.")));
  el('notice').dataset.caution=String(data.mode!=='snapshot');
  if (!daily&&(!last||!latest)) {const button=node('button','View daily history');button.type='button';button.onclick=()=>changeHorizon('1d');el('notice').append(button);}
  el('capture-note').textContent=storageError?'Device storage is unavailable. Captures are kept only in this page session; CSV export remains available.'
@@ -199,8 +199,8 @@ async function refreshNews(manual=false) {
    const heading=node('h3'),link=node('a',item.title);link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';heading.append(link);
    story.append(top,heading,node('p',item.publisher));el('news-list').append(story);
   }
-  if (!result.items.length) el('news-list').append(node('p',result.state==='unavailable'?'The news source is unavailable. Open publisher search below; no substitute headlines have been generated.':'No eligible headlines are available for this search.','signal-empty'));
-  el('news-status').textContent=(result.state==='last-known'?'Last received headlines · ':result.state==='unavailable'?'Source unavailable · ':'Publisher headlines · ')+(result.fetchedAt?'Fetched '+timestamp(result.fetchedAt):'Retrying automatically')+' · Publication time is shown on each story.';
+  if (!result.items.length) el('news-list').append(node('p',result.state==='unavailable'?"The news source is unavailable. Abrir busca de notícias below; no substitute headlines have been generated.":'No eligible headlines are available for this search.','signal-empty'));
+  el('news-status').textContent=(result.state==='last-known'?'Last received headlines · ':result.state==='unavailable'?"Fonte unavailable · ":'Publisher headlines · ')+(result.fetchedAt?'Fetched '+timestamp(result.fetchedAt):'Retrying automatically')+' · Publication time is shown on each story.';
  } catch (error) {
   if (request!==newsGeneration || current.signal.aborted) return;
   el('news-status').textContent='News unavailable.'+(news?' Previous headlines retain their original dates.':' Use publisher search below.');
@@ -214,7 +214,7 @@ el('symbol').addEventListener('change',()=>{setQuery();void refresh(true);void r
 for (const button of document.querySelectorAll('[data-horizon]')) button.addEventListener('click',()=>changeHorizon(button.dataset.horizon));
 el('origin').addEventListener('change',renderTimeline);el('window').addEventListener('change',renderTimeline);
 el('refresh').onclick=()=>void refresh(true);el('news-refresh').onclick=()=>void refreshNews(true);
-el('pause').onclick=()=>{paused=!paused;el('pause').setAttribute('aria-pressed',String(paused));el('pause').textContent=paused?'Resume updates':'Pause updates';if(data)render();schedule();};
+el('pause').onclick=()=>{paused=!paused;el('pause').setAttribute('aria-pressed',String(paused));el('pause').textContent=paused?"Retomar atualizações":"Pausar atualizações";if(data)render();schedule();};
 el('export').onclick=()=>{
  const rows=records();if(!rows.length)return;
  downloadCsv('fiagro-predictions-'+el('symbol').value+'-'+horizon,[

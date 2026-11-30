@@ -2,27 +2,27 @@
 import { MODELS } from '../../site-sojados-main/src/data/mock';
 ---
 <section id="agricultural-forecasts">
- <div class="context-bar">COMMODITIES / AGROFUTURO</div>
- <h2>Agricultural Forecasts</h2><p><a href="/fiagro-terminal">Open Fiagro paper trading ↗</a></p>
- <p class="subtitle" id="soy-reference">Paranaguá reference · BRL per 60 kg bag</p>
- <nav class="workspace-switch" aria-label="Forecast sections"><a href="#forecast">Forecasts</a><a href="#models">Models</a><a href="#regions">Regions</a><a href="#methodology">Methodology</a></nav>
- <p class="feed-bar" id="soy-status" role="status">Loading data…</p>
+ <div class="context-bar">COMMODITIES / SOJADOS</div>
+ <h2>Previsões agrícolas</h2><p><a href="/fiagro-terminal">Abrir simulador de Fiagros</a></p>
+ <p class="subtitle" id="soy-reference">Referência de Paranaguá · R$ por saca de 60 kg</p>
+ <nav class="workspace-switch" aria-label="Seções de previsões"><a href="#forecast">Previsões</a><a href="#models">Modelos</a><a href="#regions">Regiões</a><a href="#methodology">Metodologia</a></nav>
+ <p class="feed-bar" id="soy-status" role="status">Carregando dados…</p>
  <section class="panel" id="forecast">
-  <div class="filters"><label>Commodity<select id="soy-commodity"><option value="soja">Soybeans</option><option value="milho">Corn</option></select></label>
-   <label>Model<select id="soy-model">{MODELS.map(m=><option value={m.id}>{m.short}</option>)}</select></label>
-   <label>Forecast horizon<select id="soy-horizon"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></label>
-   <button id="soy-csv" disabled>Download forecast CSV</button>
+  <div class="filters"><label>Commodity<select id="soy-commodity"><option value="soja">Soja</option><option value="milho">Milho</option></select></label>
+   <label>Modelo<select id="soy-model">{MODELS.map(m=><option value={m.id}>{m.short}</option>)}</select></label>
+   <label>Horizonte da previsão<select id="soy-horizon"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option></select></label>
+   <button id="soy-csv" disabled>Baixar previsões CSV</button>
   </div>
   <div class="soy-summary" id="soy-summary"></div>
-  <div class="soy-chart"><canvas id="soy-chart" role="img" aria-label="Soybean price history, forecast and interval"></canvas></div>
-  <p class="note">Solid line · history. Dashed line · forecast. Shaded area · model interval. Dates follow the source dataset.</p>
+  <div class="soy-chart"><canvas id="soy-chart" role="img" aria-label="Histórico de preços da soja, previsão e intervalo"></canvas></div>
+  <p class="note">Linha contínua: histórico. Tracejada: previsão. Área sombreada: intervalo do modelo. Datas conforme os dados da fonte.</p>
  </section>
- <section class="panel"><div class="panel-top"><h2>Forecast details</h2></div><div class="table-wrap"><table><thead><tr><th>Month</th><th>Forecast</th><th>Lower</th><th>Upper</th></tr></thead><tbody id="soy-rows"></tbody></table></div></section>
- <section class="panel"><div class="panel-top"><h2 id="models">Model comparison</h2></div><div class="table-wrap"><table><thead><tr><th>Model</th><th>MAPE (%)</th><th>RMSE</th><th>MAE</th><th>R²</th><th>Direction (%)</th></tr></thead><tbody id="soy-metrics"></tbody></table></div></section>
- <section class="panel"><div class="panel-top"><h2 id="regions">Brazilian regions</h2></div><div class="table-wrap"><table><thead><tr><th>State</th><th>Hub</th><th>Production (million tonnes)</th><th>Local price (BRL)</th><th>Expected change (%)</th></tr></thead><tbody id="soy-states"></tbody></table></div></section>
- <section class="panel"><div class="panel-top"><h2>Historical model comparison</h2></div><div class="table-wrap"><table><thead><tr><th>Month</th><th>Reference</th>{MODELS.map(m=><th>{m.short}</th>)}</tr></thead><tbody id="soy-backtest"></tbody></table></div></section>
- <section class="panel"><div class="panel-top"><h2>Forecast drivers</h2></div><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Source</th><th>Relative importance</th></tr></thead><tbody id="soy-features"></tbody></table></div></section>
- <section class="panel" id="methodology"><div class="panel-top"><h2>Models and methodology</h2></div><div class="soy-models">{MODELS.map(m=><article><h3>{m.name}</h3><p>{m.family}</p><p>{m.description}</p></article>)}</div><p class="note">All panels use the AgroFuturo data service. In demonstration mode, historical series, forecast intervals, validation metrics and feature importance are generated examples. API mode uses the configured backend outputs. The interval label and historical comparison depend on the model provider’s validation.</p></section>
+ <section class="panel"><div class="panel-top"><h2>Detalhes da previsão</h2></div><div class="table-wrap"><table><thead><tr><th>Mês</th><th>Previsão</th><th>Inferior</th><th>Superior</th></tr></thead><tbody id="soy-rows"></tbody></table></div></section>
+ <section class="panel"><div class="panel-top"><h2 id="models">Comparação de modelos</h2></div><div class="table-wrap"><table><thead><tr><th>Modelo</th><th>MAPE (%)</th><th>RMSE</th><th>MAE</th><th>R²</th><th>Direção (%)</th></tr></thead><tbody id="soy-metrics"></tbody></table></div></section>
+ <section class="panel"><div class="panel-top"><h2 id="regions">Regiões brasileiras</h2></div><div class="table-wrap"><table><thead><tr><th>Estado</th><th>Polo</th><th>Produção (milhões de toneladas)</th><th>Preço local (R$)</th><th>Variação esperada (%)</th></tr></thead><tbody id="soy-states"></tbody></table></div></section>
+ <section class="panel"><div class="panel-top"><h2>Comparação histórica dos modelos</h2></div><div class="table-wrap"><table><thead><tr><th>Mês</th><th>Referência</th>{MODELS.map(m=><th>{m.short}</th>)}</tr></thead><tbody id="soy-backtest"></tbody></table></div></section>
+ <section class="panel"><div class="panel-top"><h2>Fatores da previsão</h2></div><div class="table-wrap"><table><thead><tr><th>Variável</th><th>Fonte</th><th>Importância relativa</th></tr></thead><tbody id="soy-features"></tbody></table></div></section>
+ <section class="panel" id="methodology"><div class="panel-top"><h2>Modelos e metodologia</h2></div><div class="soy-models">{MODELS.map(m=><article><h3>{m.name}</h3><p>{m.family}</p><p>{m.description}</p></article>)}</div><p class="note">Os painéis usam o serviço de dados do Sojados. No modo demonstrativo, séries, intervalos, métricas e importância das variáveis são exemplos gerados. O modo API usa os resultados do servidor configurado. A interpretação dos intervalos e da comparação histórica depende da validação do provedor.</p></section>
 </section>
 <script>
  import { api, USING_MOCK } from '../../site-sojados-main/src/services/api';
@@ -48,26 +48,26 @@ import { MODELS } from '../../site-sojados-main/src/data/mock';
  async function load(){
   const request=++version;
   const selected=commodity.value as Commodity;
-  get('soy-reference').textContent=selected==='soja'?'Paranaguá reference · BRL per 60 kg bag':'Campinas reference · BRL per 60 kg bag';
+  get('soy-reference').textContent=selected==='soja'?"Referência de Paranaguá · R$ por saca de 60 kg":"Referência de Campinas · R$ por saca de 60 kg";
   button.disabled=true;
-  get('soy-status').textContent=USING_MOCK?'Illustrative data · synchronized with AgroFuturo’s simulated dataset. Forecasts and metrics are simulated.':'Loading AgroFuturo API data…';
+  get('soy-status').textContent=USING_MOCK?"Dados ilustrativos · previsões e métricas do conjunto demonstrativo do Sojados são simuladas.":"Carregando dados da API do Sojados…";
   try{
    const [history,forecast,metrics,states,features,backtest]=await Promise.all([
     api.history(selected),api.forecast(selected,model.value as ModelId,Number(horizon.value)),api.metrics(selected),api.states(),api.features(selected),api.backtest(selected)
    ]);
    if(request!==version)return;
-   if(!history.length||!forecast.length)throw new Error('No forecast available.');
+   if(!history.length||!forecast.length)throw new Error("Nenhuma previsão disponível.");
    const last=history.at(-1)!, end=forecast.at(-1)!;
    get('soy-summary').replaceChildren(...[
-    ['Latest source price',money(last.price)],['Forecast',money(end.mean)],['Change',((end.mean/last.price-1)*100).toFixed(2)+'%']
+    ["Último preço da fonte",money(last.price)],["Previsão",money(end.mean)],['Change',((end.mean/last.price-1)*100).toFixed(2)+'%']
    ].map(([label,value])=>{const div=document.createElement('div');const title=document.createElement('span');title.textContent=label;const strong=document.createElement('strong');strong.textContent=value;div.append(title,strong);return div;}));
    rows('soy-rows',forecast.map(f=>[f.date,money(f.mean),money(f.lower),money(f.upper)]));
    rows('soy-metrics',metrics.map(m=>[MODELS.find(v=>v.id===m.model)?.short||m.model,m.mape,m.rmse,m.mae,m.r2,m.directional]));
    rows('soy-states',states.map(s=>[s.name,s.hub,s.production[selected],money(s.localPrice[selected]),s.expectedChange[selected]]));
    rows('soy-features',features.map(f=>[f.feature,f.source,(f.importance*100).toFixed(1)+'%']));
    rows('soy-backtest',backtest.map(b=>[b.label,b.real,...MODELS.map(m=>b[m.id]??'—')]));
-   if(!USING_MOCK)get('soy-status').textContent='AgroFuturo API · latest historical month '+last.date;
-   button.onclick=()=>downloadCsv(selected+'-'+model.value,[['Date','Mean','Lower','Upper','Currency','Mode'],...forecast.map(f=>[f.date,f.mean,f.lower,f.upper,'BRL',USING_MOCK?'simulated':'api'])]);
+   if(!USING_MOCK)get('soy-status').textContent="API Sojados · último mês do histórico "+last.date;
+   button.onclick=()=>downloadCsv(selected+'-'+model.value,[['Date','Mean',"Inferior","Superior",'Currency','Mode'],...forecast.map(f=>[f.date,f.mean,f.lower,f.upper,'BRL',USING_MOCK?'simulated':'api'])]);
    button.disabled=false;
    redraw=()=>{
     const points=history.slice(-24);
@@ -94,7 +94,7 @@ import { MODELS } from '../../site-sojados-main/src/data/mock';
    redraw();
   }catch(error){
    if(request!==version)return;
-   get('soy-status').textContent=error instanceof Error?error.message:'Forecast unavailable.';
+   get('soy-status').textContent=error instanceof Error?error.message:"Previsão indisponível.";
    get('soy-summary').replaceChildren();
    for(const id of ['soy-rows','soy-metrics','soy-states','soy-features','soy-backtest'])get(id).replaceChildren();
    redraw=()=>canvas.getContext('2d')?.clearRect(0,0,canvas.width,canvas.height);redraw();

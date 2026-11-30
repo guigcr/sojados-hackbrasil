@@ -4,37 +4,37 @@ const { replay = false } = Astro.props;
 ---
 <section class="rag-desk" id="soybean-evidence" aria-labelledby="rag-title" data-replay={String(replay)}>
  <header class="rag-heading">
-  <div class="rag-heading-copy"><div class="rag-heading-label"><span class="rag-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4z"/><path d="M13 7.5a3 3 0 0 1 3-3h4V18h-3a4 4 0 0 0-4 3M7 9h3M7 12h3M16 9h1M16 12h1"/></svg></span><p class="rag-eyebrow">AGRICULTURAL RESEARCH / SOYBEANS</p></div><h2 id="rag-title">Source evidence</h2><p>Original sources. Traceable evidence. A clearer view of the market.</p></div>
-  <span class="rag-state" id="rag-state">Connecting</span>
+  <div class="rag-heading-copy"><div class="rag-heading-label"><span class="rag-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4z"/><path d="M13 7.5a3 3 0 0 1 3-3h4V18h-3a4 4 0 0 0-4 3M7 9h3M7 12h3M16 9h1M16 12h1"/></svg></span><p class="rag-eyebrow">PESQUISA AGRÍCOLA / SOJA</p></div><h2 id="rag-title">Evidências das fontes</h2><p>Fontes originais, evidências rastreáveis e uma visão mais clara do mercado.</p></div>
+  <span class="rag-state" id="rag-state">Conectando</span>
  </header>
- <div class="rag-stats" aria-label="Research coverage">
-  <div><span>Research archive</span><strong id="rag-total">—</strong><small>Documents collected</small></div>
-  <div><span>Source coverage</span><strong id="rag-sources">—</strong><small>Research feeds</small></div>
-  <div><span>Available at cutoff</span><strong id="rag-eligible">—</strong><small>Eligible indexed documents</small></div>
-  <div class="rag-capture-stat"><span>Latest capture</span><strong class="rag-stamp" id="rag-observed">—</strong><small>Actual observation time</small></div>
+ <div class="rag-stats" aria-label="Cobertura da pesquisa">
+  <div><span>Acervo de pesquisa</span><strong id="rag-total">—</strong><small>Documentos coletados</small></div>
+  <div><span>Cobertura de fontes</span><strong id="rag-sources">—</strong><small>Fontes de pesquisa</small></div>
+  <div><span>Disponíveis no corte</span><strong id="rag-eligible">—</strong><small>Documentos indexados elegíveis</small></div>
+  <div class="rag-capture-stat"><span>Última coleta</span><strong class="rag-stamp" id="rag-observed">—</strong><small>Horário real da observação</small></div>
  </div>
  <form id="rag-search" class="rag-search">
-  <label class="rag-topic">Research topic<select name="theme" id="rag-theme">
-   <option value="oferta_eua">US supply &amp; USDA</option><option value="clima_brasil">Brazil weather</option>
-   <option value="clima_argentina">Argentina weather</option><option value="demanda_china">China demand</option>
-   <option value="politica_comercial">Trade policy</option><option value="cambio_brl">BRL &amp; export basis</option>
-   <option value="biodiesel_oleo">Biodiesel &amp; crush</option>
+  <label class="rag-topic">Tema da pesquisa<select name="theme" id="rag-theme">
+   <option value="oferta_eua">Oferta dos EUA e USDA</option><option value="clima_brasil">Clima no Brasil</option>
+   <option value="clima_argentina">Clima na Argentina</option><option value="demanda_china">Demanda da China</option>
+   <option value="politica_comercial">Política comercial</option><option value="cambio_brl">Câmbio e prêmio de exportação</option>
+   <option value="biodiesel_oleo">Biodiesel e esmagamento</option>
   </select></label>
-  <label class="rag-query">Search the evidence<span class="rag-query-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input name="query" id="rag-query" type="search" maxlength="400" placeholder="Stocks, export demand, weather…" /></span></label>
-  <button class="rag-primary" type="submit">Find evidence</button>
-  <details class="rag-time-panel"><summary><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Historical &amp; replay controls</span><span class="rag-time-hint">Point-in-time research <span aria-hidden="true" class="rag-chevron"></span></span></summary><div class="rag-time-controls">
-   <label>Historical cutoff · UTC<input id="rag-asof" name="asof" type="datetime-local" step="1" /></label>
-   <button type="button" id="rag-latest">Use latest</button>
-   {replay && <button type="button" id="rag-replay" disabled>Follow replay date</button>}
-   <span>Review only evidence available before your chosen cutoff.</span>
+  <label class="rag-query">Buscar evidências<span class="rag-query-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input name="query" id="rag-query" type="search" maxlength="400" placeholder="Estoques, exportações, clima…" /></span></label>
+  <button class="rag-primary" type="submit">Buscar evidências</button>
+  <details class="rag-time-panel"><summary><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Controles históricos e de reprodução</span><span class="rag-time-hint">Pesquisa com corte temporal <span aria-hidden="true" class="rag-chevron"></span></span></summary><div class="rag-time-controls">
+   <label>Corte histórico · UTC<input id="rag-asof" name="asof" type="datetime-local" step="1" /></label>
+   <button type="button" id="rag-latest">Usar dados recentes</button>
+   {replay && <button type="button" id="rag-replay" disabled>Acompanhar data da reprodução</button>}
+   <span>Consulte apenas evidências disponíveis antes do corte escolhido.</span>
   </div></details>
  </form>
- <div class="rag-results-heading"><p id="rag-status" role="status" aria-live="polite">Opening the research archive…</p><div class="rag-actions"><button type="button" id="rag-refresh">Refresh</button><button type="button" id="rag-csv" disabled>Export CSV</button></div></div>
+ <div class="rag-results-heading"><p id="rag-status" role="status" aria-live="polite">Abrindo acervo de pesquisa…</p><div class="rag-actions"><button type="button" id="rag-refresh">Atualizar</button><button type="button" id="rag-csv" disabled>Exportar CSV</button></div></div>
  <div class="rag-layout">
-  <div class="rag-evidence"><div class="rag-evidence-heading"><h3>Source evidence <span id="rag-count"></span></h3><span>Ranked by relevance</span></div><div id="rag-results"><p class="rag-empty">Sources and publication dates will appear here.</p></div></div>
-  <aside class="rag-interpretation"><div class="rag-ai-heading"><span>RESEARCH BRIEF</span><strong id="rag-direction">Awaiting research</strong></div><div id="rag-signal"><p>A generated interpretation will appear when one is available for the selected topic and cutoff.</p></div><p class="rag-brief-note">Interpretations are grounded in source evidence. Model confidence is not a calibrated probability.</p></aside>
+  <div class="rag-evidence"><div class="rag-evidence-heading"><h3>Evidências das fontes <span id="rag-count"></span></h3><span>Ordenadas por relevância</span></div><div id="rag-results"><p class="rag-empty">Fontes e datas de publicação aparecerão aqui.</p></div></div>
+  <aside class="rag-interpretation"><div class="rag-ai-heading"><span>RESUMO DA PESQUISA</span><strong id="rag-direction">Aguardando pesquisa</strong></div><div id="rag-signal"><p>Uma interpretação será exibida quando houver uma análise disponível para o tema e o corte selecionados.</p></div><p class="rag-brief-note">As interpretações se apoiam nas fontes. A confiança declarada pelo modelo não é uma probabilidade calibrada.</p></aside>
  </div>
- <footer class="rag-footer"><p id="rag-check">The archive is checked every 30 seconds while this page is visible.</p><details><summary>Evidence, timing &amp; interpretation</summary><p>Archived documents and source counts describe the full research bank. Eligible evidence uses a seven-day availability window ending at your cutoff. An old report collected today remains unavailable to earlier decisions. Publication dates, reference periods and capture times are shown separately.</p><p>Refresh checks stored research; it does not collect new reports or generate AI analyses. Historical reports provide research context. AI confidence is an uncalibrated model judgment, and predictive value remains unvalidated. Soybean fundamentals do not directly determine the price or credit risk of a Fiagro.</p>{replay && <p>Following replay uses 00:00 UTC at the start of each selected day, before that session’s simulated close. Latest research is independent of the historical paper account.</p>}</details></footer>
- <noscript><p>This research panel needs JavaScript to query the archive.</p></noscript>
+ <footer class="rag-footer"><p id="rag-check">O acervo é consultado a cada 30 segundos enquanto a página está visível.</p><details><summary>Evidências, datas e interpretação</summary><p>A contagem de documentos e fontes descreve o acervo completo. As evidências elegíveis usam uma janela de sete dias encerrada no corte. Um relatório antigo coletado hoje não fica disponível para decisões anteriores. Publicação, período de referência e coleta aparecem separadamente.</p><p>Atualizar consulta pesquisas armazenadas; não coleta relatórios nem gera novas análises de IA. Os relatórios históricos oferecem contexto. A confiança da IA é um julgamento não calibrado, sem valor preditivo validado. Fundamentos da soja não determinam diretamente preço ou risco de crédito de um Fiagro.</p>{replay && <p>A reprodução usa 00:00 UTC no início do dia selecionado, antes do fechamento simulado. A pesquisa recente é independente da conta histórica simulada.</p>}</details></footer>
+ <noscript><p>Este painel precisa de JavaScript para consultar o acervo.</p></noscript>
 </section>
 <script>import '../scripts/rag-research.js';</script>

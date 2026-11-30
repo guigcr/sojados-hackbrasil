@@ -21,7 +21,7 @@ const filtered = () => {
 function draw(){
  const rows=filtered();
  $('pm-export').disabled=!rows.length;
- $('pm-results').innerHTML=rows.length?'<div class="table-wrap"><table><thead><tr><th>Contract</th><th>Leading outcome</th><th>24h move (pp)</th><th>24h volume</th><th>Liquidity</th><th>End date</th></tr></thead><tbody>'+
+ $('pm-results').innerHTML=rows.length?"<div class=\"table-wrap\"><table><thead><tr><th>Contract</th><th>Leading outcome</th><th>Variação em 24 h (pp)</th><th>Volume em 24 h</th><th>Liquidez</th><th>End date</th></tr></thead><tbody>"+
  rows.map(row=>{
   const leading=row.prices.reduce((best,value,i)=>Number.isFinite(value)&&(best<0||value>row.prices[best])?i:best,-1);
   return '<tr><td><button type="button" data-contract="'+safe(row.id)+'">'+safe(row.question)+'</button></td><td>'+
@@ -56,10 +56,10 @@ function inspect(row,{scroll=false}={}){
  const execution=bothAsks
   ? 'Combined asks: '+percent(row.prices[0]+row.prices[1])+'. The sum can exceed 100% because both prices are offers to buy.'
   : 'Quoted spread: '+(Number.isFinite(row.spread)?(row.spread*100).toFixed(2)+'¢':'unavailable')+'.';
- $('pm-detail').innerHTML='<div class="panel-top"><h2>'+safe(row.question)+'</h2>'+sourceLink(row.url)+'</div><div class="pm-details"><p><strong>'+labels+'</strong></p><p>'+safe(row.priceType)+' · Total volume: '+currency(row.volumeTotal)+' · '+safe(execution)+'</p><p class="muted">'+safe(row.updatedAt?'Provider update: '+row.updatedAt:sample?'Reference snapshot: '+stamp:'Retrieved: '+stamp)+'</p>'+
+ $('pm-detail').innerHTML='<div class="panel-top"><h2>'+safe(row.question)+'</h2>'+sourceLink(row.url)+'</div><div class="pm-details"><p><strong>'+labels+'</strong></p><p>'+safe(row.priceType)+" · Volume total: "+currency(row.volumeTotal)+' · '+safe(execution)+'</p><p class="muted">'+safe(row.updatedAt?'Provider update: '+row.updatedAt:sample?"Referência snapshot: "+stamp:'Retrieved: '+stamp)+'</p>'+
  '<h3>Resolution details</h3><p>'+safe(row.description||'See the original market for detailed resolution rules.')+'</p>'+
  (row.resolutionSource?'<p>Resolution source: '+safe(row.resolutionSource)+'</p>':'')+
- '<h3>Outcome price history</h3><label>Outcome <select id="pm-outcome">'+row.outcomes.map((label,i)=>'<option value="'+i+'">'+safe(label)+'</option>').join('')+'</select></label><div id="pm-chart" role="status"></div></div>';
+ "<h3>Resultado price history</h3><label>Resultado <select id=\"pm-outcome\">"+row.outcomes.map((label,i)=>'<option value="'+i+'">'+safe(label)+'</option>').join('')+'</select></label><div id="pm-chart" role="status"></div></div>';
  $('pm-outcome').onchange=()=>chart(row.tokens?.[Number($('pm-outcome').value)]);
  void chart(row.tokens?.[0]);
  if(scroll)$('pm-detail').scrollIntoView({block:'nearest'});
@@ -87,7 +87,7 @@ async function load(){
    }catch{}
   }
   $('pm-status').textContent=sample
-   ? 'Polymarket API unavailable · Selected archived quotes and odds · Reference date '+stamp+(topic==='soybeans'?' · Soybean coverage could not be verified.':'')
+   ? "Polymarket API unavailable · Selected archived quotes and odds · Referência date "+stamp+(topic==='soybeans'?' · Soybean coverage could not be verified.':'')
    : stamp?'Feed unavailable · Last successful retrieval '+stamp:'Polymarket feed unavailable.';
  }finally{
   refresh.disabled=false;
@@ -106,7 +106,7 @@ $('pm-results').onclick=event=>{
  if(row)inspect(row,{scroll:true});
 };
 $('pm-export').onclick=()=>downloadCsv('polymarket-'+topic,[
- ['Contract','Topic','Outcome','Price','Price type','24h move (pp, first outcome)','24h volume','Total volume','Liquidity','Spread','End date','Provider update','Retrieved or snapshot date','Archived','URL'],
+ ['Contract','Topic',"Resultado",'Price','Price type',"Variação em 24 h (pp, first outcome)","Volume em 24 h","Volume total","Liquidez",'Spread','End date','Provider update','Retrieved or snapshot date','Archived','URL'],
  ...filtered().flatMap(row=>row.outcomes.map((label,i)=>[row.question,row.category,label,row.prices[i],row.priceType,i===0&&Number.isFinite(row.change24h)?row.change24h*100:null,row.volume24h,row.volumeTotal,row.liquidity,row.spread,row.endDate,row.updatedAt,stamp,sample,row.url])),
 ]);
 synchronizeMarketRefresh(load);

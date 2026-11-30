@@ -2,24 +2,24 @@
 import MarketWorkspace from '../components/MarketWorkspace.astro';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Brazilian Fixed Income · Eventline</title>
+  <title>Renda fixa brasileira · Sojados</title>
 </head>
 <body>
   <MarketWorkspace section="brazil">
     <main id="content">
-      <div class="context-bar">MARKETS / BRAZIL / FIXED INCOME</div>
-      <div class="heading"><div><h1>Brazilian Fixed Income</h1><p class="subtitle">Government bonds and the Brazilian yield curve.</p></div></div>
-      <nav class="workspace-switch" aria-label="Fixed income sections">
-        <a href="/brazil">Brazil · B3</a>
-        <a href="?view=treasury" data-view="treasury">Treasury Direct</a>
-        <a href="?view=curves" data-view="curves">Yield Curves (ETTJ)</a>
+      <div class="context-bar">MERCADOS / BRASIL / RENDA FIXA</div>
+      <div class="heading"><div><h1>Renda fixa brasileira</h1><p class="subtitle">Títulos públicos e curva de juros brasileira.</p></div></div>
+      <nav class="workspace-switch" aria-label="Seções de renda fixa">
+        <a href="/brazil">Brasil · B3</a>
+        <a href="?view=treasury" data-view="treasury">Tesouro Direto</a>
+        <a href="?view=curves" data-view="curves">Curvas de juros (ETTJ)</a>
       </nav>
-      <p id="fi-status" role="status">Loading official data…</p>
-      <section id="fi-content" aria-label="Fixed income data"></section>
+      <p id="fi-status" role="status">Carregando dados oficiais…</p>
+      <section id="fi-content" aria-label="Dados de renda fixa"></section>
     </main>
   </MarketWorkspace>
   <script>import '../scripts/fixed-income.js';</script>
