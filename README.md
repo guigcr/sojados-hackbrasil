@@ -110,25 +110,6 @@ curl 'http://localhost:4321/api/agro/strategies'
 
 Falhas dos provedores podem produzir uma resposta de indisponibilidade ou um arquivo histórico explicitamente identificado. O exemplo não exige credenciais nem promete uma cotação em tempo real.
 
-## Publicar na Vercel
-
-O repositório inclui `vercel.json`, `.vercelignore` e uma função Node nativa em `api/[...path].js`. As páginas Astro continuam estáticas; as consultas `/api/*` usam os mesmos adaptadores do servidor local. Não é necessário iniciar `npm start` na Vercel.
-
-1. Envie as alterações deste projeto para o GitHub.
-2. Em **Vercel → Add New Project**, importe `guigcr/site`.
-3. Confira estas opções:
-
-| Opção | Valor |
-| --- | --- |
-| Root Directory | `./` — raiz do repositório |
-| Framework Preset | `Astro` |
-| Node.js Version | `22.x` |
-| Install Command | `npm ci` |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
-
-4. Faça o deploy. Para um projeto já importado, confira a raiz e a versão do Node em Settings e use **Redeploy** após enviar o código.
-5. Abra `/api/health` no domínio publicado e depois teste `/soybeans` e `/fiagro-signals`.
 
 O MVP público funciona sem variáveis de ambiente. A função inclui os pequenos arquivos de dados necessários às consultas e aos fallbacks históricos; ambientes Python, bancos locais e repositórios de pesquisa não fazem parte da função.
 
