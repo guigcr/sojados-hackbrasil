@@ -15,4 +15,4 @@ const server = http.createServer((req,res) => marketApiMiddleware(req,res,async(
     res.end(data);
   } catch { res.writeHead(404); res.end('Not found'); }
 }));
-server.listen(Number(process.env.PORT || 4321), process.env.HOST || '127.0.0.1', ()=>console.log(`Eventline: http://${process.env.HOST || '127.0.0.1'}:${process.env.PORT || 4321}`));
+server.listen(Number(process.env.PORT || 4321), process.env.HOST || '127.0.0.1', ()=>console.log(`Sojados: http://${process.env.HOST || '127.0.0.1'}:${process.env.PORT || 4321}`));

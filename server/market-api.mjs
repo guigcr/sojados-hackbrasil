@@ -75,6 +75,14 @@ export function marketApiMiddleware(req, res, next) {
   if (req.url?.startsWith('/api/ipos/')) return void ipoMiddleware(req, res);
   if ((req.url || '').split('?')[0] === '/api/markets/stream') return stockStreamMiddleware(req, res, next);
   const url = new URL(req.url || '/', 'http://localhost');
+  if (url.pathname === '/api/health') {
+    res.writeHead(req.method === 'GET' ? 200 : 405, {
+      'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Allow': 'GET',
+    });
+    return res.end(JSON.stringify(req.method === 'GET'
+      ? { status: 'ok', service: 'Sojados', runtime: 'node' }
+      : { error: 'Method not allowed' }));
+  }
   if (url.pathname === '/api/agro/live') return void agroLiveMiddleware(req,res);
   if (url.pathname === '/api/agro/research') return void agroResearchMiddleware(req,res);
   if (url.pathname === '/api/agro/strategies') return void soybeanStrategyMiddleware(req,res);

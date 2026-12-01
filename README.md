@@ -1,291 +1,166 @@
-# Eventline
+# Sojados
 
-English startup landing page built with Astro, Tailwind CSS v4, and self-hosted Fontsource fonts.
+**Pesquisa quantitativa de soja, acompanhamento de Fiagros e simulação de operações em uma interface web.**
 
-## Run locally
+O Sojados reúne cotações, previsões com data de corte, notícias e evidências dos experimentos para tornar a pesquisa do agronegócio mais fácil de consultar e conferir. É um MVP de pesquisa: as operações usam dinheiro virtual e os resultados históricos ficam separados dos sinais observados agora.
 
-Install Node.js 22.12 or newer, then run:
+Repositório: [github.com/guigcr/site](https://github.com/guigcr/site).
 
-```sh
-npm install
+## O problema
+
+Quem acompanha o agronegócio precisa combinar informações espalhadas entre preços de futuros, relatórios agrícolas, notícias, dados climáticos e fundos listados. Uma previsão isolada não responde quando foi calculada, quais dados estavam disponíveis, quantas vezes acertou ou se seu resultado sobreviveu aos custos.
+
+Além disso, uma cota de Fiagro tem riscos próprios de crédito, juros e liquidez. A assertividade de uma estratégia de futuros de soja não pode ser transferida automaticamente para a previsão de um fundo.
+
+## A solução
+
+O projeto organiza a pesquisa em três fluxos principais:
+
+1. **Investigar a soja:** consultar o contrato, o corte dos dados, os sinais de tendência/carry e os resultados medidos das estratégias. Baixar relatórios, tabelas e operações para conferir o benchmark.
+2. **Acompanhar previsões no tempo:** escolher um Fiagro e um horizonte, observar a previsão emitida e acompanhar seu resultado quando houver dados posteriores suficientes. A linha do tempo distingue reconstruções históricas das capturas feitas durante a sessão do navegador.
+3. **Experimentar sem movimentar dinheiro:** simular operações com carteira virtual, taxas, ordens e exportação do histórico. O laboratório permite reproduzir uma estratégia de médias móveis e, na instalação local com Docker, testar código próprio.
+
+O painel de notícias mostra manchetes com fonte e data. Essas manchetes contextualizam o mercado; não são apresentadas como uma melhora comprovada na previsão quantitativa.
+
+## Demonstração: o que abrir
+
+Após iniciar o projeto, acesse `http://localhost:4321`.
+
+| Página | O que experimentar |
+| --- | --- |
+| `/` | Visão inicial da pesquisa e atalhos do produto. |
+| `/soybeans` | Sinais da soja, comparação das estratégias e evidências para download. |
+| `/fiagro-signals` | Previsões por fundo/horizonte, linha do tempo, assertividade e notícias. |
+| `/fiagro-terminal` | Carteira e operações virtuais de Fiagros, com pesquisa agrícola integrada. |
+| `/brazil?asset=fiagro` | Catálogo de Fiagros e pesquisa do mercado brasileiro. |
+| `/strategy-lab` | Backtest e reprodução de estratégias em BTC, BOVA11 ou PETR4. |
+| `/markets` | Consulta de ações, gráficos, fundamentos, comparação e lista local de favoritos. |
+| `/fixed-income`, `/derivatives`, `/funds` | Pesquisa de renda fixa, derivativos, fundos e crédito privado. |
+| `/predictions`, `/ipos`, `/terminal` | Mercados preditivos, IPOs e simulação de criptoativos. |
+
+### Exemplo: acompanhar um Fiagro
+
+1. Abra `/fiagro-signals` e selecione **KNCA11**.
+2. Escolha o horizonte de **1 pregão**. Confira fonte, data de corte e tamanho da amostra antes de ler a estimativa.
+3. Deixe as atualizações ativas para registrar previsões elegíveis. Os registros ficam no armazenamento local deste navegador.
+4. Use o filtro de capturas para separar previsões registradas durante a sessão das reconstruções históricas.
+5. O resultado só é avaliado quando as observações necessárias estiverem disponíveis. Previsões pendentes não contam como acertos.
+
+Os horizontes disponíveis são 1 minuto, 5 minutos, 1 pregão e 5 pregões. Os modos intradiários dependem de barras realmente negociadas. Na ausência delas, o sistema informa a indisponibilidade; não transforma dados diários em histórico de minutos.
+
+### Exemplo: conferir uma estratégia de soja
+
+Abra `/soybeans`, filtre o laboratório por carry ou rompimento e compare a validação anterior com a janela retrospectiva. Consulte acertos, número de decisões, cobertura, custos e risco. Em seguida, baixe o CSV correspondente em `/research/soybeans/` para conferir os registros que sustentam o resultado.
+
+## Executar localmente
+
+### Requisitos
+
+- **Node.js 22**, versão 22.12 ou superior dentro da linha 22, e npm. O arquivo `.nvmrc` seleciona essa linha.
+- Git para clonar o repositório.
+- Internet para consultar os provedores externos. Os arquivos históricos publicados continuam disponíveis sem uma cotação atual.
+- Python e Docker são opcionais; não são necessários para iniciar o site.
+
+```bash
+git clone https://github.com/guigcr/site.git sojados
+cd sojados
+# Se você usa nvm:
+nvm install
+nvm use
+npm ci
 npm run dev
 ```
 
-## Validate and build
+Abra `http://localhost:4321`. Se essa porta já estiver ocupada, o Astro informa a porta alternativa no terminal.
 
-```sh
+Execute os comandos na **raiz do repositório**, onde estão `astro.config.mjs` e este README. A pasta `site-sojados-main/` é um protótipo auxiliar: alguns módulos seus são importados pelo site principal, mas ela não é a raiz deste deploy.
+
+### Executar a versão compilada
+
+```bash
 npm run build
-npm run preview
+npm start
 ```
 
-The build runs Astro's checker before producing the static site in `dist/`.
+O build verifica os tipos e gera as páginas em `dist/`. O servidor Node serve as páginas e as APIs no mesmo endereço, por padrão `http://127.0.0.1:4321`. Para definir outro endereço ou porta:
 
-## Structure
-
-- `src/pages/index.astro` composes the landing page.
-- `src/components/` contains the header, sections, FAQ, and workspace.
-- `src/layouts/BaseLayout.astro` owns metadata and local font imports.
-- `src/styles/global.css` contains Tailwind theme tokens and product styling.
-- `src/scripts/workspace.js` contains sample data and browser interactions.
-- `index.html` is the original standalone prototype.
-
-## Deploy
-
-The landing page is static. The research portal now requires its Node data API. Run `npm run build && npm start` to serve both built assets and API on port 4321. `PORT` and `HOST` configure the listener; it defaults to loopback. Uploading only `dist/` to static hosting will not provide stock data. A public deployment needs a server/adapter, provider licensing review, authentication/rate limits, and production caching.
-
-## Demo scope
-
-The workspace uses fictional data. Filters, rule inspection, scenario calculations, and CSV export run in the browser. The calculation assumes both legs fill, binary settlement, and the specified per-contract fee. It caps quantity by budget, position limit, and paired quote size. Live ingestion, historical replay, LLM integration, waitlist submissions, and analytics are future work.
-
-## Crypto paper trading terminal
-
-Open `/terminal` after starting `npm run dev`.
-
-- BTC, ETH, SOL, and AVAX spot pairs in USD.
-- Separate $100,000 virtual accounts for simulation and Coinbase quote modes.
-- Market buys/sells, limit orders, cancellation, reserved balances, average-cost P&L, and CSV trade export.
-- 0.10% fee per fill. Market orders apply 0.02% slippage to observed bid/ask. Limit fills occur at a qualifying observed quote with full execution assumed. Depth, partial fills, and exchange queue position are not modeled.
-- Live mode polls the public Coinbase Exchange ticker every ten seconds. Requests depend on network availability and browser access. Quotes older than 25 seconds block fills. Its chart starts with observations collected during the current session.
-- Simulation prices are generated from a deterministic time function and labeled throughout the interface.
-- Account state is stored in localStorage per origin. Browser Web Locks serialize mutations across tabs. Use localhost or HTTPS with a current browser. Orders process only while a terminal page is open. Clearing browser data removes the account.
-- Ledger displays the latest 200 fills; CSV exports all fills.
-
-Run engine regression tests with `node --test tests/paper-engine.test.js`.
-
-## Verification status
-
-Astro check and production build passed with zero diagnostics. Five engine tests cover fees, realized P&L, reservations, cancellation, price improvement, stale quotes, invalid quantities, and repeated matching. Browser validation confirmed a simulated purchase and sale.
-
-## Native equity research portal
-
-Open `/markets` after `npm run dev`. The same API runs under `npm run preview`; for the built application use `npm start` after building.
-
-- Entirely owned HTML/CSS/JavaScript UI, native SVG charts, and local table controls. No TradingView scripts, widgets, or iframes.
-- 503 S&P 500 constituent listings imported from https://github.com/datasets/s-and-p-500-companies on November 14, 2026. This is a fixed snapshot, not all US or global stocks, and not an automatic index membership feed.
-- Search by name/ticker/industry; sector filters, alphabetic/sector sorting, pagination, CSV export.
-- Company overview, chart ranges (1M/3M/6M/1Y/5Y), pointer inspection, daily OHLC history, trading statistics, profile and SEC filing links.
-- Annual income statement, balance sheet, and cash flow data with fiscal period dates and currencies. Missing figures remain blank. Provider history is limited, typically four annual observations.
-- Three-company comparison aligned on common daily dates, with percentage price returns. Excludes dividends, costs and rebalancing.
-- Local watchlist saved under `eventline-research-watchlist-v2`; previous embedded-workspace and crypto account data are preserved. Clearing browser data removes saved lists.
-
-### Data adapter
-
-`server/market-api.mjs` retrieves Yahoo Finance public chart and financial-timeseries JSON endpoints on the server. These are unofficial endpoints, may be delayed or rate limited, and have no availability guarantee. They are an MVP integration, not an exchange-licensed commercial feed. The UI displays source/timestamps and explicit errors instead of generated fallback prices.
-
-Chart cache: 60 seconds; financials cache: one hour. Browser requests are limited to four concurrently and deduplicated. Quotes load on the visible page, not across the whole universe. Daily change uses the prior available trading-day close, not the chart-range starting baseline. Graphs show daily close series, not dividend-adjusted total return. USD table labels apply to this US constituent universe.
-
-`src/data/stocks.json` holds the company directory. `src/scripts/markets.js` owns the research interactions. `src/styles/markets.css` owns its design. `server/start.mjs` serves built assets and APIs without extra dependencies.
-
-### Current scope
-
-This is a native research MVP inspired by Stock Analysis, not complete feature parity. Global coverage, ETFs, IPO/earnings calendars, news, analyst forecasts, market-cap and valuation screening, user accounts, paid subscriptions, and a licensed commercial feed are not implemented. Crypto paper trading remains at `/terminal`.
-
-Run `npm test` for the paper engine and market adapter tests; `npm run build` checks and builds all routes.
-
-### Trending
-
-Open `/markets?view=trending` or use **Trending** in the sidebar.
-
-- **Market trending** uses Yahoo Finance's US trending endpoint, cached server-side for five minutes. It preserves original provider ranks and filters the 30 returned instruments to symbols in the local company directory. Rank gaps and limited results are expected. Provider update and retrieval times are visible. This is not a gainers/volume ranking, and no pageview counts are inferred.
-- **Most viewed by you** counts local company-page visits in the last 24 hours or seven days. A repeat visit to a company within 30 minutes does not increment the count; tab changes therefore do not inflate popularity. Up to 2,000 events from the last seven days are retained in browser storage under `eventline-research-history-v1`. These events are not sent to the server. This is personal history, not site-wide analytics.
-- Both tabs offer search, prices, day changes, volume, company links and watchlist buttons. Empty and provider-error states remain explicit; no fictional fallback ranking is displayed.
-
-After editing the server adapter, restart `npm run dev` if Vite has not reloaded its configuration.
-
-### Company logos and price updates
-
-Company logos are served locally from `public/stock-logos/` in the screener, Trending, watchlist, overview cards, search and company profiles. `manifest.json` records image provenance. Unavailable images fall back to initials, never another company's logo. Refresh the primary image set with `node scripts/download-stock-logos.mjs`; official-site favicon overrides are documented in the manifest.
-
-Yahoo snapshots refresh every 60 seconds while the tab is visible. The **Refresh prices** button refreshes the visible companies; the server's 60-second cache still applies. The feed banner and quote tooltips distinguish refresh time from market-event time. Refreshing faster cannot remove provider delay. Charts, financial statements, daily change, and volume remain snapshots.
-
-#### Optional live trade stream (requires your data subscription)
-
-1. Copy `.env.example` to `.env` locally.
-2. Set `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, and `ALPACA_DATA_FEED` (`iex` or `sip`). Keep these secrets out of chat and source control.
-3. Restart `npm run dev` (or `npm start` after building). These scripts load `.env` server-side.
-
-`server/stock-stream.mjs` opens a shared authenticated Alpaca WebSocket and relays trade events via same-origin SSE. It subscribes only to visible tickers (maximum 30 across connected tabs), removes inactive subscriptions, reconnects with backoff, and closes when no clients remain. No trading/account-order API is used. The browser shows a separate latest-trade value with exchange timestamp including milliseconds; Yahoo snapshot values and daily stats remain explicitly separate. A timestamp with milliseconds is not a guarantee of millisecond network latency. No recent trade can mean market inactivity, not necessarily a broken connection.
-
-IEX is one exchange; SIP access depends on your account entitlement. Without credentials the app explicitly stays in snapshot mode. Actual authenticated provider delivery has not been validated without a key. Parser, missing-key behavior, handshake/subscription/relay logic are tested with mocked events. Commercial/public distribution requires the appropriate market-data rights and production access controls. This implementation defaults to a local server.
-
-## Feeds opcionais de pesquisa
-
-- A landing consulta os 30 mercados ativos com maior volume em 24h na API pública Gamma da Polymarket. A listagem é atualizada em ciclos de um minuto, com timestamp e CSV. O simulador de relações continua separado, com contratos fictícios.
-- Futuros podem ser carregados automaticamente de um CSV compatível com BVBG.187. Configure `B3_FUTURES_FILE` com o caminho absoluto no servidor. O processo autorizado de entrega deve substituir o arquivo de forma atômica. A página lê o arquivo entregue, seleciona o pregão mais recente e mantém a importação manual como alternativa. UP2DATA é entrega de fim de dia.
-- Configure `ANBIMA_CLIENT_ID` e `ANBIMA_CLIENT_SECRET` no servidor para as APIs de Preços e Índices de CRI/CRA e debêntures. As credenciais precisam ter acesso a esses endpoints. A seção Private Credit combina os preços com o registro SND onde há código correspondente. A consulta tem cache de cinco minutos. A data no painel é a referência publicada pela ANBIMA.
-- Para distribuição pública, proteja o acesso aos dados contratados conforme os direitos do feed. Tempo real B3 depende de contratar um sinal e integrar o protocolo do distribuidor escolhido. Nenhuma licença ou assinatura é ativada pelo app.
-
-## Soybean strategy monitor
-
-`/fiagro-terminal#soybean-strategies` and `/soybeans#soybean-strategies` show
-trend following, futures carry and their equal-weight combination through
-`GET /api/agro/strategies`. Run `npm run dev`, or `npm start` after building;
-the market API requires the existing Node server.
-
-The active named contract comes from the latest local soybean report. The
-monitor requests up to five years of daily prices for that contract and the
-next listed soybean maturity. It checks quotes every 15 seconds and caches
-daily histories for five minutes. Signals use completed daily bars only:
-decision at close t, entry at t+1 close, directional outcome at t+2 close.
-Trend requires 256 closes; carry requires 63 same-date curve observations.
-Current-contract accuracy excludes entry or outcome gaps longer than four
-calendar days, so sparse far-dated quotes are not scored as daily trades.
-Contracts, cutoff dates, provider quote timestamps, stale states and missing
-history remain visible. Public-provider snapshots can be delayed; they are not
-an exchange real-time stream. An expired report contract is not silently rolled.
-
-Directional accuracy is wins / realized active daily decisions; unchanged
-prices count as misses. Estimated hit chance is a Beta(1,1) historical frequency
-conditioned on the strategy and current side, requiring at least 30 realized
-same-side decisions. It is explicitly **not a calibrated predictive probability**.
-Wilson intervals, sample sizes and dates accompany the estimates. The API also
-reports a chronological Brier check that excludes not-yet-realized labels.
-
-The 2020–March 2024 benchmark is separate from current-contract results. Its
-dates and hit rates render in the HTML even if the API cannot connect. Provider
-outages show an explicitly archived benchmark snapshot, never a fabricated live
-signal. Named-contract rules are adaptations; continuous-curve benchmark
-performance is not assigned to the current contract.
-
-After rerunning the Python benchmark, regenerate the web evidence:
-
-```sh
-python3 scripts/export-soybean-strategies.py
-node --test tests/soybean-strategies.test.mjs tests/agro-live.test.mjs
-npm run build
+```bash
+HOST=0.0.0.0 PORT=8080 npm start
 ```
 
-The exporter derives directional outcomes from saved causal quantities and
-roll-adjusted daily price changes, preserving the benchmark input hashes.
+`npm run preview` também permite conferir a compilação com o plugin local de APIs. Servir apenas `dist/` em um servidor estático não disponibiliza as consultas dinâmicas.
 
-The panel also includes **Accuracy research · 60% target**, a dated comparison
-of six approaches and seven confidence thresholds. Run
-`previsao/melhorar_acuracia.py`, then `python3 scripts/export-soybean-accuracy.py`
-to refresh that evidence before rebuilding. Model selection uses 2016–2019;
-2020–March 2024 is a retrospective comparison already explored by the project.
-The first-round experiment did not confirm 60% or an operational upgrade. The
-added RL repository concerns optimal order execution; its separate Q-bandit
-adaptation is identified as research, without relabeling it as the original
-DQN paper or modifying the live strategy probabilities.
+### Exemplos da API
 
-The second round, `previsao/acuracia_soja_v2.py`, adds multi-window boosting,
-three soft regime experts, fixed recurrent memory, causal stacking,
-meta-labeling and expert agreement. Higher-level models train on actual
-walk-forward base predictions from 2010 onward. Run
-`python3 scripts/export-soybean-accuracy-v2.py` after the experiment to export
-its separate panel evidence. This adds 42 candidates for 84 accuracy trials
-across the two rounds. Even if the selected historical result reaches 60%,
-the reused 2020–March 2024 comparison remains retrospective and does not
-promote or calibrate a current live strategy.
+Com `npm run dev` ou `npm start` ativo:
 
-`previsao/estrategias_alternativas_soja.py` adds 21 classical daily candidates
-and eight separately labelled swing configurations. Export their evidence with
-`python3 scripts/export-soybean-alternatives.py`. The daily selection scored
-52.94%. A retrospective carry swing example recorded 66.49% profitable closed
-trades after costs (191 trades, PF 1.25, Sharpe 0.60), but lost money in the
-earlier validation (59.65%, PF 0.78, Sharpe −0.64). No swing configuration passed
-validation. The panel displays both periods and all eight rules; swing win rates
-never replace daily accuracy or current hit probabilities. Entries and exits
-wait for the following close; the ten-session timeout signal fills one session
-later. This is research using history ending in March 2024.
+```bash
+# Estado da API; não consulta nem certifica a disponibilidade dos provedores.
+curl 'http://localhost:4321/api/health'
 
-## Soybean RAG research on the website
+# Previsões do próprio fundo, sem reaproveitar a acurácia da soja.
+curl 'http://localhost:4321/api/fiagro/predictions?symbol=KNCA11&horizon=1d'
 
-## Fiagro prediction tape
+# Manchetes publicadas e seus links de origem.
+curl 'http://localhost:4321/api/fiagro/news?symbol=KNCA11'
 
-`/fiagro-signals` is a dedicated page for predictions over time and publisher
-headlines, linked from the Fiagro terminal and research navigation. Select any
-of the 40 listed funds and 1-minute, 5-minute, 1-session or 5-session horizons.
-The intraday display checks public provider snapshots every 15 seconds; it is
-not exchange tick streaming, a market-making engine or HFT order execution.
-Daily archive fallback uses the selected fund's own B3 COTAHIST file, including
-when opening the static build without a market API. It never creates minute
-history from daily data or transfers soybean accuracy to Fiagro shares.
-
-`GET /api/fiagro/predictions?symbol=KNCA11&horizon=1d` validates the fund
-whitelist, provider symbol and BRL currency, discards future/incomplete bars,
-requires actual minute volume, and excludes minute session gaps from horizon
-labels. The baseline uses 40–60 already-matured horizon returns. It shows a mean
-price projection, empirical P10–P90 band and Dirichlet-smoothed up/down/no-change
-frequencies. These frequencies are uncalibrated. The frequency leader determines
-the class forecast; the mean price projection can point in another direction.
-Prices are not adjusted for distributions or corporate actions, and prediction
-hit rates are not trade profits. Flat predictions cannot inflate the separately
-reported non-flat directional hit rate.
-
-The timeline labels causal historical reconstructions separately from forecasts
-captured while the page is visible and unpaused. Captures are saved locally on
-the device (up to 1,000 total), preserve their issued values and receive outcomes
-only after the target observations arrive. Daily capture additionally requires a
-verified future session end; delayed/archive data cannot create prospective
-captures. Scored captures stay fixed across provider revisions. A quote outage
-retains last received observations with their original timestamps. Switching
-funds/horizons cancels obsolete requests; CSV exports preserve provenance,
-cutoffs, training count, probabilities and realized outcomes.
-
-`GET /api/fiagro/news?symbol=KNCA11` reads Google News RSS publisher headlines
-for that fund and the Fiagro sector, with a two-minute cache. Items retain their
-publication timestamps and distinguish exact ticker mentions from sector
-context. Headlines are not model inputs or generated news; an unavailable feed
-is explicit, and last received items retain their original dates.
-
-Run `node --test tests/fiagro-predictions.test.mjs` to check chronological
-training, immutable captures, missing-bar exclusions, separate flat outcomes,
-cache sharing, per-fund archives, request validation and news failure handling.
-
-The soybean MVP is available at `/soybeans` and inside
-`/fiagro-terminal#soybean-intelligence`. Both pages share the same signal
-monitor, research lab, market pulse, source evidence and methodology. The
-research lab filters 36 model/rule summaries and keeps daily direction separate
-from eight swing configurations. Earlier validation remains visible beside
-the retrospective comparison. The chart plots actual net benchmark P&L;
-series can be toggled independently. Current signal CSVs include data mode,
-quote state, cutoff, sample size and uncalibrated historical estimates.
-
-Downloads under `/research/soybeans/` include all 105 daily candidates plus
-three reference rules, all swing configurations, the 191-trade carry example,
-exact daily benchmark returns, four reports and a ZIP evidence pack with source
-hashes and original result/protocol JSON. Research remains readable if the
-current feed fails or JavaScript is disabled. The separate agricultural
-forecast sandbox is collapsed and explicitly labelled when it uses simulated
-data; it never supplies the measured strategy scores.
-
-After updating research outputs, refresh the exports, build, and check the MVP:
-
-```sh
-npm run export:soybean-research
-npm run build
-npm run check:soybean-mvp
-npm test
+# Sinais das estratégias da soja, com modo, datas e amostra.
+curl 'http://localhost:4321/api/agro/strategies'
 ```
 
-The production Node server (`npm start`) serves CSV, Markdown and ZIP downloads
-with the correct content types, and provides the market/research API. Opening
-`dist` on a static-only host preserves historical evidence but cannot provide
-current quotes or query the local research database. HTTP/browser verification
-requires a runtime that permits localhost listening; three existing research
-adapter integration tests bind a local test server.
+Falhas dos provedores podem produzir uma resposta de indisponibilidade ou um arquivo histórico explicitamente identificado. O exemplo não exige credenciais nem promete uma cotação em tempo real.
 
-The **Soybean Intelligence** panel is available at `/fiagro-terminal#soybean-intelligence`
-and `/soybeans`. It queries the real `soja_rag` database through
-`GET /api/agro/research`. Topic search, custom evidence queries, source links,
-publication/capture/reference dates, historical cutoffs and CSV exports use the
-same point-in-time retrieval as the research package. The browser checks stored
-research every 30 seconds while visible; this does not collect news or invoke an LLM.
+## Publicar na Vercel
 
-On the Fiagro page, **Follow replay date** uses 00:00 UTC at the start of the
-selected session. It follows subsequent replay advances. Later captures remain
-excluded even when they describe old reports. **Use latest** returns to current
-research independently of the historical account. Archive totals describe the
-full database; eligible documents respect the selected cutoff and seven-day
-availability window. Empty results are never replaced by invented evidence.
+O repositório inclui `vercel.json`, `.vercelignore` e uma função Node nativa em `api/[...path].js`. As páginas Astro continuam estáticas; as consultas `/api/*` usam os mesmos adaptadores do servidor local. Não é necessário iniciar `npm start` na Vercel.
 
-The API launches the package's local `.venv/bin/python` in a bounded subprocess.
-`SOJA_PYTHON` can select another installed Python interpreter. `SOJA_DATABASE_URL`
-and other `SOJA_*` settings are inherited only on the server. SQLite connections
-are opened in read-only mode. A local setup from the repository root is:
+1. Envie as alterações deste projeto para o GitHub.
+2. Em **Vercel → Add New Project**, importe `guigcr/site`.
+3. Confira estas opções:
 
-```sh
+| Opção | Valor |
+| --- | --- |
+| Root Directory | `./` — raiz do repositório |
+| Framework Preset | `Astro` |
+| Node.js Version | `22.x` |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+4. Faça o deploy. Para um projeto já importado, confira a raiz e a versão do Node em Settings e use **Redeploy** após enviar o código.
+5. Abra `/api/health` no domínio publicado e depois teste `/soybeans` e `/fiagro-signals`.
+
+O MVP público funciona sem variáveis de ambiente. A função inclui os pequenos arquivos de dados necessários às consultas e aos fallbacks históricos; ambientes Python, bancos locais e repositórios de pesquisa não fazem parte da função.
+
+**Escopo da hospedagem:** cotações por consulta, previsões, notícias e os resultados históricos podem ser servidos pela Vercel. A pesquisa RAG com Python/SQLite, a execução de uploads em Docker e o stream persistente Alpaca ficam na instalação Node local. Na Vercel, essas funções locais informam sua indisponibilidade; não são substituídas por respostas inventadas. O backtest de médias móveis com dados já incluídos permanece disponível.
+
+Veja [o guia de deploy e diagnóstico](docs/VERCEL.md) para erros de build, configuração de raiz, APIs com 404 e diferenças entre o ambiente local e a hospedagem.
+
+## Configuração opcional
+
+Para ativar integrações adicionais localmente:
+
+```bash
+cp .env.example .env
+```
+
+Preencha somente o que for usar e reinicie o servidor. Na Vercel, use **Settings → Environment Variables** para as integrações compatíveis; não envie `.env` ao GitHub.
+
+| Variáveis | Finalidade |
+| --- | --- |
+| `ANBIMA_CLIENT_ID`, `ANBIMA_CLIENT_SECRET` | Acesso autorizado às APIs de preços e índices de crédito privado. |
+| `B3_FUTURES_FILE` | Caminho de um CSV de ajustes entregue no servidor local por um processo externo. Não é um arquivo enviado automaticamente à Vercel. |
+| `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `ALPACA_DATA_FEED` | Stream de negócios no servidor Node local, conforme a assinatura contratada. |
+| `STRATEGY_LAB_ENABLED=1` | Habilita uploads no laboratório local após preparar o Docker. |
+| `SOJA_PYTHON`, `SOJA_DATABASE_URL` | Interpretador e banco persistente do serviço RAG local. |
+| `ANTHROPIC_API_KEY`, `SOJA_LLM_MODEL`, `SOJA_LLM_CUTOFF` | Geração separada de interpretações no pipeline Python; consultar o README do RAG. |
+| `VITE_API_URL` | URL pública de um backend agrícola separado, usado pelo painel auxiliar de modelos. Sem ela, esse painel usa exemplos explicitamente simulados. Não coloque segredos nessa URL. |
+
+### Ativar a pesquisa de notícias com RAG local
+
+Esse módulo requer Python 3.12 ou superior. As instruções completas, incluindo banco, coleta, indexação e interpretações, estão em [soja_rag/README.md](soja_rag/README.md).
+
+```bash
 cd soja_rag
 make setup
 make migrate
@@ -295,41 +170,74 @@ cd ..
 npm run dev
 ```
 
-An existing migrated/indexed database needs no recollection. Restart the running
-development server after installing this API; hot reload of page components does
-not necessarily reload server middleware. For a built Node deployment, run
-`npm run build` and `npm start`. The server needs Python, the installed research
-package and access to its persistent database; uploading only `dist/` to a static
-host does not provide the API. Raw archives and the local database stay out of Git.
+A pesquisa usa documentos cuja disponibilidade respeita o corte solicitado. Atualizar o navegador consulta resultados armazenados: não coleta automaticamente novas notícias nem dispara chamadas de LLM.
 
-The AI interpretation panel displays only a completed, recent stored signal with
-verified citations available at the signal's own cutoff. Failed runs, future data,
-unsupported citations, expired signals and no-evidence abstentions are explicit.
-Custom searches retrieve evidence without pretending to generate a new answer.
-LLM confidence is labeled as uncalibrated. Retrieval works without an API key.
+### Executar uma estratégia própria localmente
 
-To generate actual interpretations, configure `ANTHROPIC_API_KEY`, a valid
-`SOJA_LLM_MODEL`, its documented `SOJA_LLM_CUTOFF` and your call budget in the
-runtime environment, then run the package's `signals` command separately.
-Website polling never incurs model calls. New signal runs are picked up on
-subsequent refreshes. There is no calibrated price forecast or demonstrated news
-alpha implied by this panel. Existing quantitative forecasts remain separate.
+Com Docker em execução:
 
-Validation: `npm test` includes HTTP cache/concurrency/CSV/error checks for the
-adapter; `cd soja_rag && make test` includes read-only access, temporal exclusion,
-completed-run selection and citation validation for the website payload.
-
-## Strategy Lab
-
-Open `/strategy-lab` from Paper Trading to backtest Python or C++20 against local B3 COTAHIST daily candles for BOVA11 or PETR4. The backtest has its own R$100,000 balance and exports equity and fills as CSV.
-
-With a local Docker engine running, build the image and enable the endpoint:
-
-```sh
+```bash
 docker build -t eventline-strategy:local strategy-runner
 STRATEGY_LAB_ENABLED=1 npm run dev
 ```
 
-Upload a source file or a ZIP up to 2 MB with one `strategy.py` or `strategy.cpp` at the root or in a top-level folder. Python supports the standard library and local modules. C++ compiles the entry file and supports local headers. Starter strategies are linked in the tab. The strategy reads `date,open,high,low,close,volume` as CSV lines from stdin with no header. It must write and flush one target weight in `[0,1]` per line and send diagnostics to stderr. The target uses information through the current close and is applied at the next open, with fractional units and fees of 0.10% per fill. The last position is marked at the final close. Prices are from the historical files bundled with the project.
+Abra `/strategy-lab` e envie um arquivo Python, C++20 ou ZIP de até 2 MB. A estratégia recebe uma barra por linha em CSV e devolve um peso alvo entre 0 e 1. O sinal é executado na abertura seguinte, com custos de 0,10% por execução. O runner aceita apenas acesso local e não é iniciado pela Vercel. O nome técnico da imagem acima foi preservado por compatibilidade.
 
-The endpoint is enabled by explicit configuration and accepts only loopback connections. It runs one job at a time in a non-root disposable container with networking disabled, bounded resources and no workspace mount. It is intended for local backtesting. Public multi-user execution would require a separate execution service and tenant isolation.
+## Como interpretar as métricas
+
+- **Assertividade direcional:** acertos divididos pelas previsões avaliadas, com horizonte e amostra definidos. Capturas prospectivas, reconstruções históricas e movimentos sem variação são identificados separadamente.
+- **Frequência estimada:** uma frequência histórica suavizada. Não é uma probabilidade calibrada de sucesso futuro.
+- **Operações lucrativas:** proporção de trades encerrados com lucro líquido; é uma métrica diferente da direção diária.
+- **Benchmark:** seleção em 2016–2019 e comparação retrospectiva em 2020–março de 2024. A segunda janela já foi explorada repetidamente no projeto e não constitui uma nova validação prospectiva.
+
+A meta de 60% de assertividade diária **não foi confirmada**. Um exemplo swing de carry registrou 127 operações lucrativas em 191 (66,49%) na comparação retrospectiva, mas perdeu dinheiro na validação anterior. Ele não foi promovido a uma estratégia operacional validada.
+
+O projeto contém 105 candidatos diários, três regras de referência e oito configurações swing nos arquivos de evidência. Consulte [a pesquisa quantitativa](previsao/README.md) e [os relatórios publicados](public/research/soybeans/) para protocolos, custos, hashes e resultados.
+
+## Dados e limites do MVP
+
+- **Mercado:** consultas públicas do Yahoo Finance, com possível atraso, limitação de requisições ou indisponibilidade. Atualizar a cada 15 segundos não torna o feed HFT.
+- **Arquivos brasileiros:** B3 COTAHIST, cadastros CVM e arquivos de renda fixa/crédito com suas datas de referência. Os arquivos incluídos não são uma atualização automática de todo o mercado.
+- **Notícias:** manchetes e links de RSS, incluindo Google News para Fiagros, sujeitos à disponibilidade do provedor.
+- **Pesquisa agrícola:** relatórios e experimentos locais, com separação entre evidência histórica, cotação atual e painéis demonstrativos.
+- **Persistência:** carteiras, favoritos e capturas do site usam `localStorage` por navegador e domínio. Não há sincronização entre dispositivos; limpar os dados do navegador remove esses registros.
+- **Negociação:** nenhuma ordem é enviada a corretoras. A simulação não representa fila, profundidade ou execução parcial reais.
+
+## Arquitetura e organização
+
+A interface é construída com **Astro 5, JavaScript/TypeScript e Tailwind CSS 4**, usando gráficos SVG/canvas e fontes locais. O frontend consulta APIs na mesma origem. Os adaptadores Node consultam provedores externos ou arquivos históricos identificados.
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `src/pages/` | Rotas e composição das 15 páginas do site principal. |
+| `src/components/`, `src/scripts/`, `src/styles/` | Interface, interações, simulação e apresentação dos resultados. |
+| `src/lib/` | Regras compartilhadas das previsões e dos motores de simulação. |
+| `server/` | APIs de mercado, notícias, previsões e servidor Node local. |
+| `api/[...path].js` | Entrada das consultas na Vercel, sem abrir um servidor HTTP próprio. |
+| `public/` | Ativos, históricos, catálogos e evidências disponibilizados pelo site. |
+| `previsao/` | Experimentos Python, protocolos, relatórios e testes quantitativos. |
+| `soja_rag/` | Serviço Python de coleta e recuperação temporal de documentos. |
+| `strategy-runner/` | Sandbox Docker para estratégias fornecidas na instalação local. |
+| `tests/` | Testes dos motores, adaptadores, previsões e integridade da interface. |
+| `site-sojados-main/` | Protótipo auxiliar; módulos de dados e serviços usados pelo painel agrícola. |
+
+## Verificar e contribuir
+
+```bash
+npm test
+npm run build
+# Requer Python 3; verifica a evidência exportada e as páginas compiladas.
+npm run check:soybean-mvp
+```
+
+Para atualizar as evidências web depois de reproduzir os experimentos Python:
+
+```bash
+npm run export:soybean-research
+npm run build
+npm run check:soybean-mvp
+```
+
+A execução dos experimentos e suas dependências estão documentadas em [previsao/README.md](previsao/README.md). O build do site usa as evidências já exportadas e não treina os modelos novamente.
+
+Ao propor uma alteração, descreva o comportamento esperado, como reproduzi-lo e quais verificações executou. Preserve as datas, a identificação das fontes e a distinção entre dados reais, arquivos históricos e simulação.

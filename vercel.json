@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60,
+      "includeFiles": "{src/data/brazil-stocks.json,public/b3-history/*.json,public/fixed-income/*.json,public/soybean-strategy-benchmark.json,previsao/saidas/zsf*.json}",
+      "excludeFiles": "{soja_rag/**,estratégias/**,estratégias/**,previsao/arquivo/**,previsao/dados/**,previsao/modelos/**,previsao/previsao-soja/**,previsao/saidas/*/**,site-sojados-main/node_modules/**,tests/**}"
+    }
+  }
+}

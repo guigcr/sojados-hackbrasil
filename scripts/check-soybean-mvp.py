@@ -45,10 +45,10 @@ def main():
                 assert unquote(url.fragment) in page.ids, f'{route}: broken anchor {link}'
             if url.path.startswith('/research/soybeans/'):
                 assert (ROOT / 'dist' / url.path.lstrip('/')).is_file(), f'Missing download {link}'
-        for label in ['66.5%', '59.6%', 'Failed validation', '60% daily target not confirmed']:
+        for label in ['66,5%', '59,6%', 'Reprovada na validação', 'Meta diária de 60% não confirmada']:
             assert label in text, f'{route}: missing evidence {label}'
         if route == 'soybeans':
-            assert 'Forecast sandbox · simulated data' in text or 'configured provider' in text
+            assert 'Ambiente de previsões · dados simulados' in text or 'Modelos agrícolas · provedor configurado' in text
         print(f'{route}: unique IDs, one H1, 36 daily rows, 8 swing rows, anchors and downloads verified')
     folder = ROOT / 'dist/research/soybeans'
     with (folder / 'daily-candidates.csv').open(encoding='utf-8-sig') as handle:

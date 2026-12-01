@@ -1,0 +1,24 @@
+# Keep the deploy focused on the website and the small files read by its API.
+# The imported site-sojados-main/src modules MUST remain available to Astro.
+node_modules/
+dist/
+.astro/
+.git/
+.env
+.env.*
+!.env.example
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/node_modules/
+**/.DS_Store
+estratégias/
+estratégias/
+soja_rag/
+previsao/arquivo/
+previsao/dados/
+previsao/modelos/
+previsao/previsao-soja/
+previsao/saidas/*/
+strategy-runner/
